@@ -45,6 +45,62 @@
       capEn: 'Custom 3D-printed cases',
       url: `${CONFIGURATOR_BASE}/console/gba-sp`,
     },
+    {
+      src: './assets/gallery/casio-zelda.webp',
+      altIt: 'Casio F-91W personalizzato a tema The Legend of Zelda',
+      altEn: 'Custom The Legend of Zelda Casio F-91W',
+      capIt: 'Casio F-91W — The Legend of Zelda',
+      capEn: 'Casio F-91W — The Legend of Zelda',
+      url: `${CONFIGURATOR_BASE}/orologi/casio-f91w`,
+    },
+    {
+      src: './assets/gallery/casio-blastoise.webp',
+      altIt: 'Casio F-91W personalizzato a tema Pokémon Blastoise',
+      altEn: 'Custom Pokémon Blastoise Casio F-91W',
+      capIt: 'Casio F-91W — Pokémon Blastoise',
+      capEn: 'Casio F-91W — Pokémon Blastoise',
+      url: `${CONFIGURATOR_BASE}/orologi/casio-f91w`,
+    },
+    {
+      src: './assets/gallery/gba-sp-mega-charizard-x.webp',
+      altIt: 'Game Boy Advance SP IPS custom Mega Charizard X',
+      altEn: 'Custom Mega Charizard X IPS Game Boy Advance SP',
+      capIt: 'GBA SP IPS — Mega Charizard X',
+      capEn: 'GBA SP IPS — Mega Charizard X',
+      url: `${CONFIGURATOR_BASE}/console/gba-sp`,
+    },
+    {
+      src: './assets/gallery/gba-sp-gengar.webp',
+      altIt: 'Game Boy Advance SP personalizzato a tema Gengar',
+      altEn: 'Custom Gengar IPS Game Boy Advance SP',
+      capIt: 'GBA SP IPS — Pokémon Gengar',
+      capEn: 'GBA SP IPS — Pokémon Gengar',
+      url: `${CONFIGURATOR_BASE}/console/gba-sp`,
+    },
+    {
+      src: './assets/gallery/gbc-charizard.webp',
+      altIt: 'Game Boy Color custom a tema Charizard',
+      altEn: 'Custom Charizard Game Boy Color',
+      capIt: 'Game Boy Color — Charizard',
+      capEn: 'Game Boy Color — Charizard',
+      url: `${CONFIGURATOR_BASE}/console/game-boy-color`,
+    },
+    {
+      src: './assets/gallery/dsi-spiderman.webp',
+      altIt: 'Nintendo DSi custom a tema Spider-Man',
+      altEn: 'Custom Spider-Man Nintendo DSi',
+      capIt: 'Nintendo DSi — tema Spider-Man',
+      capEn: 'Nintendo DSi — Spider-Man theme',
+      url: 'https://retroavia.github.io/Galleria/',
+    },
+    {
+      src: './assets/gallery/custodia-3d-umbreon.webp',
+      altIt: 'Custodia protettiva stampata in 3D Umbreon VMAX per GBA SP',
+      altEn: 'Umbreon VMAX 3D-printed protective case for GBA SP',
+      capIt: 'Custodia 3D — Umbreon VMAX',
+      capEn: '3D Case — Umbreon VMAX',
+      url: 'https://retroavia.github.io/Galleria/',
+    },
   ];
 
   const I18N = {
@@ -109,9 +165,9 @@
       ecoLabDesc:
         'Carica un’immagine o prova un preset demo, aggiungi testo personalizzato, regola luminosità e contrasto, vedi il prezzo in tempo reale ed esporta il render.',
       ecoLabCta: 'Lancia il Configuratore',
-      ecoGamePill: 'Mini-Game · 3–5% Off',
+      ecoGamePill: 'v4.2 · 8 Dimensioni',
       ecoGameDesc:
-        'Un’avventura retro giocabile direttamente dal browser: completa la sfida e sblocca codici sconto reali da usare sui tuoi ordini personalizzati.',
+        'Otto dimensioni, 4 boss e colonna sonora chiptune direttamente dal browser: completa le sfide e sblocca codici sconto verificati sui tuoi ordini.',
       ecoGameCta: 'Gioca ora',
       ecoEbayDesc:
         'Orologi Casio mod, accessori 3D e pezzi pronti alla spedizione con corriere tracciato in Italia e in tutta l’Unione Europea (zero dogana).',
@@ -130,6 +186,14 @@
       galCap2: 'Game Boy Advance SP — scocca trasparente',
       galCap3: 'Game Boy — tema Pokémon Dragonite',
       galCap4: 'Custodie 3D su misura',
+      galCap5: 'Casio F-91W — The Legend of Zelda',
+      galCap6: 'Casio F-91W — Pokémon Blastoise',
+      galCap7: 'GBA SP IPS — Mega Charizard X',
+      galCap8: 'GBA SP IPS — Pokémon Gengar',
+      galCap9: 'Game Boy Color — Charizard',
+      galCap10: 'Nintendo DSi — tema Spider-Man',
+      galCap11: 'Custodia 3D — Umbreon VMAX',
+      galleryAllCta: 'Esplora tutta la Galleria (76 progetti)',
       processEyebrow: 'Come funziona',
       processTitle: 'Dall’idea al pezzo finito, senza sorprese',
       processSubtitle: 'Ogni pezzo nasce su richiesta o in piccole tirature curate nei dettagli.',
@@ -168,6 +232,7 @@
       emailCopiedToast: 'Email copiata negli appunti!',
       footerEyebrow: 'Laboratorio Custom Tech',
       footerConfig: 'Configuratore',
+      footerGallery: 'Galleria',
       footerNote: 'Orologi Casio personalizzati, stampa 3D su misura e Game Boy custom dal 2023.',
       lightboxCta: 'Personalizza questo modello',
       konamiEyebrow: 'Easter Egg Sbloccato',
@@ -238,9 +303,9 @@
       ecoLabDesc:
         'Upload your artwork or try a 1-tap demo preset, add custom text, tweak brightness & contrast, see live pricing, and export your render.',
       ecoLabCta: 'Launch Configurator',
-      ecoGamePill: 'Mini-Game · 3–5% Off',
+      ecoGamePill: 'v4.2 · 8 Dimensions',
       ecoGameDesc:
-        'A playable retro adventure right in your browser: beat the challenge to unlock real discount codes for your custom orders.',
+        'Eight dimensions, 4 bosses, and an original chiptune soundtrack right in your browser: beat the challenge to unlock server-verified discount codes.',
       ecoGameCta: 'Play now',
       ecoEbayDesc:
         'Custom Casio watches, 3D accessories, and ready-to-ship builds with tracked delivery across Italy and the European Union (zero customs).',
@@ -259,6 +324,14 @@
       galCap2: 'Game Boy Advance SP — clear shell',
       galCap3: 'Game Boy — Pokémon Dragonite theme',
       galCap4: 'Custom 3D-printed cases',
+      galCap5: 'Casio F-91W — The Legend of Zelda',
+      galCap6: 'Casio F-91W — Pokémon Blastoise',
+      galCap7: 'GBA SP IPS — Mega Charizard X',
+      galCap8: 'GBA SP IPS — Pokémon Gengar',
+      galCap9: 'Game Boy Color — Charizard',
+      galCap10: 'Nintendo DSi — Spider-Man theme',
+      galCap11: '3D Case — Umbreon VMAX',
+      galleryAllCta: 'Explore the Full Gallery (76 projects)',
       processEyebrow: 'How it works',
       processTitle: 'From idea to finished piece, zero guesswork',
       processSubtitle: 'Every piece is built to order or crafted in small curated batches.',
@@ -297,6 +370,7 @@
       emailCopiedToast: 'Email copied to clipboard!',
       footerEyebrow: 'Custom Tech Workshop',
       footerConfig: 'Configurator',
+      footerGallery: 'Gallery',
       footerNote: 'Custom Casio watches, tailor-made 3D prints, and bespoke Game Boys since 2023.',
       lightboxCta: 'Customize this model',
       konamiEyebrow: 'Easter Egg Unlocked',
@@ -504,6 +578,24 @@
       { threshold: 0.12, rootMargin: '0px 0px -30px 0px' },
     );
     revealEls.forEach((el) => observer.observe(el));
+
+    // Scroll-spy for sticky nav links
+    const navLinks = document.querySelectorAll('.nav-desktop a[href^="#"]');
+    const spySections = ['creations', 'tools', 'gallery', 'faq', 'contact']
+      .map((id) => document.getElementById(id))
+      .filter(Boolean);
+    const spyObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const id = entry.target.id;
+            navLinks.forEach((a) => a.classList.toggle('is-active', a.getAttribute('href') === `#${id}`));
+          }
+        });
+      },
+      { rootMargin: '-40% 0px -50% 0px' },
+    );
+    spySections.forEach((sec) => spyObserver.observe(sec));
   } else {
     revealEls.forEach((el) => el.classList.add('is-visible'));
   }
