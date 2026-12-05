@@ -1,1030 +1,790 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="it">
-<head>
-    <meta name="p:domain_verify" content="af7b05e46023dcc713a865e839a0b794"/>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>RetroAvia - Trasformazioni Game Boy Premium</title>
-    <style>
-        /* Reset & Base */
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
-            background: #0f0f23;
-            color: #ffffff;
-            line-height: 1.6;
-            overflow-x: hidden;
-            -webkit-font-smoothing: antialiased;
-            -moz-osx-font-smoothing: grayscale;
-        }
-
-        /* Background System */
-        .bg-system {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: 
-                radial-gradient(ellipse at top, rgba(16, 185, 129, 0.1) 0%, transparent 50%),
-                radial-gradient(ellipse at bottom, rgba(59, 130, 246, 0.08) 0%, transparent 50%),
-                #0f0f23;
-            z-index: -1;
-        }
-
-        .noise-overlay {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background-image: 
-                radial-gradient(circle at 25% 25%, rgba(16, 185, 129, 0.02) 0%, transparent 25%),
-                radial-gradient(circle at 75% 75%, rgba(59, 130, 246, 0.02) 0%, transparent 25%);
-            z-index: -1;
-            animation: subtleMove 20s ease-in-out infinite;
-        }
-
-        @keyframes subtleMove {
-            0%, 100% { transform: translate(0, 0); }
-            50% { transform: translate(-10px, -5px); }
-        }
-
-        /* Header */
-        .header {
-            position: fixed;
-            top: 0;
-            width: 100%;
-            background: rgba(15, 15, 35, 0.8);
-            backdrop-filter: blur(16px) saturate(180%);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-            z-index: 1000;
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-
-        .header.scrolled {
-            background: rgba(15, 15, 35, 0.95);
-            border-bottom-color: rgba(16, 185, 129, 0.2);
-        }
-
-        .nav-container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 2rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            height: 4rem;
-        }
-
-        .logo {
-            font-size: 1.5rem;
-            font-weight: 700;
-            color: #10b981;
-            letter-spacing: -0.02em;
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 2rem;
-            list-style: none;
-        }
-
-        .nav-links a {
-            color: rgba(255, 255, 255, 0.7);
-            text-decoration: none;
-            font-weight: 500;
-            font-size: 0.9rem;
-            transition: color 0.2s ease;
-            position: relative;
-        }
-
-        .nav-links a:hover {
-            color: #10b981;
-        }
-
-        .nav-links a::after {
-            content: '';
-            position: absolute;
-            bottom: -0.5rem;
-            left: 0;
-            width: 0;
-            height: 1px;
-            background: #10b981;
-            transition: width 0.3s ease;
-        }
-
-        .nav-links a:hover::after {
-            width: 100%;
-        }
-
-        /* Hero Section */
-        .hero {
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            padding: 6rem 2rem 4rem;
-            position: relative;
-        }
-
-        .hero-content {
-            max-width: 800px;
-            animation: fadeInUp 0.8s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-
-        .hero-badge {
-            display: inline-block;
-            padding: 0.5rem 1rem;
-            background: rgba(16, 185, 129, 0.1);
-            border: 1px solid rgba(16, 185, 129, 0.2);
-            border-radius: 50px;
-            font-size: 0.85rem;
-            font-weight: 500;
-            color: #10b981;
-            margin-bottom: 1.5rem;
-            letter-spacing: 0.02em;
-        }
-
-        .hero h1 {
-            font-size: clamp(2.5rem, 8vw, 4rem);
-            font-weight: 800;
-            line-height: 1.1;
-            margin-bottom: 1.5rem;
-            letter-spacing: -0.04em;
-            background: linear-gradient(135deg, #ffffff, #10b981);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        .hero-subtitle {
-            font-size: 1.25rem;
-            color: rgba(255, 255, 255, 0.6);
-            margin-bottom: 2rem;
-            font-weight: 400;
-            line-height: 1.5;
-        }
-
-        .cta-group {
-            display: flex;
-            gap: 1rem;
-            justify-content: center;
-            flex-wrap: wrap;
-        }
-
-        .btn-primary {
-            background: #10b981;
-            color: #0f0f23;
-            padding: 0.875rem 2rem;
-            border-radius: 8px;
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 0.95rem;
-            transition: all 0.2s ease;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-
-        .btn-primary:hover {
-            background: #059669;
-            transform: translateY(-1px);
-        }
-
-        .btn-secondary {
-            background: rgba(255, 255, 255, 0.05);
-            color: #ffffff;
-            padding: 0.875rem 2rem;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 8px;
-            text-decoration: none;
-            font-weight: 500;
-            font-size: 0.95rem;
-            transition: all 0.2s ease;
-        }
-
-        .btn-secondary:hover {
-            background: rgba(255, 255, 255, 0.08);
-            border-color: rgba(255, 255, 255, 0.2);
-        }
-
-        /* Apps Section */
-        .apps-section {
-            padding: 6rem 2rem;
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        .section-header {
-            text-align: center;
-            max-width: 600px;
-            margin: 0 auto 4rem;
-        }
-
-        .section-title {
-            font-size: 2.25rem;
-            font-weight: 700;
-            margin-bottom: 1rem;
-            letter-spacing: -0.02em;
-        }
-
-        .section-subtitle {
-            color: rgba(255, 255, 255, 0.6);
-            font-size: 1.125rem;
-            font-weight: 400;
-        }
-
-        .apps-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-            gap: 2rem;
-        }
-
-        .app-card {
-            background: rgba(255, 255, 255, 0.03);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: 16px;
-            padding: 2rem;
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .app-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: linear-gradient(135deg, rgba(16, 185, 129, 0.05), rgba(59, 130, 246, 0.05));
-            opacity: 0;
-            transition: opacity 0.3s ease;
-        }
-
-        .app-card:hover {
-            transform: translateY(-4px);
-            border-color: rgba(16, 185, 129, 0.2);
-        }
-
-        .app-card:hover::before {
-            opacity: 1;
-        }
-
-        .app-icon {
-            font-size: 2.5rem;
-            margin-bottom: 1rem;
-            display: block;
-        }
-
-        .app-card h3 {
-            font-size: 1.5rem;
-            font-weight: 600;
-            margin-bottom: 0.75rem;
-            color: #10b981;
-            position: relative;
-            z-index: 1;
-        }
-
-        .app-card p {
-            color: rgba(255, 255, 255, 0.7);
-            margin-bottom: 1.5rem;
-            line-height: 1.6;
-            position: relative;
-            z-index: 1;
-        }
-
-        .app-link {
-            background: rgba(16, 185, 129, 0.1);
-            color: #10b981;
-            padding: 0.75rem 1.5rem;
-            border-radius: 8px;
-            text-decoration: none;
-            font-weight: 500;
-            font-size: 0.9rem;
-            transition: all 0.2s ease;
-            position: relative;
-            z-index: 1;
-            display: inline-block;
-        }
-
-        .app-link:hover {
-            background: rgba(16, 185, 129, 0.15);
-        }
-
-        /* Features Section */
-        .features-section {
-            background: rgba(0, 0, 0, 0.2);
-            padding: 6rem 2rem;
-            margin: 4rem 0;
-        }
-
-        .features-container {
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        .features-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
-        }
-
-        .feature-card {
-            text-align: center;
-            padding: 1.5rem;
-        }
-
-        .feature-card .icon {
-            width: 3rem;
-            height: 3rem;
-            background: rgba(16, 185, 129, 0.1);
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: 0 auto 1rem;
-            font-size: 1.5rem;
-        }
-
-        .feature-card h3 {
-            font-size: 1.125rem;
-            font-weight: 600;
-            margin-bottom: 0.5rem;
-            color: #3b82f6;
-        }
-
-        .feature-card p {
-            color: rgba(255, 255, 255, 0.6);
-            font-size: 0.95rem;
-            line-height: 1.6;
-        }
-
-        /* Contact Section */
-        .contact-section {
-            padding: 6rem 2rem;
-            max-width: 800px;
-            margin: 0 auto;
-        }
-
-        .contact-card {
-            background: rgba(255, 255, 255, 0.03);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: 20px;
-            padding: 3rem;
-            text-align: center;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .contact-card::before {
-            content: '';
-            position: absolute;
-            top: -50%;
-            left: -50%;
-            width: 200%;
-            height: 200%;
-            background: conic-gradient(from 0deg, transparent, rgba(16, 185, 129, 0.05), transparent);
-            animation: rotate 20s linear infinite;
-            opacity: 0.3;
-        }
-
-        .contact-content {
-            position: relative;
-            z-index: 2;
-        }
-
-        .contact-card h2 {
-            font-size: 1.875rem;
-            font-weight: 700;
-            margin-bottom: 1rem;
-            color: #10b981;
-        }
-
-        .contact-card p {
-            color: rgba(255, 255, 255, 0.7);
-            margin-bottom: 2rem;
-            font-size: 1.125rem;
-            line-height: 1.6;
-        }
-
-        .contact-buttons {
-            display: flex;
-            gap: 1rem;
-            justify-content: center;
-            flex-wrap: wrap;
-        }
-
-        .contact-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.75rem;
-            padding: 1rem 1.5rem;
-            background: linear-gradient(135deg, #10b981, #059669);
-            color: #ffffff;
-            border-radius: 12px;
-            text-decoration: none;
-            font-weight: 600;
-            transition: all 0.3s ease;
-            min-width: 180px;
-            justify-content: center;
-        }
-
-        .contact-btn.email {
-            background: linear-gradient(135deg, #3b82f6, #2563eb);
-        }
-
-        .contact-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 25px rgba(16, 185, 129, 0.25);
-        }
-
-        .contact-btn.email:hover {
-            box-shadow: 0 8px 25px rgba(59, 130, 246, 0.25);
-        }
-
-        /* FAQ Section */
-        .faq-section {
-            background: rgba(0, 0, 0, 0.3);
-            padding: 6rem 2rem;
-        }
-
-        .faq-container {
-            max-width: 800px;
-            margin: 0 auto;
-        }
-
-        .faq-item {
-            background: rgba(255, 255, 255, 0.03);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: 12px;
-            margin-bottom: 1rem;
-            overflow: hidden;
-            transition: all 0.3s ease;
-        }
-
-        .faq-item:hover {
-            border-color: rgba(16, 185, 129, 0.2);
-        }
-
-        .faq-question {
-            padding: 1.5rem;
-            cursor: pointer;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            font-weight: 500;
-            transition: all 0.2s ease;
-        }
-
-        .faq-question:hover {
-            background: rgba(255, 255, 255, 0.02);
-        }
-
-        .faq-answer {
-            padding: 0 1.5rem;
-            max-height: 0;
-            overflow: hidden;
-            transition: all 0.3s ease;
-            color: rgba(255, 255, 255, 0.7);
-        }
-
-        .faq-item.active .faq-answer {
-            max-height: 150px;
-            padding: 0 1.5rem 1.5rem;
-        }
-
-        .faq-icon {
-            transition: transform 0.3s ease;
-            color: #10b981;
-        }
-
-        .faq-item.active .faq-icon {
-            transform: rotate(180deg);
-        }
-
-        /* Footer */
-        .footer {
-            background: rgba(0, 0, 0, 0.5);
-            padding: 4rem 2rem 2rem;
-            border-top: 1px solid rgba(255, 255, 255, 0.05);
-            text-align: center;
-        }
-
-        .footer-content {
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        .footer h3 {
-            font-size: 1.5rem;
-            font-weight: 600;
-            margin-bottom: 2rem;
-            color: #10b981;
-        }
-
-        .footer-links {
-            display: flex;
-            justify-content: center;
-            gap: 2rem;
-            margin-bottom: 2rem;
-            flex-wrap: wrap;
-        }
-
-        .footer-link {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            color: rgba(255, 255, 255, 0.7);
-            text-decoration: none;
-            font-weight: 500;
-            transition: color 0.2s ease;
-        }
-
-        .footer-link:hover {
-            color: #10b981;
-        }
-
-        .footer-info {
-            border-top: 1px solid rgba(255, 255, 255, 0.05);
-            padding-top: 2rem;
-        }
-
-        .footer-info p {
-            color: rgba(255, 255, 255, 0.5);
-            font-size: 0.9rem;
-            margin: 0.5rem 0;
-        }
-
-        /* Scroll to Top */
-        .scroll-top {
-            position: fixed;
-            bottom: 2rem;
-            right: 2rem;
-            width: 3rem;
-            height: 3rem;
-            background: #10b981;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: #0f0f23;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            opacity: 0;
-            pointer-events: none;
-            z-index: 1000;
-        }
-
-        .scroll-top.visible {
-            opacity: 1;
-            pointer-events: auto;
-        }
-
-        .scroll-top:hover {
-            transform: translateY(-2px);
-            background: #059669;
-        }
-
-        /* Animations */
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        @keyframes rotate {
-            from { transform: rotate(0deg); }
-            to { transform: rotate(360deg); }
-        }
-
-        /* Responsive */
-        @media (max-width: 768px) {
-            .nav-links {
-                display: none;
-            }
-            
-            .hero {
-                min-height: 90vh;
-                padding: 5rem 1rem 2rem;
-            }
-            
-            .apps-grid, .features-grid {
-                grid-template-columns: 1fr;
-                gap: 1.5rem;
-            }
-            
-            .cta-group {
-                flex-direction: column;
-                align-items: center;
-            }
-            
-            .contact-buttons {
-                flex-direction: column;
-                align-items: center;
-            }
-            
-            .footer-links {
-                flex-direction: column;
-                align-items: center;
-                gap: 1rem;
-            }
-            
-            .scroll-top {
-                bottom: 1rem;
-                right: 1rem;
-                width: 2.5rem;
-                height: 2.5rem;
-            }
-        }
-
-        @media (max-width: 480px) {
-            .nav-container {
-                padding: 0 1rem;
-            }
-            
-            .hero, .apps-section, .contact-section, .faq-section {
-                padding-left: 1rem;
-                padding-right: 1rem;
-            }
-            
-            .contact-card {
-                padding: 2rem;
-            }
-        }
-
-        /* Performance optimizations */
-        .app-card, .feature-card, .faq-item {
-            will-change: transform;
-        }
-
-        /* Reduced motion */
-        @media (prefers-reduced-motion: reduce) {
-            * {
-                animation-duration: 0.01ms !important;
-                animation-iteration-count: 1 !important;
-                transition-duration: 0.01ms !important;
-            }
-        }
-    </style>
-</head>
-<body>
-    <!-- Background -->
-    <div class="bg-system"></div>
-    <div class="noise-overlay"></div>
-
-    <!-- Header -->
-    <header class="header" id="header">
-        <div class="nav-container">
-            <div class="logo">RetroAvia</div>
-            <nav>
-                <ul class="nav-links">
-                    <li><a href="#home">Home</a></li>
-                    <li><a href="#apps">Servizi</a></li>
-                    <li><a href="#contact">Contatti</a></li>
-                    <li><a href="#faq">FAQ</a></li>
-                </ul>
-            </nav>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="p:domain_verify" content="af7b05e46023dcc713a865e839a0b794" />
+    <meta name="theme-color" content="#120e0c" />
+    <title>RetroAvia — Custom Tech, Orologi Casio Mod, Stampa 3D &amp; Game Boy</title>
+    <meta
+      name="description"
+      content="RetroAvia: micro-laboratorio di custom tech tra retro e moderno. Orologi Casio F-91W e A158W personalizzati, oggetti stampati in 3D su misura e Game Boy custom."
+    />
+    <link rel="canonical" href="https://retroavia.github.io/RetroAvia/" />
+    <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="192x192" href="./assets/icon-192.png" />
+    <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png" />
+
+    <!-- Open Graph / Twitter -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="RetroAvia" />
+    <meta property="og:locale" content="it_IT" />
+    <meta property="og:title" content="RetroAvia — Custom Tech, Casio Mod, Stampa 3D &amp; Game Boy" />
+    <meta
+      property="og:description"
+      content="Orologi Casio personalizzati, oggetti stampati in 3D su misura e Game Boy custom. Progettati al banco, configurabili online."
+    />
+    <meta property="og:image" content="https://retroavia.github.io/RetroAvia/assets/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:url" content="https://retroavia.github.io/RetroAvia/" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="RetroAvia — Custom Tech, Casio Mod, Stampa 3D &amp; Game Boy" />
+    <meta
+      name="twitter:description"
+      content="Orologi Casio personalizzati, oggetti stampati in 3D su misura e Game Boy custom."
+    />
+    <meta name="twitter:image" content="https://retroavia.github.io/RetroAvia/assets/og-image.jpg" />
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Brand",
+        "name": "RetroAvia",
+        "url": "https://retroavia.github.io/RetroAvia/",
+        "logo": "https://retroavia.github.io/RetroAvia/assets/logo-128.webp",
+        "sameAs": [
+          "https://configuratore-five.vercel.app",
+          "https://www.instagram.com/retroavia_/",
+          "https://www.ebay.it/usr/retroavia",
+          "https://it.wallapop.com/user/retroa-445893284"
+        ]
+      }
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main" data-i18n="skipToContent">Vai al contenuto principale</a>
+
+    <!-- Sticky Glass Header -->
+    <header class="site-header glass-surface" id="header">
+      <div class="container header-inner">
+        <a href="#home" class="brand-link">
+          <img src="./assets/logo-128.webp" alt="RetroAvia" width="36" height="36" class="brand-logo" />
+          <span>Retro<span class="brand-accent">Avia</span></span>
+        </a>
+
+        <nav aria-label="Navigazione principale">
+          <div class="nav-desktop">
+            <a href="#creations" data-i18n="navCreations">Creazioni</a>
+            <a href="#tools" data-i18n="navEcosystem">Ecosistema &amp; Shop</a>
+            <a href="#gallery" data-i18n="navGallery">Galleria</a>
+            <a href="#faq" data-i18n="navFaq">FAQ</a>
+            <a href="#contact" data-i18n="navContact">Contatti</a>
+          </div>
+        </nav>
+
+        <div class="header-actions">
+          <button type="button" class="lang-btn" id="langToggle" aria-label="Cambia lingua">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10" />
+              <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
+              <path d="M2 12h20" />
+            </svg>
+            <span id="langCode">IT</span>
+          </button>
+
+          <a
+            href="https://configuratore-five.vercel.app"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-primary btn-sm header-cta-desktop"
+            data-i18n="navConfigure"
+          >
+            Configura ora
+          </a>
+
+          <button
+            type="button"
+            class="icon-btn mobile-menu-btn"
+            id="mobileMenuBtn"
+            aria-label="Apri menu"
+            aria-expanded="false"
+            aria-controls="mobileDrawer"
+          >
+            <svg class="icon" id="menuOpenIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="4" x2="20" y1="6" y2="6" />
+              <line x1="4" x2="20" y1="12" y2="12" />
+              <line x1="4" x2="20" y1="18" y2="18" />
+            </svg>
+            <svg class="icon" id="menuCloseIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+              <path d="M18 6 6 18" />
+              <path d="m6 6 12 12" />
+            </svg>
+          </button>
         </div>
+      </div>
     </header>
 
-    <!-- Hero -->
-    <section class="hero" id="home">
-        <div class="hero-content">
-            <div class="hero-badge">✨ Trasformazioni Game Boy Premium dal 2023</div>
-            <h1>Dove la nostalgia diventa arte</h1>
-            <p class="hero-subtitle">
-                Trasformiamo ogni Game Boy in un pezzo unico. Modifiche professionali, 
-                design esclusivi e qualità artigianale per i veri appassionati di retrogaming.
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-drawer glass-surface" id="mobileDrawer" aria-hidden="true">
+      <a href="#creations" data-i18n="navCreations">Creazioni</a>
+      <a href="#tools" data-i18n="navEcosystem">Ecosistema &amp; Shop</a>
+      <a href="#gallery" data-i18n="navGallery">Galleria</a>
+      <a href="#faq" data-i18n="navFaq">FAQ</a>
+      <a href="#contact" data-i18n="navContact">Contatti</a>
+      <a href="https://configuratore-five.vercel.app" target="_blank" rel="noopener noreferrer" class="btn btn-primary" data-i18n="navConfigure">
+        Configura ora
+      </a>
+    </div>
+
+    <main id="main">
+      <!-- 1. Editorial Split Hero -->
+      <section class="hero" id="home">
+        <div class="hero-glow" aria-hidden="true"></div>
+        <div class="container hero-grid">
+          <div>
+            <span class="hero-badge">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z" />
+              </svg>
+              <span data-i18n="heroBadge">Custom Tech tra Retro e Moderno · dal 2023</span>
+            </span>
+
+            <h1 class="hero-title">
+              <span data-i18n="heroTitlePrefix">Oggetti iconici,</span><br />
+              <span class="text-gradient" data-i18n="heroTitleAccent">resi pezzi unici</span>
+            </h1>
+
+            <p class="hero-subtitle" data-i18n="heroSubtitle">
+              Orologi Casio personalizzati, oggetti stampati in 3D su misura e console Game Boy custom. Progettati e rifiniti al banco, con preventivo immediato online.
             </p>
-            <div class="cta-group">
-                <a href="#apps" class="btn-primary">
-                    Scopri i servizi
-                    <span>→</span>
-                </a>
-                <a href="#contact" class="btn-secondary">Inizia progetto</a>
-            </div>
-        </div>
-    </section>
 
-    <!-- Apps -->
-    <section class="apps-section" id="apps">
-        <div class="section-header">
-            <h2 class="section-title">I tuoi strumenti creativi</h2>
-            <p class="section-subtitle">
-                Tre esperienze uniche per esplorare, personalizzare e divertirti
+            <div class="cta-group hero-ctas">
+              <a href="https://configuratore-five.vercel.app" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                <span data-i18n="heroCtaPrimary">Apri il Configuratore</span>
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14" />
+                  <path d="m12 5 7 7-7 7" />
+                </svg>
+              </a>
+              <a href="#gallery" class="btn btn-secondary" data-i18n="heroCtaSecondary">Guarda i lavori</a>
+            </div>
+
+            <div class="hero-trust">
+              <span class="hero-trust-item">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z" />
+                  <path d="m7.5 4.27 9 5.15" />
+                  <polyline points="3.29 7 12 12 20.71 7" />
+                  <line x1="12" x2="12" y1="22" y2="12" />
+                </svg>
+                <span data-i18n="trustOrders">100+ vendite completate</span>
+              </span>
+              <span class="hero-trust-item">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                </svg>
+                <span data-i18n="trustRating">4,9★ Wallapop · 100% eBay</span>
+              </span>
+              <span class="hero-trust-item">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
+                  <path d="m9 12 2 2 4-4" />
+                </svg>
+                <span data-i18n="trustShipping">Spedizione tracciata UE</span>
+              </span>
+            </div>
+          </div>
+
+          <!-- Bento Showcase with real product photography -->
+          <div class="hero-bento">
+            <button type="button" class="bento-tile bento-tile--tall" data-lightbox-index="0">
+              <span class="bento-pill glass-surface" data-i18n="bentoCasioPill">da 39,90 €</span>
+              <img
+                src="./assets/gallery/casio-f91w-spiderman-watch.jpg"
+                alt="Casio A158W personalizzato a tema Spider-Man"
+                width="480"
+                height="600"
+              />
+              <span class="bento-caption" data-i18n="bentoCasioCap">Casio A158W &amp; F-91W Custom</span>
+            </button>
+
+            <button type="button" class="bento-tile" data-lightbox-index="1">
+              <span class="bento-pill glass-surface" data-i18n="bento3dPill">Box 3D</span>
+              <img
+                src="./assets/gallery/box-3d-spiderman.jpg"
+                alt="Box personalizzato stampato in 3D"
+                width="400"
+                height="440"
+              />
+              <span class="bento-caption" data-i18n="bento3dCap">Stampa 3D su misura</span>
+            </button>
+
+            <button type="button" class="bento-tile" data-lightbox-index="2">
+              <span class="bento-pill glass-surface" data-i18n="bentoGbPill">Custom Shell</span>
+              <img
+                src="./assets/gallery/gba-sp-gameboy-boot.jpg"
+                alt="Game Boy Advance SP con scocca trasparente"
+                width="400"
+                height="440"
+              />
+              <span class="bento-caption" data-i18n="bentoGbCap">Game Boy Collector Mod</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Le 3 Linee del Laboratorio -->
+      <section class="section" id="creations">
+        <div class="container">
+          <div class="section-head reveal">
+            <p class="eyebrow" data-i18n="linesEyebrow">Le nostre creazioni</p>
+            <h2 class="section-title" data-i18n="linesTitle">Tre anime, un solo banco da lavoro</h2>
+            <p class="section-subtitle" data-i18n="linesSubtitle">
+              Dalla micro-personalizzazione sugli orologi digitali fino alla stampa 3D dedicata e al modding di console portatili.
             </p>
+          </div>
+
+          <div class="lines-grid">
+            <!-- Casio -->
+            <article class="line-card reveal">
+              <div class="line-thumbs">
+                <div class="line-icon-box" aria-hidden="true">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="6" />
+                    <polyline points="12 10 12 12 13 13" />
+                    <path d="m16.13 7.66-.81-4.05a2 2 0 0 0-2-1.61h-2.68a2 2 0 0 0-2 1.61l-.78 4.05" />
+                    <path d="m7.88 16.36.8 4a2 2 0 0 0 2 1.61h2.72a2 2 0 0 0 2-1.61l.81-4.05" />
+                  </svg>
+                </div>
+                <img src="./assets/products/casio-f91w-thumb.webp" alt="Casio F-91W" width="52" height="52" loading="lazy" class="line-thumb" />
+                <img src="./assets/products/casio-a158w-thumb.webp" alt="Casio A158W" width="52" height="52" loading="lazy" class="line-thumb" />
+              </div>
+              <span class="line-tag" data-i18n="line1Tag">Casio F-91W · A158W</span>
+              <h3 class="line-title" data-i18n="line1Title">Orologi Casio Mod</h3>
+              <p class="line-desc" data-i18n="line1Desc">
+                Quadranti personalizzati con la tua grafica o tema preferito, leggibilità digitale preservata e possibilità di abbinare il box in carta o stampato in 3D.
+              </p>
+              <ul class="line-specs">
+                <li data-i18n="line1Spec1">Da 39,90 €</li>
+                <li data-i18n="line1Spec2">Box Carta +5 € / 3D +10 €</li>
+                <li data-i18n="line1Spec3">Pronto in ~1 settimana</li>
+              </ul>
+              <a href="https://configuratore-five.vercel.app/orologi" target="_blank" rel="noopener noreferrer" class="line-cta">
+                <span data-i18n="line1Cta">Configura un Casio</span>
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14" />
+                  <path d="m12 5 7 7-7 7" />
+                </svg>
+              </a>
+            </article>
+
+            <!-- 3D Printing -->
+            <article class="line-card reveal">
+              <div class="line-thumbs">
+                <div class="line-icon-box" aria-hidden="true">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z" />
+                    <path d="m3.3 7 8.7 5 8.7-5" />
+                    <path d="M12 22V12" />
+                  </svg>
+                </div>
+                <img src="./assets/gallery/box-3d-spiderman.jpg" alt="Box 3D personalizzato" width="52" height="52" loading="lazy" class="line-thumb line-thumb--cover" />
+                <img src="./assets/gallery/pokemon-3d-cases-trio.jpg" alt="Custodie 3D" width="52" height="52" loading="lazy" class="line-thumb line-thumb--cover" />
+              </div>
+              <span class="line-tag" data-i18n="line2Tag">Box · Custodie · Desk Setup</span>
+              <h3 class="line-title" data-i18n="line2Title">Stampa 3D &amp; Accessori</h3>
+              <p class="line-desc" data-i18n="line2Desc">
+                Box espositivi su misura per orologi, custodie rigide e grip per console, portachiavi, stand da scrivania e piccoli oggetti tech stampati in multicolore.
+              </p>
+              <ul class="line-specs">
+                <li data-i18n="line2Spec1">Stampa multicolore</li>
+                <li data-i18n="line2Spec2">Incastri precisi</li>
+                <li data-i18n="line2Spec3">Su richiesta in DM</li>
+              </ul>
+              <a href="#tools" class="line-cta">
+                <span data-i18n="line2Cta">Vedi gli shop ufficiali</span>
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14" />
+                  <path d="m12 5 7 7-7 7" />
+                </svg>
+              </a>
+            </article>
+
+            <!-- Game Boy -->
+            <article class="line-card reveal">
+              <div class="line-thumbs">
+                <div class="line-icon-box" aria-hidden="true">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="6" x2="10" y1="11" y2="11" />
+                    <line x1="8" x2="8" y1="9" y2="13" />
+                    <line x1="15" x2="15.01" y1="12" y2="12" />
+                    <line x1="18" x2="18.01" y1="10" y2="10" />
+                    <path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z" />
+                  </svg>
+                </div>
+                <img src="./assets/products/gba-sp-thumb.webp" alt="Game Boy Advance SP" width="52" height="52" loading="lazy" class="line-thumb" />
+                <img src="./assets/products/gba-color-thumb.webp" alt="Game Boy Color" width="52" height="52" loading="lazy" class="line-thumb" />
+                <img src="./assets/products/gba-advance-thumb.webp" alt="Game Boy Advance" width="52" height="52" loading="lazy" class="line-thumb" />
+              </div>
+              <span class="line-tag" data-i18n="line3Tag">GBA SP · GBC · GBA</span>
+              <h3 class="line-title" data-i18n="line3Title">Game Boy Custom</h3>
+              <p class="line-desc" data-i18n="line3Desc">
+                Progetti curati di livello collezionistico: scocche stampate UV, schermi IPS V3 ad alta luminosità, kit LED, ricarica USB-C e batterie maggiorate.
+              </p>
+              <ul class="line-specs">
+                <li data-i18n="line3Spec1">Da 80 €</li>
+                <li data-i18n="line3Spec2">−50 € con tua console</li>
+                <li data-i18n="line3Spec3">4–5 settimane</li>
+              </ul>
+              <a href="https://configuratore-five.vercel.app/console" target="_blank" rel="noopener noreferrer" class="line-cta">
+                <span data-i18n="line3Cta">Configura un Game Boy</span>
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14" />
+                  <path d="m12 5 7 7-7 7" />
+                </svg>
+              </a>
+            </article>
+          </div>
         </div>
-        
-        <div class="apps-grid">
-            <div class="app-card">
-                <span class="app-icon">🎨</span>
-                <h3>Portfolio Progetti</h3>
-                <p>
-                    Esplora le nostre creazioni più iconiche. Ogni Game Boy racconta una storia 
-                    di passione e innovazione tecnica.
+      </section>
+
+      <!-- 3. Ecosystem & Official Shops -->
+      <section class="section" id="tools">
+        <div class="container">
+          <div class="section-head reveal">
+            <p class="eyebrow" data-i18n="ecoEyebrow">Strumenti &amp; Shop</p>
+            <h2 class="section-title" data-i18n="ecoTitle">Tutto l’ecosistema RetroAvia, collegato</h2>
+            <p class="section-subtitle" data-i18n="ecoSubtitle">
+              Progetta il tuo pezzo nel configuratore interattivo, gioca per sbloccare sconti oppure acquista subito i pezzi pronti nei nostri store.
+            </p>
+          </div>
+
+          <div class="ecosystem-grid">
+            <div class="eco-card eco-card--featured reveal">
+              <div>
+                <div class="eco-head">
+                  <div class="eco-icon" aria-hidden="true">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                      <line x1="4" x2="20" y1="21" y2="21" />
+                      <line x1="4" x2="20" y1="14" y2="14" />
+                      <line x1="4" x2="20" y1="7" y2="7" />
+                      <circle cx="9" cy="7" r="2" />
+                      <circle cx="15" cy="14" r="2" />
+                      <circle cx="10" cy="21" r="2" />
+                    </svg>
+                  </div>
+                  <span class="eco-pill" data-i18n="ecoLabPill">Nuovo · Live</span>
+                </div>
+                <h3 class="eco-title" data-i18n="ecoLabTitle">RetroAvia Lab — Configuratore 2D</h3>
+                <p class="eco-desc" data-i18n="ecoLabDesc">
+                  Carica un’immagine o prova un preset demo, aggiungi testo personalizzato, regola luminosità e contrasto, vedi il prezzo in tempo reale ed esporta il render.
                 </p>
-                <a href="https://retroavia.github.io/Galleria" target="_blank" class="app-link">
-                    Sfoglia galleria
-                </a>
+              </div>
+              <a href="https://configuratore-five.vercel.app" target="_blank" rel="noopener noreferrer" class="eco-link">
+                <span data-i18n="ecoLabCta">Lancia il Configuratore</span>
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 17 17 7" />
+                  <path d="M7 7h10v10" />
+                </svg>
+              </a>
             </div>
 
-            <div class="app-card">
-                <span class="app-icon">⚡</span>
-                <h3>Configuratore Custom</h3>
-                <p>
-                    Progetta la tua console ideale. Scegli colori, componenti e modifiche 
-                    per creare qualcosa di veramente tuo.
+            <div class="eco-card reveal">
+              <div>
+                <div class="eco-head">
+                  <div class="eco-icon" aria-hidden="true">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                      <polygon points="6 3 20 12 6 21 6 3" />
+                    </svg>
+                  </div>
+                  <span class="eco-pill" data-i18n="ecoGamePill">Mini-Game · 3–5% Off</span>
+                </div>
+                <h3 class="eco-title">The Dark Chronicles</h3>
+                <p class="eco-desc" data-i18n="ecoGameDesc">
+                  Un’avventura retro giocabile direttamente dal browser: completa la sfida e sblocca codici sconto reali da usare sui tuoi ordini personalizzati.
                 </p>
-                <a href="https://retroavia.github.io/CustomRetroAvia" target="_blank" class="app-link">
-                    Inizia configurazione
-                </a>
+              </div>
+              <a href="https://retroavia.github.io/RetroAvia-The-Dark-Chronicles" target="_blank" rel="noopener noreferrer" class="eco-link">
+                <span data-i18n="ecoGameCta">Gioca ora</span>
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 17 17 7" />
+                  <path d="M7 7h10v10" />
+                </svg>
+              </a>
             </div>
 
-            <div class="app-card">
-                <span class="app-icon">🎮</span>
-                <h3>The Dark Chronicles</h3>
-                <p>
-                    Gioca e sblocca sconti esclusivi. Un'avventura retro che premia 
-                    la tua abilità con vantaggi reali.
+            <div class="eco-card reveal" id="shops">
+              <div>
+                <div class="eco-head">
+                  <div class="eco-icon" aria-hidden="true">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
+                      <path d="M3 6h18" />
+                      <path d="M16 10a4 4 0 0 1-8 0" />
+                    </svg>
+                  </div>
+                  <span class="eco-pill">100% Feedback · UE</span>
+                </div>
+                <h3 class="eco-title">RetroAvia su eBay</h3>
+                <p class="eco-desc" data-i18n="ecoEbayDesc">
+                  Orologi Casio mod, accessori 3D e pezzi pronti alla spedizione con corriere tracciato in Italia e in tutta l’Unione Europea (zero dogana).
                 </p>
-                <a href="https://retroavia.github.io/RetroAvia-The-Dark-Chronicles" target="_blank" class="app-link">
-                    Accetta la sfida
-                </a>
+              </div>
+              <a href="https://www.ebay.it/usr/retroavia" target="_blank" rel="noopener noreferrer" class="eco-link">
+                <span data-i18n="ecoEbayCta">Vai allo shop eBay</span>
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 17 17 7" />
+                  <path d="M7 7h10v10" />
+                </svg>
+              </a>
             </div>
+
+            <div class="eco-card reveal">
+              <div>
+                <div class="eco-head">
+                  <div class="eco-icon" aria-hidden="true">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                      <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                    </svg>
+                  </div>
+                  <span class="eco-pill">100+ Vendite · 4,9★</span>
+                </div>
+                <h3 class="eco-title">RetroAvia su Wallapop</h3>
+                <p class="eco-desc" data-i18n="ecoWallapopDesc">
+                  Catalogo completo con oltre 100 vendite concluse e media di 4,9 su 5: orologi Casio F-91W, custodie 3D, stand e scocche custom.
+                </p>
+              </div>
+              <a href="https://it.wallapop.com/user/retroa-445893284" target="_blank" rel="noopener noreferrer" class="eco-link">
+                <span data-i18n="ecoWallapopCta">Apri catalogo Wallapop</span>
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 17 17 7" />
+                  <path d="M7 7h10v10" />
+                </svg>
+              </a>
+            </div>
+          </div>
         </div>
-    </section>
+      </section>
 
-    <!-- Features -->
-    <section class="features-section">
-        <div class="features-container">
-            <div class="section-header">
-                <h2 class="section-title">Perché scegliere RetroAvia</h2>
-                <p class="section-subtitle">
-                    Esperienza, qualità e passione in ogni singolo dettaglio
-                </p>
+      <!-- 4. Integrated Real Gallery + Filter + Lightbox -->
+      <section class="section" id="gallery">
+        <div class="container">
+          <div class="gallery-toolbar reveal">
+            <div class="section-head">
+              <p class="eyebrow" data-i18n="galleryEyebrow">Lavori realizzati</p>
+              <h2 class="section-title" data-i18n="galleryTitle">Dal banco alle mani dei clienti</h2>
             </div>
 
-            <div class="features-grid">
-                <div class="feature-card">
-                    <div class="icon">🔬</div>
-                    <h3>Precisione artigianale</h3>
-                    <p>Ogni modifica è eseguita a mano con strumenti professionali e componenti selezionati</p>
-                </div>
-
-                <div class="feature-card">
-                    <div class="icon">💎</div>
-                    <h3>Design esclusivi</h3>
-                    <p>Creazioni uniche che non troverai altrove, pensate per chi cerca l'originalità</p>
-                </div>
-
-                <div class="feature-card">
-                    <div class="icon">⚡</div>
-                    <h3>Tempi garantiti</h3>
-                    <p>Consegna in 14-21 giorni lavorativi con aggiornamenti costanti sui progressi</p>
-                </div>
-
-                <div class="feature-card">
-                    <div class="icon">🛡️</div>
-                    <h3>Qualità testata</h3>
-                    <p>Controlli rigorosi su ogni console per garantire prestazioni durature nel tempo</p>
-                </div>
-
-                <div class="feature-card">
-                    <div class="icon">💬</div>
-                    <h3>Supporto dedicato</h3>
-                    <p>Assistenza personalizzata via Instagram per ogni fase del tuo progetto</p>
-                </div>
-
-                <div class="feature-card">
-                    <div class="icon">🌟</div>
-                    <h3>Passione autentica</h3>
-                    <p>Nato dall'amore per il retrogaming, ogni progetto riflette la nostra dedizione</p>
-                </div>
+            <div class="filter-pills" role="group" aria-label="Filtra galleria">
+              <button type="button" class="filter-pill is-active" data-filter="all" data-i18n="filterAll">Tutti</button>
+              <button type="button" class="filter-pill" data-filter="casio" data-i18n="filterCasio">Casio</button>
+              <button type="button" class="filter-pill" data-filter="3d" data-i18n="filter3d">Stampa 3D</button>
+              <button type="button" class="filter-pill" data-filter="gameboy" data-i18n="filterGb">Game Boy</button>
             </div>
+          </div>
+
+          <div class="gallery-grid" id="galleryGrid">
+            <button type="button" class="gallery-card reveal" data-category="casio" data-lightbox-index="0">
+              <img src="./assets/gallery/casio-f91w-spiderman-watch.jpg" alt="Casio A158W personalizzato con display a tema Spider-Man" width="400" height="500" loading="lazy" />
+              <span class="gallery-expand glass-surface" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m15 3 6 6" /><path d="M10 14 21 3" /><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg>
+              </span>
+              <span class="gallery-caption" data-i18n="galCap0">Casio A158W — tema Spider-Man</span>
+            </button>
+
+            <button type="button" class="gallery-card reveal" data-category="3d" data-lightbox-index="1">
+              <img src="./assets/gallery/box-3d-spiderman.jpg" alt="Box 3D personalizzato Casio x Spider-Man" width="400" height="500" loading="lazy" />
+              <span class="gallery-expand glass-surface" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m15 3 6 6" /><path d="M10 14 21 3" /><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg>
+              </span>
+              <span class="gallery-caption" data-i18n="galCap1">Box 3D su misura abbinato all’orologio</span>
+            </button>
+
+            <button type="button" class="gallery-card reveal" data-category="gameboy" data-lightbox-index="2">
+              <img src="./assets/gallery/gba-sp-gameboy-boot.jpg" alt="Game Boy Advance SP con scocca viola trasparente" width="400" height="500" loading="lazy" />
+              <span class="gallery-expand glass-surface" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m15 3 6 6" /><path d="M10 14 21 3" /><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg>
+              </span>
+              <span class="gallery-caption" data-i18n="galCap2">Game Boy Advance SP — scocca trasparente</span>
+            </button>
+
+            <button type="button" class="gallery-card reveal" data-category="gameboy" data-lightbox-index="3">
+              <img src="./assets/gallery/gba-advance-dragonite.jpg" alt="Game Boy personalizzato con grafica Dragonite Pokémon" width="400" height="500" loading="lazy" />
+              <span class="gallery-expand glass-surface" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m15 3 6 6" /><path d="M10 14 21 3" /><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg>
+              </span>
+              <span class="gallery-caption" data-i18n="galCap3">Game Boy — tema Pokémon Dragonite</span>
+            </button>
+
+            <button type="button" class="gallery-card reveal" data-category="3d" data-lightbox-index="4">
+              <img src="./assets/gallery/pokemon-3d-cases-trio.jpg" alt="Tre custodie stampate in 3D con incisioni Pokémon" width="400" height="500" loading="lazy" />
+              <span class="gallery-expand glass-surface" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m15 3 6 6" /><path d="M10 14 21 3" /><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg>
+              </span>
+              <span class="gallery-caption" data-i18n="galCap4">Custodie 3D su misura</span>
+            </button>
+          </div>
         </div>
-    </section>
+      </section>
 
-    <!-- Contact -->
-    <section class="contact-section" id="contact">
-        <div class="contact-card">
-            <div class="contact-content">
-                <h2>Hai un'idea in mente?</h2>
-                <p>
-                    Raccontaci il tuo progetto e realizzeremo insieme 
-                    il Game Boy che hai sempre sognato.
-                </p>
-                <div class="contact-buttons">
-                    <a href="https://www.instagram.com/retroavia_" target="_blank" class="contact-btn">
-                        <span>📱</span>
-                        <span>Instagram</span>
-                    </a>
-                    <a href="mailto:retroavia10@gmail.com" class="contact-btn email">
-                        <span>✉️</span>
-                        <span>Email</span>
-                    </a>
-                </div>
+      <!-- 5. Process & Verified Marketplace Stats -->
+      <section class="section" id="process">
+        <div class="container">
+          <div class="section-head section-head--center reveal">
+            <p class="eyebrow" data-i18n="processEyebrow">Come funziona</p>
+            <h2 class="section-title" data-i18n="processTitle">Dall’idea al pezzo finito, senza sorprese</h2>
+            <p class="section-subtitle" data-i18n="processSubtitle">
+              Ogni pezzo nasce su richiesta o in piccole tirature curate nei dettagli.
+            </p>
+          </div>
+
+          <div class="steps-grid">
+            <div class="step-card reveal">
+              <div class="step-icon" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
+              </div>
+              <span class="step-num" data-i18n="step1Num">Passo 1</span>
+              <h3 class="step-title" data-i18n="step1Title">Personalizza</h3>
+              <p class="step-desc" data-i18n="step1Desc">Scegli Casio o Game Boy nel configuratore, carica la tua immagine o usa un preset e posizionala.</p>
             </div>
-        </div>
-    </section>
 
-    <!-- FAQ -->
-    <section class="faq-section" id="faq">
-        <div class="faq-container">
-            <div class="section-header">
-                <h2 class="section-title">Domande frequenti</h2>
-                <p class="section-subtitle">
-                    Tutto quello che devi sapere sui nostri servizi
-                </p>
+            <div class="step-card reveal">
+              <div class="step-icon" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+              </div>
+              <span class="step-num" data-i18n="step2Num">Passo 2</span>
+              <h3 class="step-title" data-i18n="step2Title">Vedi il preventivo</h3>
+              <p class="step-desc" data-i18n="step2Desc">Seleziona box, finiture o mod tecniche: il totale si aggiorna in tempo reale senza impegno.</p>
+            </div>
+
+            <div class="step-card reveal">
+              <div class="step-icon" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+              </div>
+              <span class="step-num" data-i18n="step3Num">Passo 3</span>
+              <h3 class="step-title" data-i18n="step3Title">Invia &amp; conferma</h3>
+              <p class="step-desc" data-i18n="step3Desc">Mandaci render e codice richiesta su Instagram o email: confermiamo insieme prima di iniziare.</p>
+            </div>
+
+            <div class="step-card reveal">
+              <div class="step-icon" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l2-1.14"/><path d="m7.5 4.27 9 5.15"/><polyline points="3.29 7 12 12 20.71 7"/><line x1="12" x2="12" y1="22" y2="12"/><path d="m16 18 2 2 4-4"/></svg>
+              </div>
+              <span class="step-num" data-i18n="step4Num">Passo 4</span>
+              <h3 class="step-title" data-i18n="step4Title">Ricevilo a casa</h3>
+              <p class="step-desc" data-i18n="step4Desc">Circa 1 settimana per gli orologi e 4–5 settimane per i Game Boy, con spedizione tracciata in UE.</p>
+            </div>
+          </div>
+
+          <div class="stats-grid reveal">
+            <div class="stat-card">
+              <svg class="icon" style="color: var(--accent)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l2-1.14"/><path d="m16 18 2 2 4-4"/></svg>
+              <p class="stat-value">100+</p>
+              <p class="stat-label" data-i18n="stat1">Vendite concluse tra Wallapop ed eBay</p>
+            </div>
+            <div class="stat-card">
+              <svg class="icon" style="color: var(--accent)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <p class="stat-value">4,9 / 5</p>
+              <p class="stat-label" data-i18n="stat2">Media su 45 recensioni verificate Wallapop</p>
+            </div>
+            <div class="stat-card">
+              <svg class="icon" style="color: var(--accent)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+              <p class="stat-value">100%</p>
+              <p class="stat-label" data-i18n="stat3">Feedback positivi su eBay Italia</p>
+            </div>
+            <div class="stat-card">
+              <svg class="icon" style="color: var(--accent)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
+              <p class="stat-value">UE</p>
+              <p class="stat-label" data-i18n="stat4">Spedizione tracciata Italia &amp; Europa senza dogana</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. Accessible FAQ Accordion -->
+      <section class="section" id="faq">
+        <div class="container" style="max-width: 52rem;">
+          <div class="section-head reveal">
+            <p class="eyebrow" data-i18n="faqEyebrow">Domande frequenti</p>
+            <h2 class="section-title" data-i18n="faqTitle">Tutto quello che devi sapere</h2>
+          </div>
+
+          <div class="faq-list">
+            <div class="faq-item is-open">
+              <button type="button" class="faq-trigger" aria-expanded="true" aria-controls="faq-p1">
+                <span data-i18n="faqQ1">Quali sono i tempi di realizzazione?</span>
+                <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="faq-panel" id="faq-p1">
+                <div class="faq-panel-inner">
+                  <p data-i18n="faqA1">Circa 1 settimana lavorativa per gli orologi Casio personalizzati e 4–5 settimane per i Game Boy custom, dalla conferma della richiesta.</p>
+                </div>
+              </div>
             </div>
 
             <div class="faq-item">
-                <div class="faq-question">
-                    <span>Quanto tempo richiede una modifica?</span>
-                    <span class="faq-icon">▼</span>
+              <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-p2">
+                <span data-i18n="faqQ2">Come funziona la spedizione in Italia e in Europa?</span>
+                <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="faq-panel" id="faq-p2">
+                <div class="faq-panel-inner">
+                  <p data-i18n="faqA2">Spediamo con corriere tracciato in Italia (€5,99) e in tutta l’Unione Europea (da €11,90), senza dogana né costi aggiuntivi alla consegna.</p>
                 </div>
-                <div class="faq-answer">
-                    <p>Le modifiche standard richiedono 14-21 giorni lavorativi. Per progetti complessi potrebbero servire fino a 30 giorni. Ti terremo sempre aggiornato sui progressi.</p>
-                </div>
+              </div>
             </div>
 
             <div class="faq-item">
-                <div class="faq-question">
-                    <span>Posso inviare la mia console?</span>
-                    <span class="faq-icon">▼</span>
+              <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-p3">
+                <span data-i18n="faqQ3">Come posso pagare e quanto costa il preventivo?</span>
+                <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="faq-panel" id="faq-p3">
+                <div class="faq-panel-inner">
+                  <p data-i18n="faqA3">Il configuratore è gratuito e senza addebiti immediati. Dopo la conferma del progetto puoi pagare tramite PayPal Beni e Servizi, bonifico o attraverso i nostri shop ufficiali eBay e Wallapop.</p>
                 </div>
-                <div class="faq-answer">
-                    <p>Certamente. Accettiamo console fornite dal cliente oppure possiamo procurarne una noi. Contattaci per le modalità di spedizione sicura.</p>
-                </div>
+              </div>
             </div>
 
             <div class="faq-item">
-                <div class="faq-question">
-                    <span>Come posso pagare?</span>
-                    <span class="faq-icon">▼</span>
+              <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-p4">
+                <span data-i18n="faqQ4">Posso inviare il mio Game Boy da modificare?</span>
+                <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="faq-panel" id="faq-p4">
+                <div class="faq-panel-inner">
+                  <p data-i18n="faqA4">Sì: selezionando l’opzione «Game Boy fornito da te» nel configuratore ricevi 50 € di sconto sul totale. Alla conferma ti forniamo i dettagli per la spedizione al laboratorio.</p>
                 </div>
-                <div class="faq-answer">
-                    <p>Accettiamo Bonifico, PayPal, Vinted, Subito e Wallapop. Richiediamo il 50% di anticipo per avviare il lavoro, il saldo alla consegna.</p>
-                </div>
+              </div>
             </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-p5">
+                <span data-i18n="faqQ5">Realizzate oggetti 3D o temi su richiesta non presenti in catalogo?</span>
+                <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="faq-panel" id="faq-p5">
+                <div class="faq-panel-inner">
+                  <p data-i18n="faqA5">Sì, oltre ai modelli configurabili realizziamo box 3D, custodie, stand e personalizzazioni su misura. Scrivici in DM su Instagram @retroavia_ o via email con la tua idea.</p>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
-    </section>
+      </section>
+
+      <!-- 7. Contact Studio Card -->
+      <section class="section" id="contact">
+        <div class="container" style="max-width: 54rem;">
+          <div class="contact-card reveal">
+            <p class="eyebrow" data-i18n="contactEyebrow">Parliamone</p>
+            <h2 class="section-title" data-i18n="contactTitle">Hai un’idea in mente?</h2>
+            <p class="section-subtitle" style="margin-inline: auto; max-width: 34rem;" data-i18n="contactDesc">
+              Configura il tuo pezzo in autonomia oppure scrivici direttamente per una stampa 3D o un orologio personalizzato su misura.
+            </p>
+
+            <div class="contact-actions">
+              <a href="https://ig.me/m/retroavia_" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+                <span>Instagram @retroavia_</span>
+              </a>
+
+              <a href="mailto:retroaviaofficial@gmail.com" class="btn btn-secondary">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                <span>retroaviaofficial@gmail.com</span>
+              </a>
+
+              <button type="button" class="btn btn-secondary" id="copyEmailBtn">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                <span data-i18n="copyEmail">Copia email</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
 
     <!-- Footer -->
-    <footer class="footer">
-        <div class="footer-content">
-            <h3>RetroAvia</h3>
-            <div class="footer-links">
-                <a href="https://www.instagram.com/retroavia_" target="_blank" class="footer-link">
-                    <span>📱</span>
-                    <span>@retroavia_</span>
-                </a>
-                <a href="mailto:retroavia10@gmail.com" class="footer-link">
-                    <span>✉️</span>
-                    <span>retroavia10@gmail.com</span>
-                </a>
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-top">
+          <div style="display: flex; align-items: center; gap: 0.85rem;">
+            <img src="./assets/logo-128.webp" alt="RetroAvia" width="48" height="48" loading="lazy" class="brand-logo" style="width: 3rem; height: 3rem;" />
+            <div>
+              <p class="eyebrow" data-i18n="footerEyebrow">Laboratorio Custom Tech</p>
+              <p style="font-size: 1.05rem; font-weight: 800;">RetroAvia</p>
             </div>
-            <div class="footer-info">
-                <p>RetroAvia - Trasformazioni Game Boy premium dal 2023</p>
-                <p>&copy; 2025 RetroAvia. Artigianato digitale, passione autentica.</p>
-            </div>
+          </div>
+
+          <div class="footer-social-links">
+            <a href="https://configuratore-five.vercel.app" target="_blank" rel="noopener noreferrer" data-i18n="footerConfig">Configuratore</a>
+            <a href="https://www.instagram.com/retroavia_/" target="_blank" rel="noopener noreferrer">Instagram</a>
+            <a href="https://www.tiktok.com/@retroavia_" target="_blank" rel="noopener noreferrer">TikTok</a>
+            <a href="https://www.youtube.com/@RetroAvia-Official" target="_blank" rel="noopener noreferrer">YouTube</a>
+            <a href="https://www.ebay.it/usr/retroavia" target="_blank" rel="noopener noreferrer">eBay</a>
+            <a href="https://it.wallapop.com/user/retroa-445893284" target="_blank" rel="noopener noreferrer">Wallapop</a>
+            <a href="https://linktr.ee/RetroAviaOfficial" target="_blank" rel="noopener noreferrer">Linktree</a>
+          </div>
         </div>
+
+        <div class="footer-bottom">
+          <p data-i18n="footerNote">Orologi Casio personalizzati, stampa 3D su misura e Game Boy custom dal 2023.</p>
+          <p>&copy; <span id="yearNow">2026</span> RetroAvia.</p>
+        </div>
+      </div>
     </footer>
 
-    <!-- Scroll to Top -->
-    <div class="scroll-top" id="scrollTop">↑</div>
+    <!-- Lightbox Dialog -->
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle" hidden>
+      <div class="lightbox-dialog" id="lightboxDialog">
+        <div class="lightbox-media">
+          <img id="lightboxImg" src="" alt="" />
+          <button type="button" class="lightbox-ctrl lightbox-close glass-surface" id="lightboxClose" aria-label="Chiudi">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+          </button>
+          <button type="button" class="lightbox-ctrl lightbox-prev glass-surface" id="lightboxPrev" aria-label="Precedente">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+          </button>
+          <button type="button" class="lightbox-ctrl lightbox-next glass-surface" id="lightboxNext" aria-label="Successivo">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+          </button>
+        </div>
+        <div class="lightbox-footer">
+          <div>
+            <p class="lightbox-counter" id="lightboxCounter">1 / 5</p>
+            <p class="lightbox-title" id="lightboxTitle"></p>
+          </div>
+          <a href="https://configuratore-five.vercel.app" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" id="lightboxCta">
+            <span data-i18n="lightboxCta">Personalizza questo modello</span>
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
 
-    <script>
-        // Header scroll effect
-        const header = document.getElementById('header');
-        const scrollTop = document.getElementById('scrollTop');
+    <!-- Konami Secret Modal -->
+    <div class="konami-modal" id="konamiModal" role="dialog" aria-modal="true" aria-labelledby="konamiTitle" hidden>
+      <div class="konami-card">
+        <p class="eyebrow" data-i18n="konamiEyebrow">Easter Egg Sbloccato</p>
+        <h3 id="konamiTitle" style="margin-top: 0.4rem; font-size: 1.35rem; font-weight: 800;" data-i18n="konamiTitle">Codice Konami Attivato!</h3>
+        <p style="margin-top: 0.5rem; font-size: 0.9rem; color: var(--ink-muted);" data-i18n="konamiDesc">
+          Hai sbloccato uno sconto esclusivo del 10% sul tuo prossimo ordine personalizzato. Inviaci questo codice su Instagram:
+        </p>
+        <div class="konami-code-pill">KONAMI10</div>
+        <div style="display: flex; flex-wrap: wrap; gap: 0.6rem; justify-content: center; margin-top: 0.5rem;">
+          <button type="button" class="btn btn-primary btn-sm" id="copyKonamiBtn" data-i18n="konamiCopy">Copia codice</button>
+          <a href="https://ig.me/m/retroavia_" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">Instagram DM</a>
+          <button type="button" class="btn btn-secondary btn-sm" id="closeKonamiBtn" data-i18n="closeLabel">Chiudi</button>
+        </div>
+      </div>
+    </div>
 
-        function handleScroll() {
-            const scrollY = window.scrollY;
-            
-            // Header effect
-            if (scrollY > 50) {
-                header.classList.add('scrolled');
-            } else {
-                header.classList.remove('scrolled');
-            }
-            
-            // Scroll to top button
-            if (scrollY > 300) {
-                scrollTop.classList.add('visible');
-            } else {
-                scrollTop.classList.remove('visible');
-            }
-        }
+    <!-- Scroll to top & Toast -->
+    <button type="button" class="scroll-top glass-surface" id="scrollTop" aria-label="Torna in cima">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>
+    </button>
+    <div class="toast glass-surface" id="toast" role="status" aria-live="polite"></div>
 
-        window.addEventListener('scroll', handleScroll);
-
-        // Smooth scroll for anchor links
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    const headerHeight = header.offsetHeight;
-                    const targetPosition = target.offsetTop - headerHeight - 20;
-                    window.scrollTo({
-                        top: targetPosition,
-                        behavior: 'smooth'
-                    });
-                }
-            });
-        });
-
-        // FAQ toggle
-        document.querySelectorAll('.faq-question').forEach(question => {
-            question.addEventListener('click', function() {
-                const faqItem = this.parentElement;
-                const isActive = faqItem.classList.contains('active');
-                
-                // Close all other FAQs
-                document.querySelectorAll('.faq-item').forEach(item => {
-                    if (item !== faqItem) {
-                        item.classList.remove('active');
-                    }
-                });
-                
-                // Toggle current FAQ
-                faqItem.classList.toggle('active', !isActive);
-            });
-        });
-
-        // Scroll to top functionality
-        scrollTop.addEventListener('click', () => {
-            window.scrollTo({
-                top: 0,
-                behavior: 'smooth'
-            });
-        });
-
-        // Konami code
-        let konamiCode = [];
-        const konamiSequence = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'KeyB', 'KeyA'];
-        
-        document.addEventListener('keydown', function(e) {
-            konamiCode.push(e.code);
-            if (konamiCode.length > konamiSequence.length) {
-                konamiCode.shift();
-            }
-            
-            if (konamiCode.join(',') === konamiSequence.join(',')) {
-                // Subtle effect
-                document.body.style.filter = 'hue-rotate(0deg)';
-                document.body.style.animation = 'none';
-                document.body.offsetHeight; // Trigger reflow
-                document.body.style.animation = 'rainbow 2s ease-in-out';
-                
-                setTimeout(() => {
-                    alert('🎮 Codice Konami attivato!\n\nHai sbloccato uno sconto esclusivo del 10%.\nContattaci su Instagram @retroavia_ con il codice "KONAMI25" per riscattarlo!');
-                    document.body.style.animation = 'none';
-                    document.body.style.filter = 'none';
-                }, 2000);
-                
-                konamiCode = [];
-            }
-        });
-
-        // Add rainbow keyframes
-        const style = document.createElement('style');
-        style.textContent = `
-            @keyframes rainbow {
-                0% { filter: hue-rotate(0deg); }
-                100% { filter: hue-rotate(360deg); }
-            }
-        `;
-        document.head.appendChild(style);
-
-        // Performance optimization - throttle scroll
-        let ticking = false;
-        function optimizedScroll() {
-            if (!ticking) {
-                requestAnimationFrame(handleScroll);
-                ticking = true;
-                setTimeout(() => ticking = false, 16);
-            }
-        }
-
-        window.addEventListener('scroll', optimizedScroll, { passive: true });
-    </script>
-</body>
+    <script src="./app.js" defer></script>
+  </body>
 </html>
