@@ -5,10 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="p:domain_verify" content="af7b05e46023dcc713a865e839a0b794" />
     <meta name="theme-color" content="#120e0c" />
-    <title>RetroAvia — Custom Tech, Orologi Casio Mod, Stampa 3D &amp; Game Boy</title>
+    <title>RetroAvia — Passione Retro &amp; Custom Tech · Casio Mod, Stampa 3D &amp; Game Boy</title>
     <meta
       name="description"
-      content="RetroAvia: micro-laboratorio di custom tech tra retro e moderno. Orologi Casio F-91W e A158W personalizzati, oggetti stampati in 3D su misura e Game Boy custom."
+      content="RetroAvia è un progetto hobbistico e collezionistico tra retro e moderno: orologi Casio F-91W e A158W personalizzati al banco, stampa 3D creativa e restauri Game Boy."
     />
     <link rel="canonical" href="https://retroavia.github.io/RetroAvia/" />
     <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
@@ -19,10 +19,10 @@
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="RetroAvia" />
     <meta property="og:locale" content="it_IT" />
-    <meta property="og:title" content="RetroAvia — Custom Tech, Casio Mod, Stampa 3D &amp; Game Boy" />
+    <meta property="og:title" content="RetroAvia — Custom Tech, Orologi Casio Mod, Stampa 3D &amp; Game Boy" />
     <meta
       property="og:description"
-      content="Orologi Casio personalizzati, oggetti stampati in 3D su misura e Game Boy custom. Progettati al banco, configurabili online."
+      content="Portfolio hobbistico di creazioni tra retro e moderno: Casio custom, stampa 3D multicolore e Game Boy da collezione."
     />
     <meta property="og:image" content="https://retroavia.github.io/RetroAvia/assets/og-image.jpg" />
     <meta property="og:image:width" content="1200" />
@@ -32,18 +32,19 @@
     <meta name="twitter:title" content="RetroAvia — Custom Tech, Casio Mod, Stampa 3D &amp; Game Boy" />
     <meta
       name="twitter:description"
-      content="Orologi Casio personalizzati, oggetti stampati in 3D su misura e Game Boy custom."
+      content="Portfolio hobbistico di creazioni tra retro e moderno: orologi Casio mod, stampa 3D creativa e Game Boy."
     />
     <meta name="twitter:image" content="https://retroavia.github.io/RetroAvia/assets/og-image.jpg" />
 
-    <!-- Structured Data -->
+    <!-- Structured Data (non-commercial hobbyist/collector portfolio) -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "Brand",
+        "@type": "Person",
         "name": "RetroAvia",
+        "description": "Progetto personale di passione retro e moderna: personalizzazione hobbistica di orologi Casio, console Game Boy e stampa 3D creativa.",
         "url": "https://retroavia.github.io/RetroAvia/",
-        "logo": "https://retroavia.github.io/RetroAvia/assets/logo-128.webp",
+        "image": "https://retroavia.github.io/RetroAvia/assets/logo-128.webp",
         "sameAs": [
           "https://configuratore-five.vercel.app",
           "https://retroavia.github.io/Galleria/",
@@ -58,12 +59,13 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
     <a class="skip-link" href="#main" data-i18n="skipToContent">Vai al contenuto principale</a>
 
     <!-- Sticky Glass Header -->
@@ -77,7 +79,8 @@
         <nav aria-label="Navigazione principale">
           <div class="nav-desktop">
             <a href="#creations" data-i18n="navCreations">Creazioni</a>
-            <a href="#tools" data-i18n="navEcosystem">Ecosistema &amp; Shop</a>
+            <a href="#workbench" data-i18n="navWorkbench">Workbench 3D</a>
+            <a href="#tools" data-i18n="navEcosystem">Sandbox &amp; Archivi</a>
             <a href="#gallery" data-i18n="navGallery">Galleria</a>
             <a href="#faq" data-i18n="navFaq">FAQ</a>
             <a href="#contact" data-i18n="navContact">Contatti</a>
@@ -101,7 +104,7 @@
             class="btn btn-primary btn-sm header-cta-desktop"
             data-i18n="navConfigure"
           >
-            Configura ora
+            Apri Sandbox 2D
           </a>
 
           <button
@@ -129,18 +132,20 @@
     <!-- Mobile Navigation Drawer -->
     <div class="mobile-drawer glass-surface" id="mobileDrawer" aria-hidden="true">
       <a href="#creations" data-i18n="navCreations">Creazioni</a>
-      <a href="#tools" data-i18n="navEcosystem">Ecosistema &amp; Shop</a>
+      <a href="#workbench" data-i18n="navWorkbench">Workbench 3D</a>
+      <a href="#tools" data-i18n="navEcosystem">Sandbox &amp; Archivi</a>
       <a href="#gallery" data-i18n="navGallery">Galleria</a>
       <a href="#faq" data-i18n="navFaq">FAQ</a>
       <a href="#contact" data-i18n="navContact">Contatti</a>
       <a href="https://configuratore-five.vercel.app" target="_blank" rel="noopener noreferrer" class="btn btn-primary" data-i18n="navConfigure">
-        Configura ora
+        Apri Sandbox 2D
       </a>
     </div>
 
     <main id="main">
-      <!-- 1. Editorial Split Hero -->
+      <!-- 1. Editorial Split Hero + Interactive Particle Canvas + 3D Bento -->
       <section class="hero" id="home">
+        <canvas class="hero-canvas" id="heroCanvas" aria-hidden="true"></canvas>
         <div class="hero-glow" aria-hidden="true"></div>
         <div class="container hero-grid">
           <div>
@@ -148,27 +153,28 @@
               <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z" />
               </svg>
-              <span data-i18n="heroBadge">Custom Tech tra Retro e Moderno · dal 2023</span>
+              <span data-i18n="heroBadge">Progetto Hobbistico &amp; Collezionistico · dal 2023</span>
             </span>
 
             <h1 class="hero-title">
               <span data-i18n="heroTitlePrefix">Oggetti iconici,</span><br />
-              <span class="text-gradient" data-i18n="heroTitleAccent">resi pezzi unici</span>
+              <span class="text-gradient text-shimmer" data-i18n="heroTitleAccent">resi pezzi unici</span>
+              <span class="serif-flourish" data-i18n="heroTitleFlourish">al banco</span>
             </h1>
 
             <p class="hero-subtitle" data-i18n="heroSubtitle">
-              Orologi Casio personalizzati, oggetti stampati in 3D su misura e console Game Boy custom. Progettati e rifiniti al banco, con preventivo immediato online.
+              Orologi Casio personalizzati, creazioni in stampa 3D e restauri Game Boy realizzati nel tempo libero per pura passione retro. Sperimenta la tua idea nel sandbox 2D gratuito o esplora l’archivio completo.
             </p>
 
             <div class="cta-group hero-ctas">
               <a href="https://configuratore-five.vercel.app" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-                <span data-i18n="heroCtaPrimary">Apri il Configuratore</span>
+                <span data-i18n="heroCtaPrimary">Prova il Sandbox 2D</span>
                 <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M5 12h14" />
                   <path d="m12 5 7 7-7 7" />
                 </svg>
               </a>
-              <a href="#gallery" class="btn btn-secondary" data-i18n="heroCtaSecondary">Guarda i lavori</a>
+              <a href="#workbench" class="btn btn-secondary" data-i18n="heroCtaSecondary">Esplora in 3D</a>
             </div>
 
             <div class="hero-trust">
@@ -179,28 +185,28 @@
                   <polyline points="3.29 7 12 12 20.71 7" />
                   <line x1="12" x2="12" y1="22" y2="12" />
                 </svg>
-                <span data-i18n="trustOrders">100+ vendite completate</span>
+                <span data-i18n="trustOrders">76+ Creazioni nell’archivio</span>
               </span>
               <span class="hero-trust-item">
                 <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
                 </svg>
-                <span data-i18n="trustRating">4,9★ Wallapop · 100% eBay</span>
+                <span data-i18n="trustRating">4,9★ Feedback Community</span>
               </span>
               <span class="hero-trust-item">
                 <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
                   <path d="m9 12 2 2 4-4" />
                 </svg>
-                <span data-i18n="trustShipping">Spedizione tracciata UE</span>
+                <span data-i18n="trustShipping">100% Passione Artigianale</span>
               </span>
             </div>
           </div>
 
-          <!-- Bento Showcase with real product photography -->
+          <!-- 3D Tilt Bento Showcase -->
           <div class="hero-bento">
-            <button type="button" class="bento-tile bento-tile--tall" data-lightbox-index="0">
-              <span class="bento-pill glass-surface" data-i18n="bentoCasioPill">da 39,90 €</span>
+            <button type="button" class="bento-tile bento-tile--tall" data-tilt data-lightbox-index="0">
+              <span class="bento-pill glass-surface" data-i18n="bentoCasioPill">Mod · F-91W / A158W</span>
               <img
                 src="./assets/gallery/casio-f91w-spiderman-watch.jpg"
                 alt="Casio A158W personalizzato a tema Spider-Man"
@@ -210,7 +216,7 @@
               <span class="bento-caption" data-i18n="bentoCasioCap">Casio A158W &amp; F-91W Custom</span>
             </button>
 
-            <button type="button" class="bento-tile" data-lightbox-index="1">
+            <button type="button" class="bento-tile" data-tilt data-lightbox-index="1">
               <span class="bento-pill glass-surface" data-i18n="bento3dPill">Box 3D</span>
               <img
                 src="./assets/gallery/box-3d-spiderman.jpg"
@@ -221,7 +227,7 @@
               <span class="bento-caption" data-i18n="bento3dCap">Stampa 3D su misura</span>
             </button>
 
-            <button type="button" class="bento-tile" data-lightbox-index="2">
+            <button type="button" class="bento-tile" data-tilt data-lightbox-index="2">
               <span class="bento-pill glass-surface" data-i18n="bentoGbPill">Custom Shell</span>
               <img
                 src="./assets/gallery/gba-sp-gameboy-boot.jpg"
@@ -235,20 +241,46 @@
         </div>
       </section>
 
+      <!-- Kinetic Infinite Showcase Marquee -->
+      <div class="marquee-wrap" aria-label="Creazioni in evidenza">
+        <div class="marquee-track">
+          <div class="marquee-group">
+            <button type="button" class="marquee-chip" data-lightbox-index="0"><img src="./assets/gallery/casio-f91w-spiderman-watch.jpg" alt="" width="34" height="34" /><span>Casio Spider-Man</span></button>
+            <button type="button" class="marquee-chip" data-lightbox-index="7"><img src="./assets/gallery/gba-sp-mega-charizard-x.webp" alt="" width="34" height="34" /><span>GBA SP Mega Charizard X</span></button>
+            <button type="button" class="marquee-chip" data-lightbox-index="5"><img src="./assets/gallery/casio-zelda.webp" alt="" width="34" height="34" /><span>Casio The Legend of Zelda</span></button>
+            <button type="button" class="marquee-chip" data-lightbox-index="11"><img src="./assets/gallery/custodia-3d-umbreon.webp" alt="" width="34" height="34" /><span>Custodia 3D Umbreon VMAX</span></button>
+            <button type="button" class="marquee-chip" data-lightbox-index="8"><img src="./assets/gallery/gba-sp-gengar.webp" alt="" width="34" height="34" /><span>GBA SP Pokémon Gengar</span></button>
+            <button type="button" class="marquee-chip" data-lightbox-index="10"><img src="./assets/gallery/dsi-spiderman.webp" alt="" width="34" height="34" /><span>Nintendo DSi Spider-Man</span></button>
+            <button type="button" class="marquee-chip" data-lightbox-index="6"><img src="./assets/gallery/casio-blastoise.webp" alt="" width="34" height="34" /><span>Casio Pokémon Blastoise</span></button>
+            <button type="button" class="marquee-chip" data-lightbox-index="9"><img src="./assets/gallery/gbc-charizard.webp" alt="" width="34" height="34" /><span>GBC Charizard IPS</span></button>
+          </div>
+          <div class="marquee-group" aria-hidden="true">
+            <button type="button" class="marquee-chip" data-lightbox-index="0" tabindex="-1"><img src="./assets/gallery/casio-f91w-spiderman-watch.jpg" alt="" width="34" height="34" /><span>Casio Spider-Man</span></button>
+            <button type="button" class="marquee-chip" data-lightbox-index="7" tabindex="-1"><img src="./assets/gallery/gba-sp-mega-charizard-x.webp" alt="" width="34" height="34" /><span>GBA SP Mega Charizard X</span></button>
+            <button type="button" class="marquee-chip" data-lightbox-index="5" tabindex="-1"><img src="./assets/gallery/casio-zelda.webp" alt="" width="34" height="34" /><span>Casio The Legend of Zelda</span></button>
+            <button type="button" class="marquee-chip" data-lightbox-index="11" tabindex="-1"><img src="./assets/gallery/custodia-3d-umbreon.webp" alt="" width="34" height="34" /><span>Custodia 3D Umbreon VMAX</span></button>
+            <button type="button" class="marquee-chip" data-lightbox-index="8" tabindex="-1"><img src="./assets/gallery/gba-sp-gengar.webp" alt="" width="34" height="34" /><span>GBA SP Pokémon Gengar</span></button>
+            <button type="button" class="marquee-chip" data-lightbox-index="10" tabindex="-1"><img src="./assets/gallery/dsi-spiderman.webp" alt="" width="34" height="34" /><span>Nintendo DSi Spider-Man</span></button>
+            <button type="button" class="marquee-chip" data-lightbox-index="6" tabindex="-1"><img src="./assets/gallery/casio-blastoise.webp" alt="" width="34" height="34" /><span>Casio Pokémon Blastoise</span></button>
+            <button type="button" class="marquee-chip" data-lightbox-index="9" tabindex="-1"><img src="./assets/gallery/gbc-charizard.webp" alt="" width="34" height="34" /><span>GBC Charizard IPS</span></button>
+          </div>
+        </div>
+      </div>
+
       <!-- 2. Le 3 Linee del Laboratorio -->
       <section class="section" id="creations">
         <div class="container">
           <div class="section-head reveal">
-            <p class="eyebrow" data-i18n="linesEyebrow">Le nostre creazioni</p>
+            <p class="eyebrow" data-i18n="linesEyebrow">Le mie passioni</p>
             <h2 class="section-title" data-i18n="linesTitle">Tre anime, un solo banco da lavoro</h2>
             <p class="section-subtitle" data-i18n="linesSubtitle">
-              Dalla micro-personalizzazione sugli orologi digitali fino alla stampa 3D dedicata e al modding di console portatili.
+              Dalla micro-personalizzazione sugli orologi digitali fino alla stampa 3D creativa e al restauro di console portatili.
             </p>
           </div>
 
           <div class="lines-grid">
             <!-- Casio -->
-            <article class="line-card reveal">
+            <article class="line-card reveal" data-tilt>
               <div class="line-thumbs">
                 <div class="line-icon-box" aria-hidden="true">
                   <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
@@ -264,15 +296,15 @@
               <span class="line-tag" data-i18n="line1Tag">Casio F-91W · A158W</span>
               <h3 class="line-title" data-i18n="line1Title">Orologi Casio Mod</h3>
               <p class="line-desc" data-i18n="line1Desc">
-                Quadranti personalizzati con la tua grafica o tema preferito, leggibilità digitale preservata e possibilità di abbinare il box in carta o stampato in 3D.
+                Quadranti personalizzati con grafiche e temi iconici, leggibilità LCD preservata e box espositivi in carta o stampati in 3D coordinati al pezzo.
               </p>
               <ul class="line-specs">
-                <li data-i18n="line1Spec1">Da 39,90 €</li>
-                <li data-i18n="line1Spec2">Box Carta +5 € / 3D +10 €</li>
-                <li data-i18n="line1Spec3">Pronto in ~1 settimana</li>
+                <li data-i18n="line1Spec1">Display F-91W / A158W</li>
+                <li data-i18n="line1Spec2">Box Carta o 3D</li>
+                <li data-i18n="line1Spec3">Cura hobbistica</li>
               </ul>
               <a href="https://configuratore-five.vercel.app/orologi" target="_blank" rel="noopener noreferrer" class="line-cta">
-                <span data-i18n="line1Cta">Configura un Casio</span>
+                <span data-i18n="line1Cta">Prova nel Sandbox Casio</span>
                 <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M5 12h14" />
                   <path d="m12 5 7 7-7 7" />
@@ -281,7 +313,7 @@
             </article>
 
             <!-- 3D Printing -->
-            <article class="line-card reveal">
+            <article class="line-card reveal" data-tilt>
               <div class="line-thumbs">
                 <div class="line-icon-box" aria-hidden="true">
                   <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
@@ -294,17 +326,17 @@
                 <img src="./assets/gallery/pokemon-3d-cases-trio.jpg" alt="Custodie 3D" width="52" height="52" loading="lazy" class="line-thumb line-thumb--cover" />
               </div>
               <span class="line-tag" data-i18n="line2Tag">Box · Custodie · Desk Setup</span>
-              <h3 class="line-title" data-i18n="line2Title">Stampa 3D &amp; Accessori</h3>
+              <h3 class="line-title" data-i18n="line2Title">Stampa 3D Creativa</h3>
               <p class="line-desc" data-i18n="line2Desc">
-                Box espositivi su misura per orologi, custodie rigide e grip per console, portachiavi, stand da scrivania e piccoli oggetti tech stampati in multicolore.
+                Box da collezione per orologi, custodie rigide e grip per console, portachiavi, stand da vetrina e piccoli gadget stampati in multicolore.
               </p>
               <ul class="line-specs">
                 <li data-i18n="line2Spec1">Stampa multicolore</li>
-                <li data-i18n="line2Spec2">Incastri precisi</li>
-                <li data-i18n="line2Spec3">Su richiesta in DM</li>
+                <li data-i18n="line2Spec2">Incastri su misura</li>
+                <li data-i18n="line2Spec3">16+ modelli in archivio</li>
               </ul>
-              <a href="#tools" class="line-cta">
-                <span data-i18n="line2Cta">Vedi gli shop ufficiali</span>
+              <a href="https://retroavia.github.io/Galleria/" target="_blank" rel="noopener noreferrer" class="line-cta">
+                <span data-i18n="line2Cta">Esplora in Galleria</span>
                 <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M5 12h14" />
                   <path d="m12 5 7 7-7 7" />
@@ -313,7 +345,7 @@
             </article>
 
             <!-- Game Boy -->
-            <article class="line-card reveal">
+            <article class="line-card reveal" data-tilt>
               <div class="line-thumbs">
                 <div class="line-icon-box" aria-hidden="true">
                   <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
@@ -329,17 +361,17 @@
                 <img src="./assets/products/gba-advance-thumb.webp" alt="Game Boy Advance" width="52" height="52" loading="lazy" class="line-thumb" />
               </div>
               <span class="line-tag" data-i18n="line3Tag">GBA SP · GBC · GBA</span>
-              <h3 class="line-title" data-i18n="line3Title">Game Boy Custom</h3>
+              <h3 class="line-title" data-i18n="line3Title">Restauri &amp; Mod Game Boy</h3>
               <p class="line-desc" data-i18n="line3Desc">
-                Progetti curati di livello collezionistico: scocche stampate UV, schermi IPS V3 ad alta luminosità, kit LED, ricarica USB-C e batterie maggiorate.
+                Progetti collezionistici curati nei dettagli: scocche UV personalizzate, schermi IPS ad alta luminosità, kit LED, ricarica USB-C e audio revisionato.
               </p>
               <ul class="line-specs">
-                <li data-i18n="line3Spec1">Da 80 €</li>
-                <li data-i18n="line3Spec2">−50 € con tua console</li>
-                <li data-i18n="line3Spec3">4–5 settimane</li>
+                <li data-i18n="line3Spec1">Schermi IPS V3</li>
+                <li data-i18n="line3Spec2">Anche su tua console</li>
+                <li data-i18n="line3Spec3">50+ esemplari creati</li>
               </ul>
               <a href="https://configuratore-five.vercel.app/console" target="_blank" rel="noopener noreferrer" class="line-cta">
-                <span data-i18n="line3Cta">Configura un Game Boy</span>
+                <span data-i18n="line3Cta">Prova nel Sandbox Console</span>
                 <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M5 12h14" />
                   <path d="m12 5 7 7-7 7" />
@@ -350,19 +382,99 @@
         </div>
       </section>
 
-      <!-- 3. Ecosystem & Official Shops -->
+      <!-- 3. NEW Interactive 3D Collector Workbench & Before/After Mod Comparison -->
+      <section class="section" id="workbench">
+        <div class="container">
+          <div class="section-head reveal">
+            <p class="eyebrow" data-i18n="wbEyebrow">Esperienza Interattiva</p>
+            <h2 class="section-title" data-i18n="wbTitle">Esplora i dettagli in <span class="serif-flourish">3D</span></h2>
+            <p class="section-subtitle" data-i18n="wbSubtitle">
+              Trascina la vetrina 3D per inclinare il pezzo sotto la luce del laboratorio, oppure scorri il cursore per confrontare base stock e risultato mod.
+            </p>
+          </div>
+
+          <div class="workbench-grid">
+            <!-- Interactive 3D Collector Card -->
+            <div class="workbench-card reveal">
+              <div class="workbench-head">
+                <div>
+                  <span class="workbench-kicker" data-i18n="wbHoloKicker">Vetrina 3D · Trascina per ruotare</span>
+                  <h3 class="workbench-title" id="holoTitle">Casio F-91W Spider-Man</h3>
+                </div>
+                <button type="button" class="workbench-toggle is-active" id="holoOrbitBtn" aria-pressed="true">
+                  <span class="pulse-dot" aria-hidden="true"></span>
+                  <span data-i18n="wbOrbit">Auto-Orbita</span>
+                </button>
+              </div>
+
+              <div class="holo-viewport" id="holoViewport">
+                <div class="holo-card" id="holoCard">
+                  <div class="holo-frame">
+                    <img id="holoImg" src="./assets/gallery/casio-f91w-spiderman-watch.jpg" alt="Casio F-91W Spider-Man" width="420" height="480" />
+                    <div class="holo-sheen" aria-hidden="true"></div>
+                    <div class="holo-depth-badge glass-surface" id="holoBadge">Casio Mod</div>
+                    <div class="holo-depth-caption">
+                      <span class="holo-mono" id="holoCode">RA-MOD #01</span>
+                      <span id="holoSub">Quadrante &amp; filtro personalizzato</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="workbench-pills" role="group" aria-label="Scegli pezzo 3D">
+                <button type="button" class="wb-pill is-active" data-holo-index="0">Casio Spider-Man</button>
+                <button type="button" class="wb-pill" data-holo-index="1">GBA SP Charizard X</button>
+                <button type="button" class="wb-pill" data-holo-index="2">Umbreon VMAX 3D</button>
+              </div>
+            </div>
+
+            <!-- Interactive Before/After Mod Comparison Slider -->
+            <div class="workbench-card reveal">
+              <div class="workbench-head">
+                <div>
+                  <span class="workbench-kicker" data-i18n="wbCompareKicker">Prima / Dopo · Trascina lo slider</span>
+                  <h3 class="workbench-title" id="compareTitle">Stock vs Mod RetroAvia</h3>
+                </div>
+                <button type="button" class="workbench-toggle" id="compareModelBtn">
+                  <span data-i18n="wbSwitchCompare">Cambia: GBA SP</span>
+                </button>
+              </div>
+
+              <div class="compare-stage" id="compareStage">
+                <img id="compareAfterImg" src="./assets/gallery/casio-f91w-spiderman-watch.jpg" alt="Versione Custom RetroAvia" class="compare-img compare-img--after" />
+                <div class="compare-before-clip" id="compareClip">
+                  <img id="compareBeforeImg" src="./assets/products/casio-f91w-thumb.webp" alt="Base originale" class="compare-img compare-img--before" />
+                </div>
+                <span class="compare-label compare-label--left glass-surface" data-i18n="wbStock">Base Stock</span>
+                <span class="compare-label compare-label--right glass-surface" data-i18n="wbModded">Mod RetroAvia</span>
+                <div class="compare-handle" id="compareHandle" role="slider" aria-label="Confronto prima e dopo" aria-valuemin="5" aria-valuemax="95" aria-valuenow="52" tabindex="0">
+                  <span class="compare-knob" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 8 4 4-4 4"/><path d="M6 8l-4 4 4 4"/><line x1="2" x2="22" y1="12" y2="12"/></svg>
+                  </span>
+                </div>
+              </div>
+
+              <p class="workbench-note" id="compareCaption" data-i18n="wbCompareDesc">
+                Dal modello classico di fabbrica a un pezzo unico curato su misura nei colori, nel quadrante e nei materiali.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Ecosystem & Collector Profiles (Zero P.IVA Commercial Wording) -->
       <section class="section" id="tools">
         <div class="container">
           <div class="section-head reveal">
-            <p class="eyebrow" data-i18n="ecoEyebrow">Strumenti &amp; Shop</p>
+            <p class="eyebrow" data-i18n="ecoEyebrow">Sandbox, Gioco &amp; Archivi</p>
             <h2 class="section-title" data-i18n="ecoTitle">Tutto l’ecosistema RetroAvia, collegato</h2>
             <p class="section-subtitle" data-i18n="ecoSubtitle">
-              Progetta il tuo pezzo nel configuratore interattivo, gioca per sbloccare sconti oppure acquista subito i pezzi pronti nei nostri store.
+              Progetta liberamente nel sandbox 2D interattivo, gioca per sbloccare badge e bonus community o scopri i pezzi della collezione personale.
             </p>
           </div>
 
           <div class="ecosystem-grid">
-            <div class="eco-card eco-card--featured reveal">
+            <div class="eco-card eco-card--featured reveal" data-tilt>
               <div>
                 <div class="eco-head">
                   <div class="eco-icon" aria-hidden="true">
@@ -375,15 +487,15 @@
                       <circle cx="10" cy="21" r="2" />
                     </svg>
                   </div>
-                  <span class="eco-pill" data-i18n="ecoLabPill">Nuovo · Live</span>
+                  <span class="eco-pill" data-i18n="ecoLabPill">Gratis · Interattivo</span>
                 </div>
-                <h3 class="eco-title" data-i18n="ecoLabTitle">RetroAvia Lab — Configuratore 2D</h3>
+                <h3 class="eco-title" data-i18n="ecoLabTitle">RetroAvia Lab — Sandbox 2D / 3D</h3>
                 <p class="eco-desc" data-i18n="ecoLabDesc">
-                  Carica un’immagine o prova un preset demo, aggiungi testo personalizzato, regola luminosità e contrasto, vedi il prezzo in tempo reale ed esporta il render.
+                  Carica una tua immagine o prova un preset demo, aggiungi testo personalizzato, regola filtri, ispessisci l’ispezione 3D, vedi una stima indicativa dei componenti ed esporta il render.
                 </p>
               </div>
               <a href="https://configuratore-five.vercel.app" target="_blank" rel="noopener noreferrer" class="eco-link">
-                <span data-i18n="ecoLabCta">Lancia il Configuratore</span>
+                <span data-i18n="ecoLabCta">Apri il Sandbox 2D</span>
                 <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M7 17 17 7" />
                   <path d="M7 7h10v10" />
@@ -391,7 +503,7 @@
               </a>
             </div>
 
-            <div class="eco-card reveal">
+            <div class="eco-card reveal" data-tilt>
               <div>
                 <div class="eco-head">
                   <div class="eco-icon" aria-hidden="true">
@@ -403,7 +515,7 @@
                 </div>
                 <h3 class="eco-title">The Dark Chronicles</h3>
                 <p class="eco-desc" data-i18n="ecoGameDesc">
-                  Otto dimensioni, 4 boss e colonna sonora chiptune direttamente dal browser: completa le sfide e sblocca codici sconto verificati sui tuoi ordini.
+                  Otto dimensioni, 4 boss, colonna sonora chiptune e classifica settimanale live: gioca gratis dal browser e sblocca codici bonus community.
                 </p>
               </div>
               <a href="https://thedarkchronicles.vercel.app/" target="_blank" rel="noopener noreferrer" class="eco-link">
@@ -415,7 +527,7 @@
               </a>
             </div>
 
-            <div class="eco-card reveal" id="shops">
+            <div class="eco-card reveal" id="shops" data-tilt>
               <div>
                 <div class="eco-head">
                   <div class="eco-icon" aria-hidden="true">
@@ -425,15 +537,15 @@
                       <path d="M16 10a4 4 0 0 1-8 0" />
                     </svg>
                   </div>
-                  <span class="eco-pill">100% Feedback · UE</span>
+                  <span class="eco-pill" data-i18n="ecoEbayPill">Privato · 100% Feedback</span>
                 </div>
-                <h3 class="eco-title">RetroAvia su eBay</h3>
+                <h3 class="eco-title" data-i18n="ecoEbayTitle">Profilo Collezionista eBay</h3>
                 <p class="eco-desc" data-i18n="ecoEbayDesc">
-                  Orologi Casio mod, accessori 3D e pezzi pronti alla spedizione con corriere tracciato in Italia e in tutta l’Unione Europea (zero dogana).
+                  Cessione occasionale tra privati di alcuni orologi e prototipi 3D dalla collezione personale, con spedizione tracciata tra appassionati in Italia e UE.
                 </p>
               </div>
               <a href="https://www.ebay.it/usr/retroavia" target="_blank" rel="noopener noreferrer" class="eco-link">
-                <span data-i18n="ecoEbayCta">Vai allo shop eBay</span>
+                <span data-i18n="ecoEbayCta">Vedi profilo eBay</span>
                 <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M7 17 17 7" />
                   <path d="M7 7h10v10" />
@@ -441,7 +553,7 @@
               </a>
             </div>
 
-            <div class="eco-card reveal">
+            <div class="eco-card reveal" data-tilt>
               <div>
                 <div class="eco-head">
                   <div class="eco-icon" aria-hidden="true">
@@ -449,15 +561,15 @@
                       <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
                     </svg>
                   </div>
-                  <span class="eco-pill">100+ Vendite · 4,9★</span>
+                  <span class="eco-pill" data-i18n="ecoWallapopPill">Privato · 4,9★ Community</span>
                 </div>
-                <h3 class="eco-title">RetroAvia su Wallapop</h3>
+                <h3 class="eco-title" data-i18n="ecoWallapopTitle">Bacheca Privata Wallapop</h3>
                 <p class="eco-desc" data-i18n="ecoWallapopDesc">
-                  Catalogo completo con oltre 100 vendite concluse e media di 4,9 su 5: orologi Casio F-91W, custodie 3D, stand e scocche custom.
+                  Annunci tra privati e collezionisti con oltre 100 scambi/cessioni occasionali concluse positivamente: Casio mod, custodie 3D e console della mia raccolta.
                 </p>
               </div>
               <a href="https://it.wallapop.com/user/retroa-445893284" target="_blank" rel="noopener noreferrer" class="eco-link">
-                <span data-i18n="ecoWallapopCta">Apri catalogo Wallapop</span>
+                <span data-i18n="ecoWallapopCta">Apri annunci Wallapop</span>
                 <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M7 17 17 7" />
                   <path d="M7 7h10v10" />
@@ -468,25 +580,34 @@
         </div>
       </section>
 
-      <!-- 4. Integrated Real Gallery + Filter + Lightbox -->
+      <!-- 5. Integrated Real Gallery + Filter + Random + Lightbox -->
       <section class="section" id="gallery">
         <div class="container">
           <div class="gallery-toolbar reveal">
             <div class="section-head">
-              <p class="eyebrow" data-i18n="galleryEyebrow">Lavori realizzati</p>
-              <h2 class="section-title" data-i18n="galleryTitle">Dal banco alle mani dei clienti</h2>
+              <p class="eyebrow" data-i18n="galleryEyebrow">Archivio del banco</p>
+              <h2 class="section-title" data-i18n="galleryTitle">Creazioni reali, foto senza filtri</h2>
             </div>
 
-            <div class="filter-pills" role="group" aria-label="Filtra galleria">
-              <button type="button" class="filter-pill is-active" data-filter="all" data-i18n="filterAll">Tutti</button>
-              <button type="button" class="filter-pill" data-filter="casio" data-i18n="filterCasio">Casio</button>
-              <button type="button" class="filter-pill" data-filter="3d" data-i18n="filter3d">Stampa 3D</button>
-              <button type="button" class="filter-pill" data-filter="gameboy" data-i18n="filterGb">Game Boy</button>
+            <div class="gallery-controls-right">
+              <div class="filter-pills" role="group" aria-label="Filtra galleria">
+                <button type="button" class="filter-pill is-active" data-filter="all" data-i18n="filterAll">Tutti</button>
+                <button type="button" class="filter-pill" data-filter="casio" data-i18n="filterCasio">Casio</button>
+                <button type="button" class="filter-pill" data-filter="3d" data-i18n="filter3d">Stampa 3D</button>
+                <button type="button" class="filter-pill" data-filter="gameboy" data-i18n="filterGb">Game Boy</button>
+              </div>
+
+              <button type="button" class="btn btn-secondary btn-sm" id="randomWorkBtn">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z" />
+                </svg>
+                <span data-i18n="randomCta">Sorprendimi!</span>
+              </button>
             </div>
           </div>
 
           <div class="gallery-grid" id="galleryGrid">
-            <button type="button" class="gallery-card reveal" data-category="casio" data-lightbox-index="0">
+            <button type="button" class="gallery-card reveal" data-tilt data-category="casio" data-lightbox-index="0">
               <img src="./assets/gallery/casio-f91w-spiderman-watch.jpg" alt="Casio A158W personalizzato con display a tema Spider-Man" width="400" height="500" loading="lazy" />
               <span class="gallery-expand glass-surface" aria-hidden="true">
                 <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m15 3 6 6" /><path d="M10 14 21 3" /><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg>
@@ -494,7 +615,7 @@
               <span class="gallery-caption" data-i18n="galCap0">Casio A158W — tema Spider-Man</span>
             </button>
 
-            <button type="button" class="gallery-card reveal" data-category="3d" data-lightbox-index="1">
+            <button type="button" class="gallery-card reveal" data-tilt data-category="3d" data-lightbox-index="1">
               <img src="./assets/gallery/box-3d-spiderman.jpg" alt="Box 3D personalizzato Casio x Spider-Man" width="400" height="500" loading="lazy" />
               <span class="gallery-expand glass-surface" aria-hidden="true">
                 <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m15 3 6 6" /><path d="M10 14 21 3" /><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg>
@@ -502,7 +623,7 @@
               <span class="gallery-caption" data-i18n="galCap1">Box 3D su misura abbinato all’orologio</span>
             </button>
 
-            <button type="button" class="gallery-card reveal" data-category="gameboy" data-lightbox-index="2">
+            <button type="button" class="gallery-card reveal" data-tilt data-category="gameboy" data-lightbox-index="2">
               <img src="./assets/gallery/gba-sp-gameboy-boot.jpg" alt="Game Boy Advance SP con scocca viola trasparente" width="400" height="500" loading="lazy" />
               <span class="gallery-expand glass-surface" aria-hidden="true">
                 <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m15 3 6 6" /><path d="M10 14 21 3" /><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg>
@@ -510,7 +631,7 @@
               <span class="gallery-caption" data-i18n="galCap2">Game Boy Advance SP — scocca trasparente</span>
             </button>
 
-            <button type="button" class="gallery-card reveal" data-category="gameboy" data-lightbox-index="3">
+            <button type="button" class="gallery-card reveal" data-tilt data-category="gameboy" data-lightbox-index="3">
               <img src="./assets/gallery/gba-advance-dragonite.jpg" alt="Game Boy personalizzato con grafica Dragonite Pokémon" width="400" height="500" loading="lazy" />
               <span class="gallery-expand glass-surface" aria-hidden="true">
                 <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m15 3 6 6" /><path d="M10 14 21 3" /><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg>
@@ -518,7 +639,7 @@
               <span class="gallery-caption" data-i18n="galCap3">Game Boy — tema Pokémon Dragonite</span>
             </button>
 
-            <button type="button" class="gallery-card reveal" data-category="3d" data-lightbox-index="4">
+            <button type="button" class="gallery-card reveal" data-tilt data-category="3d" data-lightbox-index="4">
               <img src="./assets/gallery/pokemon-3d-cases-trio.jpg" alt="Tre custodie stampate in 3D con incisioni Pokémon" width="400" height="500" loading="lazy" />
               <span class="gallery-expand glass-surface" aria-hidden="true">
                 <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m15 3 6 6" /><path d="M10 14 21 3" /><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg>
@@ -526,7 +647,7 @@
               <span class="gallery-caption" data-i18n="galCap4">Custodie 3D su misura</span>
             </button>
 
-            <button type="button" class="gallery-card reveal" data-category="casio" data-lightbox-index="5">
+            <button type="button" class="gallery-card reveal" data-tilt data-category="casio" data-lightbox-index="5">
               <img src="./assets/gallery/casio-zelda.webp" alt="Casio F-91W personalizzato a tema The Legend of Zelda" width="400" height="500" loading="lazy" />
               <span class="gallery-expand glass-surface" aria-hidden="true">
                 <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m15 3 6 6" /><path d="M10 14 21 3" /><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg>
@@ -534,7 +655,7 @@
               <span class="gallery-caption" data-i18n="galCap5">Casio F-91W — The Legend of Zelda</span>
             </button>
 
-            <button type="button" class="gallery-card reveal" data-category="casio" data-lightbox-index="6">
+            <button type="button" class="gallery-card reveal" data-tilt data-category="casio" data-lightbox-index="6">
               <img src="./assets/gallery/casio-blastoise.webp" alt="Casio F-91W personalizzato a tema Pokémon Blastoise" width="400" height="500" loading="lazy" />
               <span class="gallery-expand glass-surface" aria-hidden="true">
                 <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m15 3 6 6" /><path d="M10 14 21 3" /><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg>
@@ -542,7 +663,7 @@
               <span class="gallery-caption" data-i18n="galCap6">Casio F-91W — Pokémon Blastoise</span>
             </button>
 
-            <button type="button" class="gallery-card reveal" data-category="gameboy" data-lightbox-index="7">
+            <button type="button" class="gallery-card reveal" data-tilt data-category="gameboy" data-lightbox-index="7">
               <img src="./assets/gallery/gba-sp-mega-charizard-x.webp" alt="Game Boy Advance SP IPS custom Mega Charizard X" width="400" height="500" loading="lazy" />
               <span class="gallery-expand glass-surface" aria-hidden="true">
                 <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m15 3 6 6" /><path d="M10 14 21 3" /><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg>
@@ -550,7 +671,7 @@
               <span class="gallery-caption" data-i18n="galCap7">GBA SP IPS — Mega Charizard X</span>
             </button>
 
-            <button type="button" class="gallery-card reveal" data-category="gameboy" data-lightbox-index="8">
+            <button type="button" class="gallery-card reveal" data-tilt data-category="gameboy" data-lightbox-index="8">
               <img src="./assets/gallery/gba-sp-gengar.webp" alt="Game Boy Advance SP personalizzato a tema Gengar" width="400" height="500" loading="lazy" />
               <span class="gallery-expand glass-surface" aria-hidden="true">
                 <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m15 3 6 6" /><path d="M10 14 21 3" /><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg>
@@ -558,7 +679,7 @@
               <span class="gallery-caption" data-i18n="galCap8">GBA SP IPS — Pokémon Gengar</span>
             </button>
 
-            <button type="button" class="gallery-card reveal" data-category="gameboy" data-lightbox-index="9">
+            <button type="button" class="gallery-card reveal" data-tilt data-category="gameboy" data-lightbox-index="9">
               <img src="./assets/gallery/gbc-charizard.webp" alt="Game Boy Color custom a tema Charizard" width="400" height="500" loading="lazy" />
               <span class="gallery-expand glass-surface" aria-hidden="true">
                 <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m15 3 6 6" /><path d="M10 14 21 3" /><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg>
@@ -566,7 +687,7 @@
               <span class="gallery-caption" data-i18n="galCap9">Game Boy Color — Charizard</span>
             </button>
 
-            <button type="button" class="gallery-card reveal" data-category="gameboy" data-lightbox-index="10">
+            <button type="button" class="gallery-card reveal" data-tilt data-category="gameboy" data-lightbox-index="10">
               <img src="./assets/gallery/dsi-spiderman.webp" alt="Nintendo DSi custom a tema Spider-Man" width="400" height="500" loading="lazy" />
               <span class="gallery-expand glass-surface" aria-hidden="true">
                 <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m15 3 6 6" /><path d="M10 14 21 3" /><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg>
@@ -574,7 +695,7 @@
               <span class="gallery-caption" data-i18n="galCap10">Nintendo DSi — tema Spider-Man</span>
             </button>
 
-            <button type="button" class="gallery-card reveal" data-category="3d" data-lightbox-index="11">
+            <button type="button" class="gallery-card reveal" data-tilt data-category="3d" data-lightbox-index="11">
               <img src="./assets/gallery/custodia-3d-umbreon.webp" alt="Custodia protettiva stampata in 3D Umbreon VMAX per GBA SP" width="400" height="500" loading="lazy" />
               <span class="gallery-expand glass-surface" aria-hidden="true">
                 <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m15 3 6 6" /><path d="M10 14 21 3" /><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg>
@@ -595,14 +716,14 @@
         </div>
       </section>
 
-      <!-- 5. Process & Verified Marketplace Stats -->
+      <!-- 6. Process & Community Numbers -->
       <section class="section" id="process">
         <div class="container">
           <div class="section-head section-head--center reveal">
-            <p class="eyebrow" data-i18n="processEyebrow">Come funziona</p>
-            <h2 class="section-title" data-i18n="processTitle">Dall’idea al pezzo finito, senza sorprese</h2>
+            <p class="eyebrow" data-i18n="processEyebrow">Come nasce un progetto</p>
+            <h2 class="section-title" data-i18n="processTitle">Dall’idea sul sandbox al pezzo da collezione</h2>
             <p class="section-subtitle" data-i18n="processSubtitle">
-              Ogni pezzo nasce su richiesta o in piccole tirature curate nei dettagli.
+              Ogni creazione prende forma nel tempo libero, curando assemblaggio, stampa e dettagli come per la mia collezione personale.
             </p>
           </div>
 
@@ -612,8 +733,8 @@
                 <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
               </div>
               <span class="step-num" data-i18n="step1Num">Passo 1</span>
-              <h3 class="step-title" data-i18n="step1Title">Personalizza</h3>
-              <p class="step-desc" data-i18n="step1Desc">Scegli Casio o Game Boy nel configuratore, carica la tua immagine o usa un preset e posizionala.</p>
+              <h3 class="step-title" data-i18n="step1Title">Sperimenta in 2D</h3>
+              <p class="step-desc" data-i18n="step1Desc">Scegli Casio o Game Boy nel sandbox, carica una grafica o usa un esempio e ruotala in tempo reale.</p>
             </div>
 
             <div class="step-card reveal">
@@ -621,8 +742,8 @@
                 <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
               </div>
               <span class="step-num" data-i18n="step2Num">Passo 2</span>
-              <h3 class="step-title" data-i18n="step2Title">Vedi il preventivo</h3>
-              <p class="step-desc" data-i18n="step2Desc">Seleziona box, finiture o mod tecniche: il totale si aggiorna in tempo reale senza impegno.</p>
+              <h3 class="step-title" data-i18n="step2Title">Scegli finiture e mod</h3>
+              <p class="step-desc" data-i18n="step2Desc">Esplora combinazioni di scocche, box 3D o display IPS vedendo una stima indicativa dei materiali.</p>
             </div>
 
             <div class="step-card reveal">
@@ -630,8 +751,8 @@
                 <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
               </div>
               <span class="step-num" data-i18n="step3Num">Passo 3</span>
-              <h3 class="step-title" data-i18n="step3Title">Invia &amp; conferma</h3>
-              <p class="step-desc" data-i18n="step3Desc">Mandaci render e codice richiesta su Instagram o email: confermiamo insieme prima di iniziare.</p>
+              <h3 class="step-title" data-i18n="step3Title">Condividi il render</h3>
+              <p class="step-desc" data-i18n="step3Desc">Mandami la bozza su Instagram o via email per scambiarci idee, consigli tecnici o valutare una mod dedicata.</p>
             </div>
 
             <div class="step-card reveal">
@@ -639,101 +760,101 @@
                 <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l2-1.14"/><path d="m7.5 4.27 9 5.15"/><polyline points="3.29 7 12 12 20.71 7"/><line x1="12" x2="12" y1="22" y2="12"/><path d="m16 18 2 2 4-4"/></svg>
               </div>
               <span class="step-num" data-i18n="step4Num">Passo 4</span>
-              <h3 class="step-title" data-i18n="step4Title">Ricevilo a casa</h3>
-              <p class="step-desc" data-i18n="step4Desc">Circa 1 settimana per gli orologi e 4–5 settimane per i Game Boy, con spedizione tracciata in UE.</p>
+              <h3 class="step-title" data-i18n="step4Title">Banco &amp; Collezionismo</h3>
+              <p class="step-desc" data-i18n="step4Desc">Lavorazione hobbistica accurata e spedizione tracciata sicura per eventuali scambi o cessioni tra privati.</p>
             </div>
           </div>
 
           <div class="stats-grid reveal">
             <div class="stat-card">
               <svg class="icon" style="color: var(--accent)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l2-1.14"/><path d="m16 18 2 2 4-4"/></svg>
-              <p class="stat-value">100+</p>
-              <p class="stat-label" data-i18n="stat1">Vendite concluse tra Wallapop ed eBay</p>
+              <p class="stat-value"><span data-count-to="76">76</span>+</p>
+              <p class="stat-label" data-i18n="stat1">Progetti custom documentati in Galleria</p>
             </div>
             <div class="stat-card">
               <svg class="icon" style="color: var(--accent)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
               <p class="stat-value">4,9 / 5</p>
-              <p class="stat-label" data-i18n="stat2">Media su 45 recensioni verificate Wallapop</p>
+              <p class="stat-label" data-i18n="stat2">Media feedback community &amp; appassionati</p>
             </div>
             <div class="stat-card">
               <svg class="icon" style="color: var(--accent)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
-              <p class="stat-value">100%</p>
-              <p class="stat-label" data-i18n="stat3">Feedback positivi su eBay Italia</p>
+              <p class="stat-value"><span data-count-to="177">177</span>+</p>
+              <p class="stat-label" data-i18n="stat3">Foto reali ad alta risoluzione dell’archivio</p>
             </div>
             <div class="stat-card">
               <svg class="icon" style="color: var(--accent)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
-              <p class="stat-value">UE</p>
-              <p class="stat-label" data-i18n="stat4">Spedizione tracciata Italia &amp; Europa senza dogana</p>
+              <p class="stat-value"><span data-count-to="8">8</span></p>
+              <p class="stat-label" data-i18n="stat4">Dimensioni giocabili gratis su Dark Chronicles</p>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- 6. Accessible FAQ Accordion -->
+      <!-- 7. Accessible FAQ Accordion (Honest Hobbyist Clarity) -->
       <section class="section" id="faq">
         <div class="container" style="max-width: 52rem;">
           <div class="section-head reveal">
             <p class="eyebrow" data-i18n="faqEyebrow">Domande frequenti</p>
-            <h2 class="section-title" data-i18n="faqTitle">Tutto quello che devi sapere</h2>
+            <h2 class="section-title" data-i18n="faqTitle">Tutto spiegato in trasparenza</h2>
           </div>
 
           <div class="faq-list">
             <div class="faq-item is-open">
               <button type="button" class="faq-trigger" aria-expanded="true" aria-controls="faq-p1">
-                <span data-i18n="faqQ1">Quali sono i tempi di realizzazione?</span>
+                <span data-i18n="faqQ1">RetroAvia è un negozio online o un progetto personale?</span>
                 <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
               </button>
               <div class="faq-panel" id="faq-p1">
                 <div class="faq-panel-inner">
-                  <p data-i18n="faqA1">Circa 1 settimana lavorativa per gli orologi Casio personalizzati e 4–5 settimane per i Game Boy custom, dalla conferma della richiesta.</p>
+                  <p data-i18n="faqA1">RetroAvia è il mio portfolio hobbistico e creativo dedicato a Casio custom, Game Boy e stampa 3D. Non è un e-commerce commerciale né un’attività con P.IVA: non c’è alcun carrello né checkout, e alcuni pezzi della mia raccolta appaiono solo occasionalmente come cessioni tra privati.</p>
                 </div>
               </div>
             </div>
 
             <div class="faq-item">
               <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-p2">
-                <span data-i18n="faqQ2">Come funziona la spedizione in Italia e in Europa?</span>
+                <span data-i18n="faqQ2">Quanto tempo richiede una creazione nel tempo libero?</span>
                 <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
               </button>
               <div class="faq-panel" id="faq-p2">
                 <div class="faq-panel-inner">
-                  <p data-i18n="faqA2">Spediamo con corriere tracciato in Italia (€5,99) e in tutta l’Unione Europea (da €11,90), senza dogana né costi aggiuntivi alla consegna.</p>
+                  <p data-i18n="faqA2">Essendo una passione coltivata al di fuori degli impegni quotidiani, servono indicativamente circa 1 settimana per un quadrante Casio e 4–5 settimane per un restauro completo Game Boy.</p>
                 </div>
               </div>
             </div>
 
             <div class="faq-item">
               <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-p3">
-                <span data-i18n="faqQ3">Come posso pagare e quanto costa il preventivo?</span>
+                <span data-i18n="faqQ3">Il Sandbox 2D online ha qualche costo o vincolo?</span>
                 <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
               </button>
               <div class="faq-panel" id="faq-p3">
                 <div class="faq-panel-inner">
-                  <p data-i18n="faqA3">Il configuratore è gratuito e senza addebiti immediati. Dopo la conferma del progetto puoi pagare tramite PayPal Beni e Servizi, bonifico o attraverso i nostri shop ufficiali eBay e Wallapop.</p>
+                  <p data-i18n="faqA3">Assolutamente no: è uno strumento interattivo completamente gratuito e accessibile a tutti. Le immagini restano nel tuo browser e i totali mostrati sono solo stime indicative di componenti e materiali.</p>
                 </div>
               </div>
             </div>
 
             <div class="faq-item">
               <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-p4">
-                <span data-i18n="faqQ4">Posso inviare il mio Game Boy da modificare?</span>
+                <span data-i18n="faqQ4">Posso restaurare o personalizzare un mio Game Boy?</span>
                 <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
               </button>
               <div class="faq-panel" id="faq-p4">
                 <div class="faq-panel-inner">
-                  <p data-i18n="faqA4">Sì: selezionando l’opzione «Game Boy fornito da te» nel configuratore ricevi 50 € di sconto sul totale. Alla conferma ti forniamo i dettagli per la spedizione al laboratorio.</p>
+                  <p data-i18n="faqA4">Sì! Nel sandbox trovi l’opzione dedicata a chi possiede già una console base (stima ridotta di 50 € perché non serve procurare una console donatrice). Scrivimi in DM per parlarne insieme.</p>
                 </div>
               </div>
             </div>
 
             <div class="faq-item">
               <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-p5">
-                <span data-i18n="faqQ5">Realizzate oggetti 3D o temi su richiesta non presenti in catalogo?</span>
+                <span data-i18n="faqQ5">Realizzi anche oggetti 3D o temi su ispirazione della community?</span>
                 <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
               </button>
               <div class="faq-panel" id="faq-p5">
                 <div class="faq-panel-inner">
-                  <p data-i18n="faqA5">Sì, oltre ai modelli configurabili realizziamo box 3D, custodie, stand e personalizzazioni su misura. Scrivici in DM su Instagram @retroavia_ o via email con la tua idea.</p>
+                  <p data-i18n="faqA5">Volentieri: se hai in mente una stampa 3D creativa, una custodia o un tema particolare per un Casio o una console retro, raccontami l’idea su Instagram @retroavia_ o via email.</p>
                 </div>
               </div>
             </div>
@@ -741,14 +862,14 @@
         </div>
       </section>
 
-      <!-- 7. Contact Studio Card -->
+      <!-- 8. Contact Studio Card -->
       <section class="section" id="contact">
         <div class="container" style="max-width: 54rem;">
           <div class="contact-card reveal">
-            <p class="eyebrow" data-i18n="contactEyebrow">Parliamone</p>
-            <h2 class="section-title" data-i18n="contactTitle">Hai un’idea in mente?</h2>
+            <p class="eyebrow" data-i18n="contactEyebrow">Parliamone tra appassionati</p>
+            <h2 class="section-title" data-i18n="contactTitle">Hai un’idea retro o 3D in mente?</h2>
             <p class="section-subtitle" style="margin-inline: auto; max-width: 34rem;" data-i18n="contactDesc">
-              Configura il tuo pezzo in autonomia oppure scrivici direttamente per una stampa 3D o un orologio personalizzato su misura.
+              Gioca con il Sandbox 2D per provare grafiche dal vivo, esplora i 76 progetti in Galleria oppure scrivimi direttamente su Instagram.
             </p>
 
             <div class="contact-actions">
@@ -779,13 +900,13 @@
           <div style="display: flex; align-items: center; gap: 0.85rem;">
             <img src="./assets/logo-128.webp" alt="RetroAvia" width="48" height="48" loading="lazy" class="brand-logo" style="width: 3rem; height: 3rem;" />
             <div>
-              <p class="eyebrow" data-i18n="footerEyebrow">Laboratorio Custom Tech</p>
+              <p class="eyebrow" data-i18n="footerEyebrow">Passione Custom Tech &amp; Collezionismo</p>
               <p style="font-size: 1.05rem; font-weight: 800;">RetroAvia</p>
             </div>
           </div>
 
           <div class="footer-social-links">
-            <a href="https://configuratore-five.vercel.app" target="_blank" rel="noopener noreferrer" data-i18n="footerConfig">Configuratore</a>
+            <a href="https://configuratore-five.vercel.app" target="_blank" rel="noopener noreferrer" data-i18n="footerConfig">Sandbox 2D</a>
             <a href="https://retroavia.github.io/Galleria/" target="_blank" rel="noopener noreferrer" data-i18n="footerGallery">Galleria</a>
             <a href="https://thedarkchronicles.vercel.app/" target="_blank" rel="noopener noreferrer">The Dark Chronicles</a>
             <a href="https://www.instagram.com/retroavia_/" target="_blank" rel="noopener noreferrer">Instagram</a>
@@ -798,7 +919,7 @@
         </div>
 
         <div class="footer-bottom">
-          <p data-i18n="footerNote">Orologi Casio personalizzati, stampa 3D su misura e Game Boy custom dal 2023.</p>
+          <p data-i18n="footerNote">Progetto amatoriale e portfolio collezionistico personale dal 2023 — nessuna attività commerciale o vendita diretta su questo sito.</p>
           <p>&copy; <span id="yearNow">2026</span> RetroAvia.</p>
         </div>
       </div>
@@ -821,11 +942,11 @@
         </div>
         <div class="lightbox-footer">
           <div>
-            <p class="lightbox-counter" id="lightboxCounter">1 / 5</p>
+            <p class="lightbox-counter" id="lightboxCounter">1 / 12</p>
             <p class="lightbox-title" id="lightboxTitle"></p>
           </div>
           <a href="https://configuratore-five.vercel.app" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" id="lightboxCta">
-            <span data-i18n="lightboxCta">Personalizza questo modello</span>
+            <span data-i18n="lightboxCta">Prova nel Sandbox 2D</span>
             <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
           </a>
         </div>
@@ -836,13 +957,13 @@
     <div class="konami-modal" id="konamiModal" role="dialog" aria-modal="true" aria-labelledby="konamiTitle" hidden>
       <div class="konami-card">
         <p class="eyebrow" data-i18n="konamiEyebrow">Easter Egg Sbloccato</p>
-        <h3 id="konamiTitle" style="margin-top: 0.4rem; font-size: 1.35rem; font-weight: 800;" data-i18n="konamiTitle">Codice Konami Attivato!</h3>
+        <h3 id="konamiTitle" style="margin-top: 0.4rem; font-size: 1.35rem; font-weight: 800;" data-i18n="konamiTitle">Club Segreto Aviatore!</h3>
         <p style="margin-top: 0.5rem; font-size: 0.9rem; color: var(--ink-muted);" data-i18n="konamiDesc">
-          Hai sbloccato uno sconto esclusivo del 10% sul tuo prossimo ordine personalizzato. Inviaci questo codice su Instagram:
+          Hai sbloccato il badge collezionista della community RetroAvia. Menziona questo codice segreto quando ci scrivi su Instagram:
         </p>
         <div class="konami-code-pill">KONAMI10</div>
         <div style="display: flex; flex-wrap: wrap; gap: 0.6rem; justify-content: center; margin-top: 0.5rem;">
-          <button type="button" class="btn btn-primary btn-sm" id="copyKonamiBtn" data-i18n="konamiCopy">Copia codice</button>
+          <button type="button" class="btn btn-primary btn-sm" id="copyKonamiBtn" data-i18n="konamiCopy">Copia badge</button>
           <a href="https://ig.me/m/retroavia_" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">Instagram DM</a>
           <button type="button" class="btn btn-secondary btn-sm" id="closeKonamiBtn" data-i18n="closeLabel">Chiudi</button>
         </div>
