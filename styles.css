@@ -1058,7 +1058,10 @@ img {
 }
 
 .filter-pill {
-  padding: 0.45rem 0.95rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.45rem 0.9rem;
   border-radius: var(--radius-pill);
   border: 1px solid var(--border);
   background: var(--surface);
@@ -1066,6 +1069,15 @@ img {
   font-weight: 600;
   color: var(--ink-muted);
   transition: all 0.2s ease;
+}
+
+.filter-pill-count {
+  padding: 0.08rem 0.4rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: inherit;
 }
 
 .filter-pill:hover {
@@ -1553,15 +1565,43 @@ img {
   z-index: 50;
   display: grid;
   place-items: center;
-  width: 2.75rem;
-  height: 2.75rem;
+  width: 2.85rem;
+  height: 2.85rem;
   border-radius: var(--radius-pill);
-  border: 1px solid var(--border);
+  border: 1px solid rgba(232, 176, 75, 0.35);
   color: var(--ink);
   opacity: 0;
   pointer-events: none;
   transform: translateY(10px);
   transition: opacity 0.25s ease, transform 0.25s var(--ease-fluid), border-color 0.2s ease;
+}
+
+.scroll-top .scroll-ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.scroll-top .scroll-ring-track {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.08);
+  stroke-width: 2.5;
+}
+
+.scroll-top .scroll-ring-fill {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-dasharray: 119.38;
+  stroke-dashoffset: 119.38;
+}
+
+.scroll-top .scroll-arrow {
+  position: relative;
+  z-index: 2;
 }
 
 .scroll-top.is-visible {
@@ -1978,4 +2018,202 @@ img {
     pointer-events: auto;
     transform: translateY(0);
   }
+}
+
+/* Integrated Full-Screen Studio Overlay */
+.studio-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 160;
+  background: rgba(12, 9, 8, 0.86);
+  backdrop-filter: blur(10px);
+  display: grid;
+  place-items: center;
+  padding: 0;
+}
+
+@media (min-width: 900px) {
+  .studio-overlay {
+    padding: 0.9rem;
+  }
+}
+
+.studio-shell {
+  width: 100%;
+  height: 100dvh;
+  max-width: 1520px;
+  background: var(--page);
+  border: 1px solid rgba(232, 176, 75, 0.28);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 32px 80px rgba(0, 0, 0, 0.92);
+  animation: studioPopIn 0.24s var(--ease-fluid);
+}
+
+@media (min-width: 900px) {
+  .studio-shell {
+    height: calc(100dvh - 1.8rem);
+    border-radius: 1.35rem;
+  }
+}
+
+@keyframes studioPopIn {
+  from { opacity: 0; transform: scale(0.97); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.studio-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 0.85rem;
+  padding: 0.6rem 0.85rem;
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.studio-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-display);
+  font-size: 0.94rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.studio-logo {
+  border-radius: 0.45rem;
+}
+
+.studio-tabs {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  overflow-x: auto;
+  max-width: 100%;
+  scrollbar-width: none;
+  padding-block: 0.1rem;
+  order: 3;
+  flex-basis: 100%;
+}
+
+.studio-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+@media (min-width: 960px) {
+  .studio-tabs {
+    order: 2;
+    flex-basis: auto;
+  }
+}
+
+.studio-tab {
+  padding: 0.34rem 0.75rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: all 0.2s ease;
+}
+
+.studio-tab:hover {
+  border-color: rgba(232, 176, 75, 0.55);
+  color: var(--ink);
+}
+
+.studio-tab.is-active {
+  background-image: var(--brand-gradient);
+  border-color: transparent;
+  color: #fff;
+}
+
+.studio-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  order: 2;
+}
+
+@media (min-width: 960px) {
+  .studio-actions {
+    order: 3;
+  }
+}
+
+.studio-btn-ext,
+.studio-btn-close {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.36rem 0.72rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+  white-space: nowrap;
+  transition: all 0.2s ease;
+}
+
+.studio-btn-ext:hover,
+.studio-btn-close:hover {
+  border-color: var(--accent);
+  color: var(--ink);
+}
+
+.studio-btn-close {
+  border-color: rgba(193, 39, 45, 0.45);
+  color: var(--ink);
+}
+
+.studio-body {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  background: var(--page);
+}
+
+.studio-loader {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  background: var(--page);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+}
+
+.studio-spinner {
+  width: 2rem;
+  height: 2rem;
+  border-radius: 999px;
+  border: 2.5px solid rgba(232, 176, 75, 0.2);
+  border-top-color: var(--accent);
+  animation: studioSpin 0.8s linear infinite;
+}
+
+@keyframes studioSpin {
+  to { transform: rotate(360deg); }
+}
+
+.studio-frame {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+  background: var(--page);
 }

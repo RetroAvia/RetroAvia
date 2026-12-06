@@ -83,7 +83,7 @@
       altEn: 'Custom Charizard Game Boy Color',
       capIt: 'Game Boy Color — Charizard',
       capEn: 'Game Boy Color — Charizard',
-      url: `${CONFIGURATOR_BASE}/console/game-boy-color`,
+      url: `${CONFIGURATOR_BASE}/console/gba-color`,
     },
     {
       src: './assets/gallery/dsi-spiderman.webp',
@@ -263,6 +263,9 @@
       passPillLabel: 'Scoperte',
       passBadgeCopied: 'Badge AVIATORE-PRO copiato!',
       cmdPlaceholder: 'Cerca creazioni, Casio, Game Boy, Sandbox, Galleria...',
+      studioClose: 'Chiudi',
+      studioOpenFull: 'Apri intero',
+      studioLoading: 'Caricamento RetroAvia Studio…',
       lightboxCta: 'Prova nel Sandbox 2D',
       konamiEyebrow: 'Easter Egg Sbloccato',
       konamiTitle: 'Club Segreto Aviatore!',
@@ -430,6 +433,9 @@
       passPillLabel: 'Discoveries',
       passBadgeCopied: 'Badge AVIATORE-PRO copied!',
       cmdPlaceholder: 'Search builds, Casio, Game Boy, Sandbox, Gallery...',
+      studioClose: 'Close',
+      studioOpenFull: 'Open full page',
+      studioLoading: 'Loading RetroAvia Studio…',
       lightboxCta: 'Try in 2D Sandbox',
       konamiEyebrow: 'Easter Egg Unlocked',
       konamiTitle: 'Secret Aviator Club!',
@@ -835,12 +841,16 @@
     }
   });
 
-  // Passive scroll listener: progress bar + header + scroll-to-top
+  // Passive scroll listener: progress bar + header + circular scroll-to-top ring
+  const scrollRingCircle = document.getElementById('scrollRingCircle');
+  const scrollRingCircumference = 119.38;
   let scrollTicking = false;
   function updateScrollState() {
     const y = window.scrollY;
     const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-    if (scrollProgress) scrollProgress.style.width = `${Math.min(100, (y / maxScroll) * 100).toFixed(2)}%`;
+    const pct = Math.min(1, Math.max(0, y / maxScroll));
+    if (scrollProgress) scrollProgress.style.width = `${(pct * 100).toFixed(2)}%`;
+    if (scrollRingCircle) scrollRingCircle.style.strokeDashoffset = String((scrollRingCircumference * (1 - pct)).toFixed(2));
     header?.classList.toggle('is-scrolled', y > 36);
     passportWidget?.classList.toggle('is-scrolled', y > 180);
     scrollTopBtn?.classList.toggle('is-visible', y > 320);
@@ -912,6 +922,96 @@
     revealEls.forEach((el) => el.classList.add('is-visible'));
   }
 
+  // Integrated Full-Screen Studio Workspace (#studioOverlay)
+  const studioOverlay = document.getElementById('studioOverlay');
+  const studioFrame = document.getElementById('studioFrame');
+  const studioLoader = document.getElementById('studioLoader');
+  const studioExternalLink = document.getElementById('studioExternalLink');
+
+  function toCleanStudioUrl(rawUrl) {
+    try {
+      const u = new URL(rawUrl);
+      if (u.origin === CONFIGURATOR_BASE) {
+        if (u.pathname === '/' || u.pathname === '/orologi' || u.pathname === '/orologi/') {
+          u.pathname = '/orologi/casio-f91w';
+        } else if (u.pathname === '/console' || u.pathname === '/console/') {
+          u.pathname = '/console/gba-sp';
+        }
+      }
+      u.searchParams.delete('embed');
+      return u.toString();
+    } catch {
+      return `${CONFIGURATOR_BASE}/orologi/casio-f91w`;
+    }
+  }
+
+  function openStudio(rawUrl) {
+    if (!studioOverlay || !studioFrame) return;
+    const cleanUrl = toCleanStudioUrl(rawUrl);
+    const embedObj = new URL(cleanUrl);
+    embedObj.searchParams.set('embed', '1');
+    const embedUrl = embedObj.toString();
+
+    if (studioExternalLink) studioExternalLink.href = cleanUrl;
+    document.querySelectorAll('.studio-tab').forEach((tab) => {
+      const target = tab.getAttribute('data-studio-target') || '';
+      const active = cleanUrl.startsWith(target);
+      tab.classList.toggle('is-active', active);
+    });
+
+    if (studioLoader) studioLoader.hidden = false;
+    studioFrame.onload = () => {
+      if (studioLoader) studioLoader.hidden = true;
+    };
+    studioFrame.src = embedUrl;
+    studioOverlay.removeAttribute('hidden');
+    document.body.style.overflow = 'hidden';
+    setDrawerOpen(false);
+    if (activeLightboxIndex !== null) closeLightbox();
+  }
+
+  function closeStudio() {
+    if (!studioOverlay) return;
+    studioOverlay.setAttribute('hidden', '');
+    document.body.style.overflow = '';
+    if (studioFrame) studioFrame.src = 'about:blank';
+  }
+
+  document.getElementById('studioCloseBtn')?.addEventListener('click', closeStudio);
+  studioOverlay?.addEventListener('click', (e) => {
+    if (e.target === studioOverlay) closeStudio();
+  });
+  document.querySelectorAll('.studio-tab').forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const target = tab.getAttribute('data-studio-target');
+      if (target) openStudio(target);
+    });
+  });
+
+  document.addEventListener('click', (e) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+    const anchor = e.target.closest('a[data-studio-url], #lightboxCta');
+    if (!anchor) return;
+    const studioTarget = anchor.getAttribute('data-studio-url') || anchor.getAttribute('href') || '';
+    if (
+      studioTarget.startsWith(CONFIGURATOR_BASE) ||
+      studioTarget.startsWith('https://retroavia.github.io/Galleria')
+    ) {
+      e.preventDefault();
+      openStudio(studioTarget);
+    }
+  });
+
+  window.addEventListener('message', (e) => {
+    if (e.origin !== 'https://retroavia.github.io') return;
+    if (e.data && e.data.type === 'retroavia:openStudio' && typeof e.data.url === 'string') {
+      const u = e.data.url;
+      if (u.startsWith(CONFIGURATOR_BASE) || u.startsWith('https://retroavia.github.io/Galleria')) {
+        openStudio(u);
+      }
+    }
+  });
+
   // Command Palette (Ctrl+K / Cmd+K)
   const cmdPalette = document.getElementById('cmdPalette');
   const cmdInput = document.getElementById('cmdInput');
@@ -922,10 +1022,10 @@
     const isEn = currentLang === 'en';
     const items = [
       { title: isEn ? 'Jump: Creations & Gallery' : 'Vai a: Creazioni & Galleria', tag: 'Sezione', run: () => document.getElementById('gallery')?.scrollIntoView({ behavior: 'smooth' }) },
-      { title: isEn ? 'Sandbox 2D — Casio F-91W' : 'Sandbox 2D — Casio F-91W', tag: 'Sandbox', run: () => window.open(`${CONFIGURATOR_BASE}/orologi/casio-f91w`, '_blank', 'noopener') },
-      { title: isEn ? 'Sandbox 2D — Casio A158W' : 'Sandbox 2D — Casio A158W', tag: 'Sandbox', run: () => window.open(`${CONFIGURATOR_BASE}/orologi/casio-a158w`, '_blank', 'noopener') },
-      { title: isEn ? 'Sandbox 2D — Game Boy Advance SP' : 'Sandbox 2D — Game Boy Advance SP', tag: 'Sandbox', run: () => window.open(`${CONFIGURATOR_BASE}/console/gba-sp`, '_blank', 'noopener') },
-      { title: isEn ? 'Full Archive Gallery (76 projects)' : 'Galleria Archivio Completa (76 progetti)', tag: 'Galleria', run: () => window.open('https://retroavia.github.io/Galleria/', '_blank', 'noopener') },
+      { title: isEn ? 'Studio — Casio F-91W' : 'Studio — Casio F-91W', tag: 'Sandbox', run: () => openStudio(`${CONFIGURATOR_BASE}/orologi/casio-f91w`) },
+      { title: isEn ? 'Studio — Casio A158W' : 'Studio — Casio A158W', tag: 'Sandbox', run: () => openStudio(`${CONFIGURATOR_BASE}/orologi/casio-a158w`) },
+      { title: isEn ? 'Studio — Game Boy Advance SP' : 'Studio — Game Boy Advance SP', tag: 'Sandbox', run: () => openStudio(`${CONFIGURATOR_BASE}/console/gba-sp`) },
+      { title: isEn ? 'Full Archive Gallery (76 projects)' : 'Galleria Archivio Completa (76 progetti)', tag: 'Galleria', run: () => openStudio('https://retroavia.github.io/Galleria/') },
       { title: 'The Dark Chronicles (v4.2.0)', tag: 'Gioco', run: () => window.open('https://thedarkchronicles.vercel.app/', '_blank', 'noopener') },
       { title: isEn ? 'Switch Language: Italiano / English' : 'Cambia Lingua: English / Italiano', tag: 'IT / EN', run: () => applyLanguage(currentLang === 'it' ? 'en' : 'it') },
       ...GALLERY_DATA.map((g, idx) => ({
@@ -1020,6 +1120,7 @@
     }
 
     if (e.key === 'Escape') {
+      if (studioOverlay && !studioOverlay.hasAttribute('hidden')) closeStudio();
       if (activeLightboxIndex !== null) closeLightbox();
       if (konamiModal && !konamiModal.hasAttribute('hidden')) konamiModal.setAttribute('hidden', '');
       setDrawerOpen(false);
