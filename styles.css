@@ -2277,3 +2277,364 @@ img {
   display: block;
   background: var(--page);
 }
+
+/* ==========================================================================
+   Interactive Engagement Hub (#lab-hub): Finder Quiz & Community Poll
+   ========================================================================== */
+.hub-grid {
+  margin-top: 2rem;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+@media (min-width: 880px) {
+  .hub-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.hub-card {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1.75rem;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  background:
+    linear-gradient(180deg, rgba(255, 232, 198, 0.06) 0%, rgba(255, 232, 198, 0) 48%),
+    var(--surface);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 236, 204, 0.17),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.55),
+    0 24px 52px -14px rgba(0, 0, 0, 0.94),
+    0 0 0 1px rgba(242, 188, 82, 0.07);
+  transition: border-color 0.3s ease, transform 0.3s var(--ease-fluid), box-shadow 0.35s var(--ease-fluid);
+}
+
+.hub-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%), rgba(232, 176, 75, 0.14), transparent 60%);
+  transition: opacity 0.25s ease;
+}
+
+.hub-card:hover {
+  border-color: rgba(242, 188, 82, 0.62);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 236, 204, 0.28),
+    0 32px 64px -14px rgba(0, 0, 0, 0.96),
+    0 0 32px -6px rgba(242, 188, 82, 0.26),
+    0 0 24px -8px rgba(217, 45, 52, 0.28);
+  transform: translateY(-4px);
+}
+
+.hub-card:hover::after {
+  opacity: 1;
+}
+
+.hub-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.hub-icon,
+.support-icon {
+  display: grid;
+  place-items: center;
+  width: 2.65rem;
+  height: 2.65rem;
+  border-radius: 0.85rem;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.hub-title {
+  font-size: 1.2rem;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.hub-desc {
+  font-size: 0.9rem;
+  color: var(--ink-muted);
+  line-height: 1.55;
+}
+
+.finder-progress {
+  width: 100%;
+  height: 6px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.finder-progress-fill {
+  height: 100%;
+  border-radius: inherit;
+  background-image: var(--brand-gradient);
+  transition: width 0.4s var(--ease-fluid);
+}
+
+.finder-question {
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 0.75rem;
+  animation: hubFadeIn 0.26s var(--ease-fluid);
+}
+
+.finder-options {
+  display: grid;
+  gap: 0.55rem;
+}
+
+.finder-opt-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.78rem 1rem;
+  border-radius: 0.95rem;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--ink);
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-align: left;
+  transition: all 0.2s var(--ease-fluid);
+}
+
+.finder-opt-btn:hover {
+  border-color: rgba(242, 188, 82, 0.65);
+  background: rgba(232, 176, 75, 0.12);
+  transform: translateX(3px);
+}
+
+.finder-opt-btn .finder-opt-sub {
+  display: block;
+  font-size: 0.74rem;
+  font-weight: 500;
+  color: var(--ink-muted);
+  margin-top: 0.15rem;
+}
+
+.finder-result {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1.15rem;
+  border-radius: 1rem;
+  border: 1px solid rgba(232, 176, 75, 0.42);
+  background: linear-gradient(135deg, rgba(193, 39, 45, 0.14), rgba(232, 176, 75, 0.08)), var(--surface-2);
+  animation: hubFadeIn 0.3s var(--ease-fluid);
+}
+
+.finder-result-badge {
+  align-self: flex-start;
+  padding: 0.22rem 0.65rem;
+  border-radius: var(--radius-pill);
+  background: rgba(232, 176, 75, 0.16);
+  border: 1px solid rgba(232, 176, 75, 0.4);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.finder-result-title {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.finder-result-desc {
+  font-size: 0.88rem;
+  color: var(--ink-muted);
+  line-height: 1.5;
+}
+
+.finder-result-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.finder-result-price {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.finder-result-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+/* Community Poll */
+.poll-list {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.poll-option {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.75rem 0.95rem;
+  border-radius: 0.9rem;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--ink);
+  text-align: left;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.poll-option:hover {
+  border-color: rgba(242, 188, 82, 0.58);
+  transform: translateY(-1px);
+}
+
+.poll-option.is-voted {
+  border-color: rgba(242, 188, 82, 0.8);
+  box-shadow: 0 0 18px -6px rgba(242, 188, 82, 0.38);
+}
+
+.poll-bar-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 0%;
+  background: linear-gradient(90deg, rgba(193, 39, 45, 0.24), rgba(232, 176, 75, 0.22));
+  transition: width 0.55s var(--ease-fluid);
+  pointer-events: none;
+}
+
+.poll-option.is-voted .poll-bar-fill {
+  background: linear-gradient(90deg, rgba(193, 39, 45, 0.36), rgba(232, 176, 75, 0.34));
+}
+
+.poll-label {
+  position: relative;
+  z-index: 1;
+  font-size: 0.86rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.poll-pct {
+  position: relative;
+  z-index: 1;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+.poll-footer {
+  margin-top: auto;
+  padding-top: 0.4rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+}
+
+.poll-total {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--ink-muted);
+}
+
+/* Community Voluntary Support Strip (#contact) */
+.support-card {
+  margin-top: 1.25rem;
+  padding: 1.35rem 1.5rem;
+  border-radius: var(--radius-lg);
+  border: 1px solid rgba(232, 176, 75, 0.3);
+  background:
+    linear-gradient(135deg, rgba(232, 176, 75, 0.08), rgba(193, 39, 45, 0.06)),
+    var(--surface);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 236, 204, 0.16),
+    0 20px 44px -14px rgba(0, 0, 0, 0.88);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.1rem;
+  text-align: left;
+  transition: border-color 0.3s ease, transform 0.3s var(--ease-fluid);
+}
+
+.support-card:hover {
+  border-color: rgba(242, 188, 82, 0.58);
+  transform: translateY(-2px);
+}
+
+.support-info {
+  flex: 1 1 20rem;
+  min-width: 0;
+}
+
+.support-badge-row {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-bottom: 0.55rem;
+}
+
+.support-title {
+  font-size: 1.08rem;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.support-desc {
+  margin-top: 0.3rem;
+  font-size: 0.86rem;
+  color: var(--ink-muted);
+  line-height: 1.5;
+}
+
+.support-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+@keyframes hubFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

@@ -62,7 +62,7 @@
       href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="./styles.css?v=6" />
+    <link rel="stylesheet" href="./styles.css?v=7" />
   </head>
   <body>
     <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
@@ -300,13 +300,13 @@
                 <img src="./assets/products/casio-f91w-thumb.webp" alt="Casio F-91W" width="52" height="52" loading="lazy" class="line-thumb" />
                 <img src="./assets/products/casio-a158w-thumb.webp" alt="Casio A158W" width="52" height="52" loading="lazy" class="line-thumb" />
               </div>
-              <span class="line-tag" data-i18n="line1Tag">Casio F-91W · A158W</span>
+              <span class="line-tag" data-i18n="line1Tag">8 Modelli · F-91W / WB / WS / A158W</span>
               <h3 class="line-title" data-i18n="line1Title">Orologi Casio Mod</h3>
               <p class="line-desc" data-i18n="line1Desc">
-                Quadranti personalizzati con grafiche e temi iconici, leggibilità LCD preservata e box espositivi in carta o stampati in 3D coordinati al pezzo.
+                Quadranti personalizzati con grafiche iconiche sulle versioni classiche F-91W/A158W e sulle nuove varianti Matte e Crystal, con leggibilità LCD preservata e box coordinati.
               </p>
               <ul class="line-specs">
-                <li data-i18n="line1Spec1">Display F-91W / A158W</li>
+                <li data-i18n="line1Spec1">8 modelli Casio (39,90 € / 49,90 €)</li>
                 <li data-i18n="line1Spec2">Box Carta o 3D</li>
                 <li data-i18n="line1Spec3">Cura hobbistica</li>
               </ul>
@@ -502,6 +502,89 @@
                   <path d="M7 7h10v10" />
                 </svg>
               </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4b. Interactive Engagement Hub: Custom Finder Quiz + Community Theme Poll -->
+      <section class="section" id="lab-hub">
+        <div class="container">
+          <div class="section-head reveal">
+            <p class="eyebrow" data-i18n="hubEyebrow">Interagisci col Laboratorio</p>
+            <h2 class="section-title" data-i18n="hubTitle">Trova il tuo pezzo ideale o scegli il prossimo tema</h2>
+            <p class="section-subtitle" data-i18n="hubSubtitle">
+              Rispondi a 3 domande lampo per lanciare il modello giusto nel Sandbox 2D oppure vota la prossima grafica Casio che vedrai nascere al banco.
+            </p>
+          </div>
+
+          <div class="hub-grid">
+            <!-- Left Card: 15-Second Custom Finder Quiz -->
+            <div class="hub-card reveal" id="finderCard" data-tilt>
+              <div class="hub-card-head">
+                <div class="hub-icon" aria-hidden="true">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10" />
+                    <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" />
+                  </svg>
+                </div>
+                <span class="eco-pill" id="finderStepPill">1 / 3</span>
+              </div>
+
+              <h3 class="hub-title" data-i18n="finderTitle">Trova il tuo Custom in 15 secondi</h3>
+              <div class="finder-progress" aria-hidden="true">
+                <div class="finder-progress-fill" id="finderProgressBar" style="width: 33%;"></div>
+              </div>
+
+              <div id="finderBody">
+                <p class="finder-question" id="finderQuestion"></p>
+                <div class="finder-options" id="finderOptions"></div>
+              </div>
+
+              <div class="finder-result" id="finderResult" hidden>
+                <span class="finder-result-badge" id="finderResultBadge"></span>
+                <h4 class="finder-result-title" id="finderResultTitle"></h4>
+                <p class="finder-result-desc" id="finderResultDesc"></p>
+                <div class="finder-result-meta">
+                  <span class="finder-result-price" id="finderResultPrice"></span>
+                  <div class="finder-result-actions">
+                    <a id="finderLaunchBtn" href="https://configuratore-five.vercel.app/orologi/casio-f91w" data-studio-url="https://configuratore-five.vercel.app/orologi/casio-f91w" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+                      <span data-i18n="finderLaunchCta">Aprilo nel Sandbox 2D</span>
+                      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                    </a>
+                    <button type="button" class="btn btn-secondary btn-sm" id="finderResetBtn" data-i18n="finderResetCta">Ricomincia</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Card: Community Next Theme Poll -->
+            <div class="hub-card reveal" id="pollCard" data-tilt>
+              <div class="hub-card-head">
+                <div class="hub-icon" aria-hidden="true">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M18 20V10" />
+                    <path d="M12 20V4" />
+                    <path d="M6 20v-6" />
+                  </svg>
+                </div>
+                <span class="eco-pill" data-i18n="pollPill">Community · Live</span>
+              </div>
+
+              <h3 class="hub-title" data-i18n="pollTitle">Vota il Prossimo Tema Casio</h3>
+              <p class="hub-desc" data-i18n="pollDesc">
+                Scegli quale grafica tra i prossimi prototipi del banco vuoi vedere protagonista nei prossimi post e Reel.
+              </p>
+
+              <div class="poll-list" id="pollList" role="group" aria-label="Vota il prossimo tema Casio"></div>
+
+              <div class="poll-footer">
+                <span class="poll-total" id="pollTotalVotes"></span>
+                <a href="https://ig.me/m/retroavia_" target="_blank" rel="noopener noreferrer" class="eco-link">
+                  <span data-i18n="pollSuggestDm">Proponi un tema in DM</span>
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+                </a>
+              </div>
             </div>
           </div>
         </div>
@@ -816,6 +899,40 @@
               </button>
             </div>
           </div>
+
+          <div class="support-card reveal" data-tilt>
+            <div class="support-info">
+              <div class="support-badge-row">
+                <div class="support-icon" aria-hidden="true">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M10 2v2" />
+                    <path d="M14 2v2" />
+                    <path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1" />
+                    <path d="M6 2v2" />
+                  </svg>
+                </div>
+                <span class="eco-pill" data-i18n="supportBadge">Supporto Volontario · Progetto Hobbistico</span>
+              </div>
+              <h3 class="support-title" data-i18n="supportTitle">Ti è piaciuto il Sandbox gratuito o il gioco?</h3>
+              <p class="support-desc" data-i18n="supportDesc">
+                Tutti gli strumenti online, il Sandbox 2D e The Dark Chronicles sono 100% gratis. Se vuoi sostenere la passione per nuovi progetti al banco, puoi offrire un caffè simbolico o seguire i canali video.
+              </p>
+            </div>
+            <div class="support-actions">
+              <a id="supportCoffeeBtn" href="https://linktr.ee/RetroAviaOfficial" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
+                </svg>
+                <span data-i18n="supportCoffeeCta">Offrimi un caffè · Supporta</span>
+              </a>
+              <a href="https://www.youtube.com/@RetroAvia-Official" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
+                <span>YouTube</span>
+              </a>
+              <a href="https://www.tiktok.com/@retroavia_" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
+                <span>TikTok</span>
+              </a>
+            </div>
+          </div>
         </div>
       </section>
     </main>
@@ -930,9 +1047,10 @@
           <li data-pass-key="filter"><span class="pass-check" aria-hidden="true"></span><span data-i18n="passTaskFilter">Filtra l’archivio per categoria</span></li>
           <li data-pass-key="random"><span class="pass-check" aria-hidden="true"></span><span data-i18n="passTaskRandom">Apri una creazione a sorpresa</span></li>
           <li data-pass-key="cmd"><span class="pass-check" aria-hidden="true"></span><span data-i18n="passTaskCmd">Apri il navigatore rapido ⌘K</span></li>
+          <li data-pass-key="hub"><span class="pass-check" aria-hidden="true"></span><span data-i18n="passTaskHub">Usa il Quiz o vota il prossimo tema</span></li>
         </ul>
         <div class="passport-reward" id="passportReward" hidden>
-          <span class="passport-reward-label" data-i18n="passUnlocked">Badge Sbloccato (4/4):</span>
+          <span class="passport-reward-label" data-i18n="passUnlocked">Badge Sbloccato (5/5):</span>
           <div class="passport-reward-row">
             <code>AVIATORE-PRO</code>
             <button type="button" class="btn btn-primary btn-sm" id="copyPassportCodeBtn" data-i18n="konamiCopy">Copia badge</button>
@@ -942,7 +1060,7 @@
       <button type="button" class="passport-pill glass-surface" id="passportPill" aria-expanded="false">
         <span class="passport-dot" aria-hidden="true"></span>
         <span data-i18n="passPillLabel">Scoperte</span>
-        <strong id="passportCount">0/4</strong>
+        <strong id="passportCount">0/5</strong>
       </button>
     </div>
 
@@ -960,6 +1078,8 @@
           <div class="studio-tabs" role="tablist" aria-label="Cambia area Studio">
             <button type="button" class="studio-tab" data-studio-target="https://configuratore-five.vercel.app/">Home Lab</button>
             <button type="button" class="studio-tab" data-studio-target="https://configuratore-five.vercel.app/orologi/casio-f91w">Casio F-91W</button>
+            <button type="button" class="studio-tab" data-studio-target="https://configuratore-five.vercel.app/orologi/casio-f91wb-1a">Casio Matte</button>
+            <button type="button" class="studio-tab" data-studio-target="https://configuratore-five.vercel.app/orologi/casio-f91ws-7">Casio Crystal</button>
             <button type="button" class="studio-tab" data-studio-target="https://configuratore-five.vercel.app/orologi/casio-a158w">Casio A158W</button>
             <button type="button" class="studio-tab" data-studio-target="https://configuratore-five.vercel.app/console/gba-sp">GBA SP</button>
             <button type="button" class="studio-tab" data-studio-target="https://configuratore-five.vercel.app/console/gba-advance">GBA</button>
@@ -999,6 +1119,6 @@
     </button>
     <div class="toast glass-surface" id="toast" role="status" aria-live="polite"></div>
 
-    <script src="./app.js?v=6" defer></script>
+    <script src="./app.js?v=7" defer></script>
   </body>
 </html>

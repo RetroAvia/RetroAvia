@@ -3,6 +3,8 @@
 
   const CONFIGURATOR_BASE = 'https://configuratore-five.vercel.app';
   const EMAIL = 'retroaviaofficial@gmail.com';
+  // Sostituisci con il tuo link Ko-fi / Buy Me a Coffee / PayPal.me appena attivo:
+  const SUPPORT_URL = 'https://linktr.ee/RetroAviaOfficial';
 
   const GALLERY_DATA = [
     {
@@ -133,11 +135,11 @@
       linesTitle: 'Tre anime, un solo banco da lavoro',
       linesSubtitle:
         'Dalla micro-personalizzazione sugli orologi digitali fino alla stampa 3D creativa e al restauro di console portatili.',
-      line1Tag: 'Casio F-91W · A158W',
+      line1Tag: '8 Modelli · F-91W / WB / WS / A158W',
       line1Title: 'Orologi Casio Mod',
       line1Desc:
-        'Quadranti personalizzati con grafiche e temi iconici, leggibilità LCD preservata e box espositivi in carta o stampati in 3D coordinati al pezzo.',
-      line1Spec1: 'Display F-91W / A158W',
+        'Quadranti personalizzati con grafiche iconiche sulle versioni classiche F-91W/A158W e sulle nuove varianti Matte e Crystal, con leggibilità LCD preservata e box coordinati.',
+      line1Spec1: '8 modelli Casio (39,90 € / 49,90 €)',
       line1Spec2: 'Box Carta o 3D',
       line1Spec3: 'Cura hobbistica',
       line1Cta: 'Prova nel Sandbox Casio',
@@ -253,13 +255,32 @@
       footerGallery: 'Galleria',
       footerNote: 'Progetto amatoriale e portfolio collezionistico personale dal 2023 — nessuna attività commerciale o vendita diretta su questo sito.',
       cmdTriggerLabel: 'Cerca',
+      hubEyebrow: 'Interagisci col Laboratorio',
+      hubTitle: 'Trova il tuo pezzo ideale o scegli il prossimo tema',
+      hubSubtitle:
+        'Rispondi a 3 domande lampo per lanciare il modello giusto nel Sandbox 2D oppure vota la prossima grafica Casio che vedrai nascere al banco.',
+      finderTitle: 'Trova il tuo Custom in 15 secondi',
+      finderLaunchCta: 'Aprilo nel Sandbox 2D',
+      finderResetCta: 'Ricomincia',
+      pollPill: 'Community · Live',
+      pollTitle: 'Vota il Prossimo Tema Casio',
+      pollDesc:
+        'Scegli quale grafica tra i prossimi prototipi del banco vuoi vedere protagonista nei prossimi post e Reel.',
+      pollSuggestDm: 'Proponi un tema in DM',
+      pollVotedToast: 'Voto registrato! Grazie per aver partecipato.',
+      supportBadge: 'Supporto Volontario · Progetto Hobbistico',
+      supportTitle: 'Ti è piaciuto il Sandbox gratuito o il gioco?',
+      supportDesc:
+        'Tutti gli strumenti online, il Sandbox 2D e The Dark Chronicles sono 100% gratis. Se vuoi sostenere la passione per nuovi progetti al banco, puoi offrire un caffè simbolico o seguire i canali video.',
+      supportCoffeeCta: 'Offrimi un caffè · Supporta',
       passEyebrow: 'Passaporto Collezionista',
       passTitle: 'Esplora il banco da lavoro',
       passTaskGallery: 'Esplora i dettagli di una creazione',
       passTaskFilter: 'Filtra l’archivio per categoria',
       passTaskRandom: 'Apri una creazione a sorpresa',
       passTaskCmd: 'Apri il navigatore rapido ⌘K',
-      passUnlocked: 'Badge Sbloccato (4/4):',
+      passTaskHub: 'Usa il Quiz o vota il prossimo tema',
+      passUnlocked: 'Badge Sbloccato (5/5):',
       passPillLabel: 'Scoperte',
       passBadgeCopied: 'Badge AVIATORE-PRO copiato!',
       cmdPlaceholder: 'Cerca creazioni, Casio, Game Boy, Sandbox, Galleria...',
@@ -303,11 +324,11 @@
       linesTitle: 'Three lines, one hobbyist workbench',
       linesSubtitle:
         'From micro-customized digital watches to creative 3D printing and collector-grade handheld restorations.',
-      line1Tag: 'Casio F-91W · A158W',
+      line1Tag: '8 Models · F-91W / WB / WS / A158W',
       line1Title: 'Custom Casio Watches',
       line1Desc:
-        'Custom dials featuring iconic artwork and themes, full LCD digit legibility preserved, plus optional matching paper or 3D-printed collector boxes.',
-      line1Spec1: 'F-91W / A158W Display',
+        'Custom dials featuring iconic artwork on classic F-91W/A158W and the new Matte & Crystal editions, with full LCD digit legibility preserved plus matching boxes.',
+      line1Spec1: '8 Casio models (€39.90 / €49.90)',
       line1Spec2: 'Paper or 3D Box',
       line1Spec3: 'Hobbyist craft',
       line1Cta: 'Try Casio Sandbox',
@@ -423,13 +444,32 @@
       footerGallery: 'Gallery',
       footerNote: 'Personal amateur & collector portfolio since 2023 — no commercial business activity or direct online store.',
       cmdTriggerLabel: 'Search',
+      hubEyebrow: 'Interactive Lab',
+      hubTitle: 'Find your ideal build or vote the next theme',
+      hubSubtitle:
+        'Answer 3 quick prompts to jump straight to your best-fit model in the 2D Sandbox, or vote which Casio artwork hits the workbench next.',
+      finderTitle: 'Find Your Custom in 15 Seconds',
+      finderLaunchCta: 'Open in 2D Sandbox',
+      finderResetCta: 'Start over',
+      pollPill: 'Community · Live',
+      pollTitle: 'Vote the Next Casio Theme',
+      pollDesc:
+        'Pick which upcoming dial design from the bench you want featured in upcoming Reels and gallery drops.',
+      pollSuggestDm: 'Suggest a theme via DM',
+      pollVotedToast: 'Vote counted! Thanks for shaping the next build.',
+      supportBadge: 'Voluntary Fan Tip · Hobbyist Project',
+      supportTitle: 'Enjoyed the free 2D Sandbox or retro game?',
+      supportDesc:
+        'Every web tool, the 2D Sandbox and The Dark Chronicles are 100% free. If you want to fuel future spare-time builds, you can leave a small voluntary tip or follow the video channels.',
+      supportCoffeeCta: 'Buy me a coffee · Support',
       passEyebrow: 'Collector Passport',
       passTitle: 'Explore the workbench',
       passTaskGallery: 'Inspect a custom build in Lightbox',
       passTaskFilter: 'Filter the archive by category',
       passTaskRandom: 'Open a Surprise Me showcase piece',
       passTaskCmd: 'Open the ⌘K quick command palette',
-      passUnlocked: 'Badge Unlocked (4/4):',
+      passTaskHub: 'Complete the Quiz or vote next theme',
+      passUnlocked: 'Badge Unlocked (5/5):',
       passPillLabel: 'Discoveries',
       passBadgeCopied: 'Badge AVIATORE-PRO copied!',
       cmdPlaceholder: 'Search builds, Casio, Game Boy, Sandbox, Gallery...',
@@ -496,6 +536,8 @@
     });
     const cmdInputEl = document.getElementById('cmdInput');
     if (cmdInputEl && dict.cmdPlaceholder) cmdInputEl.placeholder = dict.cmdPlaceholder;
+    if (typeof renderFinder === 'function') renderFinder();
+    if (typeof renderPoll === 'function') renderPoll();
     if (activeLightboxIndex !== null) {
       renderLightbox(activeLightboxIndex);
     }
@@ -633,7 +675,7 @@
       });
     });
 
-    document.querySelectorAll('.line-card, .eco-card').forEach((card) => {
+    document.querySelectorAll('.line-card, .eco-card, .hub-card').forEach((card) => {
       card.addEventListener('pointermove', (e) => {
         const rect = card.getBoundingClientRect();
         card.style.setProperty('--mx', `${(e.clientX - rect.left).toFixed(1)}px`);
@@ -655,7 +697,7 @@
   }
 
   // Collector Discovery Passport + Confetti
-  const PASSPORT_KEYS = ['gallery', 'filter', 'random', 'cmd'];
+  const PASSPORT_KEYS = ['gallery', 'filter', 'random', 'cmd', 'hub'];
   let passportState = {};
   try {
     passportState = JSON.parse(localStorage.getItem('retroavia_passport') || '{}') || {};
@@ -733,7 +775,7 @@
       passportDrawer?.removeAttribute('hidden');
       passportPill?.setAttribute('aria-expanded', 'true');
       launchConfetti();
-      showToast('4/4! Badge AVIATORE-PRO');
+      showToast(`${PASSPORT_KEYS.length}/${PASSPORT_KEYS.length}! Badge AVIATORE-PRO`);
     }
   }
 
@@ -955,10 +997,12 @@
     if (studioExternalLink) studioExternalLink.href = cleanUrl;
     document.querySelectorAll('.studio-tab').forEach((tab) => {
       const target = tab.getAttribute('data-studio-target') || '';
+      const cleanPath = cleanUrl.replace(/\/+$/, '');
+      const targetPath = target.replace(/\/+$/, '');
       const active =
         target === `${CONFIGURATOR_BASE}/`
-          ? cleanUrl === `${CONFIGURATOR_BASE}/` || cleanUrl === CONFIGURATOR_BASE
-          : cleanUrl.startsWith(target);
+          ? cleanPath === CONFIGURATOR_BASE
+          : cleanPath === targetPath;
       tab.classList.toggle('is-active', active);
     });
 
@@ -1026,9 +1070,12 @@
     const items = [
       { title: isEn ? 'Jump: Creations & Gallery' : 'Vai a: Creazioni & Galleria', tag: 'Sezione', run: () => document.getElementById('gallery')?.scrollIntoView({ behavior: 'smooth' }) },
       { title: isEn ? 'Studio — Home Lab (All models)' : 'Studio — Home Lab (Tutti i modelli)', tag: 'Sandbox', run: () => openStudio(`${CONFIGURATOR_BASE}/`) },
-      { title: isEn ? 'Studio — Casio F-91W' : 'Studio — Casio F-91W', tag: 'Sandbox', run: () => openStudio(`${CONFIGURATOR_BASE}/orologi/casio-f91w`) },
-      { title: isEn ? 'Studio — Casio A158W' : 'Studio — Casio A158W', tag: 'Sandbox', run: () => openStudio(`${CONFIGURATOR_BASE}/orologi/casio-a158w`) },
-      { title: isEn ? 'Studio — Game Boy Advance SP' : 'Studio — Game Boy Advance SP', tag: 'Sandbox', run: () => openStudio(`${CONFIGURATOR_BASE}/console/gba-sp`) },
+      { title: isEn ? 'Studio — Casio F-91W (Classic)' : 'Studio — Casio F-91W (Classico)', tag: '39,90 €', run: () => openStudio(`${CONFIGURATOR_BASE}/orologi/casio-f91w`) },
+      { title: isEn ? 'Studio — Casio F-91WB Matte' : 'Studio — Casio F-91WB Matte', tag: '49,90 €', run: () => openStudio(`${CONFIGURATOR_BASE}/orologi/casio-f91wb-1a`) },
+      { title: isEn ? 'Studio — Casio F-91WS Crystal' : 'Studio — Casio F-91WS Crystal', tag: '49,90 €', run: () => openStudio(`${CONFIGURATOR_BASE}/orologi/casio-f91ws-7`) },
+      { title: isEn ? 'Studio — Casio A158W' : 'Studio — Casio A158W', tag: '54,90 €', run: () => openStudio(`${CONFIGURATOR_BASE}/orologi/casio-a158w`) },
+      { title: isEn ? 'Studio — Game Boy Advance SP' : 'Studio — Game Boy Advance SP', tag: 'Console', run: () => openStudio(`${CONFIGURATOR_BASE}/console/gba-sp`) },
+      { title: isEn ? 'Interactive — Quiz & Theme Vote' : 'Interattivo — Quiz & Voto Prossimo Tema', tag: 'Lab Hub', run: () => document.getElementById('lab-hub')?.scrollIntoView({ behavior: 'smooth' }) },
       { title: isEn ? 'Full Archive Gallery (76 projects)' : 'Galleria Archivio Completa (76 progetti)', tag: 'Galleria', run: () => openStudio('https://retroavia.github.io/Galleria/') },
       { title: 'The Dark Chronicles (v4.2.0)', tag: 'Gioco', run: () => window.open('https://thedarkchronicles.vercel.app/', '_blank', 'noopener') },
       { title: isEn ? 'Switch Language: Italiano / English' : 'Cambia Lingua: English / Italiano', tag: 'IT / EN', run: () => applyLanguage(currentLang === 'it' ? 'en' : 'it') },
@@ -1151,7 +1198,275 @@
     }
   });
 
+  // Interactive 15s Finder Quiz (#finderCard)
+  const FINDER_QUESTIONS = [
+    {
+      key: 'category',
+      it: '1. Cosa ti ispira di più dal banco?',
+      en: '1. What inspires you most on the bench?',
+      options: [
+        { val: 'casio', it: 'Orologio Casio Custom', en: 'Custom Casio Watch', subIt: 'F-91W, Matte WB, Crystal WS, A158W', subEn: 'F-91W, Matte WB, Crystal WS, A158W' },
+        { val: 'console', it: 'Game Boy Moddato IPS', en: 'IPS Modded Game Boy', subIt: 'GBA SP, Game Boy Color, GBA', subEn: 'GBA SP, Game Boy Color, GBA' },
+        { val: '3d', it: 'Box 3D & Accessori Setup', en: '3D Boxes & Setup Prints', subIt: 'Custodie, display stand e box', subEn: 'Cases, display stands and boxes' },
+      ],
+    },
+    {
+      key: 'vibe',
+      it: '2. Qual è il tuo stile preferito?',
+      en: '2. Which visual vibe fits you best?',
+      options: [
+        { val: 'stealth', it: 'Stealth & Minimal', en: 'Stealth & Minimal', subIt: 'Tinte scure, contrasti puliti o acciaio', subEn: 'Dark tones, crisp contrast or steel' },
+        { val: 'crystal', it: 'Trasparente Crystal / Ghiaccio', en: 'Translucent Crystal / Ice', subIt: 'Resina crystal o scocche clear', subEn: 'Crystal resin or clear shells' },
+        { val: 'iconic', it: 'Pop & Iconico (Anime / Marvel / Retro)', en: 'Pop & Iconic (Anime / Marvel / Retro)', subIt: 'Grafiche vivaci e colori saturi', subEn: 'Bold artwork and vibrant hues' },
+      ],
+    },
+    {
+      key: 'goal',
+      it: '3. Come vuoi partire oggi?',
+      en: '3. How do you want to start today?',
+      options: [
+        { val: 'sandbox', it: 'Voglio caricare una mia immagine subito', en: 'Upload my own artwork right now', subIt: 'Prova dal vivo nel Sandbox 2D', subEn: 'Live preview inside 2D Sandbox' },
+        { val: 'gift', it: 'Cerco un’idea da collezione completa di Box', en: 'Looking for a collector idea + Box', subIt: 'Pezzo coordinato con espositore 3D', subEn: 'Coordinated build with 3D box' },
+        { val: 'browse', it: 'Voglio prima lasciarmi ispirare', en: 'I want inspiration first', subIt: 'Esplora combinazioni e progetti reali', subEn: 'Explore combos and real archive builds' },
+      ],
+    },
+  ];
+
+  let finderStep = 0;
+  let finderAnswers = {};
+
+  function resolveFinderResult() {
+    const { category, vibe, goal } = finderAnswers;
+    if (category === 'console') {
+      if (vibe === 'crystal' || goal === 'browse') {
+        return {
+          badgeIt: 'CONSIGLIO RETROAVIA · HANDHELD',
+          badgeEn: 'RETROAVIA PICK · HANDHELD',
+          titleIt: 'Game Boy Advance SP — Shell Custom + IPS V3',
+          titleEn: 'Game Boy Advance SP — Custom Shell + IPS V3',
+          descIt: 'Il re dei restauri dal banco: schermo IPS ad alta luminosità, scocca clear o a tema e possibilità di usare anche la tua console.',
+          descEn: 'Workbench favorite: high-brightness IPS panel, translucent or themed shell, and optional donor-console mode.',
+          priceIt: 'Stima da 130 € (o -50 € con tua console)',
+          priceEn: 'Est. from €130 (-€50 with your unit)',
+          url: `${CONFIGURATOR_BASE}/console/gba-sp`,
+        };
+      }
+      return {
+        badgeIt: 'CONSIGLIO RETROAVIA · POCKET RETRO',
+        badgeEn: 'RETROAVIA PICK · POCKET RETRO',
+        titleIt: 'Game Boy Color — Edizione IPS Custom',
+        titleEn: 'Game Boy Color — Custom IPS Edition',
+        descIt: 'Compatto, leggero e iconico con grafiche Pokémon/anime e schermo laminato ad alta resa cromatica.',
+        descEn: 'Compact and iconic with vivid anime/Pokémon artwork and crisp laminated IPS screen.',
+        priceIt: 'Stima da 135 €',
+        priceEn: 'Est. from €135',
+        url: `${CONFIGURATOR_BASE}/console/gba-color`,
+      };
+    }
+
+    if (category === '3d') {
+      return {
+        badgeIt: 'CONSIGLIO RETROAVIA · STAMPA 3D',
+        badgeEn: 'RETROAVIA PICK · 3D PRINTING',
+        titleIt: 'Box & Custodie 3D Multicolore su Misura',
+        titleEn: 'Tailor-Made Multicolor 3D Boxes & Cases',
+        descIt: 'Scopri tutti i 16+ modelli in stampa 3D nella Galleria oppure abbina subito un Box 3D (+10 €) al tuo Casio nel Sandbox.',
+        descEn: 'Browse all 16+ 3D-printed models in the Gallery or pair a 3D collector box (+€10) with a Casio in the Sandbox.',
+        priceIt: 'Box 3D +10 € nel Sandbox Casio',
+        priceEn: '3D Box +€10 in Casio Sandbox',
+        url: 'https://retroavia.github.io/Galleria/',
+      };
+    }
+
+    if (vibe === 'crystal') {
+      return {
+        badgeIt: 'NUOVA EDIZIONE · SERIE WS CRYSTAL',
+        badgeEn: 'NEW EDITION · WS CRYSTAL SERIES',
+        titleIt: 'Casio F-91WS-7 — Trasparente Crystal',
+        titleEn: 'Casio F-91WS-7 — Translucent Crystal',
+        descIt: 'Cassa e cinturino traslucidi che esaltano i quadranti luminosi e le grafiche retro con effetto ghiaccio unico.',
+        descEn: 'Translucent resin case & strap highlighting luminous custom dials with an unmistakable ice aesthetic.',
+        priceIt: '49,90 € stima base (Box 3D +10 €)',
+        priceEn: '€49.90 base est. (3D Box +€10)',
+        url: `${CONFIGURATOR_BASE}/orologi/casio-f91ws-7`,
+      };
+    }
+
+    if (vibe === 'stealth' && goal === 'gift') {
+      return {
+        badgeIt: 'EDIZIONE ACCIAIO · COLLEZIONE',
+        badgeEn: 'STEEL EDITION · COLLECTOR',
+        titleIt: 'Casio A158WA-1 — Acciaio Vintage + Box 3D',
+        titleEn: 'Casio A158WA-1 — Vintage Steel + 3D Box',
+        descIt: 'Bracciale in acciaio inossidabile e quadrante personalizzato con leggibilità LCD intatta, perfetto abbinato a un Box 3D.',
+        descEn: 'Stainless steel bracelet and custom dial with crisp LCD readability, ideal paired with a matching 3D Box.',
+        priceIt: '54,90 € stima base',
+        priceEn: '€54.90 base est.',
+        url: `${CONFIGURATOR_BASE}/orologi/casio-a158w`,
+      };
+    }
+
+    if (vibe === 'stealth') {
+      return {
+        badgeIt: 'NUOVA EDIZIONE · MATTE BLACK',
+        badgeEn: 'NEW EDITION · MATTE BLACK',
+        titleIt: 'Casio F-91WB-1A — Nero Opaco Minimal',
+        titleEn: 'Casio F-91WB-1A — Minimal Matte Black',
+        descIt: 'Look pulitissimo senza scritte esterne superflue: cornice ideale per esaltare grafiche scure come Doctor Doom o Batman.',
+        descEn: 'Clean minimalist bezel that frames dark artwork like Doctor Doom or stealth themes cleanly.',
+        priceIt: '49,90 € stima base',
+        priceEn: '€49.90 base est.',
+        url: `${CONFIGURATOR_BASE}/orologi/casio-f91wb-1a`,
+      };
+    }
+
+    if (goal === 'sandbox') {
+      return {
+        badgeIt: 'IL CLASSICO INTRAMONTABILE',
+        badgeEn: 'TIMELESS CLASSIC',
+        titleIt: 'Casio F-91W-1 — Il Classico da Personalizzare',
+        titleEn: 'Casio F-91W-1 — Classic Custom Edition',
+        descIt: 'L’icona degli anni ’90: leggero, affidabile e pronto per testare qualsiasi immagine o scritta nel Sandbox 2D.',
+        descEn: 'The 90s icon: lightweight, timeless, and ready to preview your artwork or custom caption in the 2D Sandbox.',
+        priceIt: '39,90 € stima base',
+        priceEn: '€39.90 base est.',
+        url: `${CONFIGURATOR_BASE}/orologi/casio-f91w`,
+      };
+    }
+
+    return {
+      badgeIt: 'NUOVA EDIZIONE · SERIE MATTE BLU',
+      badgeEn: 'NEW EDITION · MATTE BLUE SERIES',
+      titleIt: 'Casio F-91WB-2A1 — Blu Opaco Pop',
+      titleEn: 'Casio F-91WB-2A1 — Pop Matte Blue',
+      descIt: 'Colore intenso dal fascino moderno, pensato per grafiche Pokémon, Spider-Man o One Piece dal contrasto spettacolare.',
+      descEn: 'Bold matte blue finish tailored for Pokémon, Spider-Man, or One Piece dial builds.',
+      priceIt: '49,90 € stima base',
+      priceEn: '€49.90 base est.',
+      url: `${CONFIGURATOR_BASE}/orologi/casio-f91wb-2a1`,
+    };
+  }
+
+  function renderFinder() {
+    const stepPill = document.getElementById('finderStepPill');
+    const progressBar = document.getElementById('finderProgressBar');
+    const questionEl = document.getElementById('finderQuestion');
+    const optionsEl = document.getElementById('finderOptions');
+    const bodyEl = document.getElementById('finderBody');
+    const resultEl = document.getElementById('finderResult');
+    if (!questionEl || !optionsEl || !bodyEl || !resultEl) return;
+
+    const isEn = currentLang === 'en';
+    if (finderStep < FINDER_QUESTIONS.length) {
+      const q = FINDER_QUESTIONS[finderStep];
+      bodyEl.hidden = false;
+      resultEl.hidden = true;
+      if (stepPill) stepPill.textContent = `${finderStep + 1} / ${FINDER_QUESTIONS.length}`;
+      if (progressBar) progressBar.style.width = `${Math.round(((finderStep + 1) / FINDER_QUESTIONS.length) * 100)}%`;
+      questionEl.textContent = isEn ? q.en : q.it;
+      optionsEl.innerHTML = '';
+      q.options.forEach((opt) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'finder-opt-btn';
+        btn.innerHTML = `<span><strong>${isEn ? opt.en : opt.it}</strong><span class="finder-opt-sub">${isEn ? opt.subEn : opt.subIt}</span></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>`;
+        btn.addEventListener('click', () => {
+          finderAnswers[q.key] = opt.val;
+          finderStep += 1;
+          if (finderStep >= FINDER_QUESTIONS.length) {
+            unlockPassport('hub');
+          }
+          renderFinder();
+        });
+        optionsEl.appendChild(btn);
+      });
+    } else {
+      const res = resolveFinderResult();
+      bodyEl.hidden = true;
+      resultEl.hidden = false;
+      if (stepPill) stepPill.textContent = isEn ? 'Match ✓' : 'Match ✓';
+      if (progressBar) progressBar.style.width = '100%';
+      const badgeEl = document.getElementById('finderResultBadge');
+      const titleEl = document.getElementById('finderResultTitle');
+      const descEl = document.getElementById('finderResultDesc');
+      const priceEl = document.getElementById('finderResultPrice');
+      const launchEl = document.getElementById('finderLaunchBtn');
+      if (badgeEl) badgeEl.textContent = isEn ? res.badgeEn : res.badgeIt;
+      if (titleEl) titleEl.textContent = isEn ? res.titleEn : res.titleIt;
+      if (descEl) descEl.textContent = isEn ? res.descEn : res.descIt;
+      if (priceEl) priceEl.textContent = isEn ? res.priceEn : res.priceIt;
+      if (launchEl) {
+        launchEl.href = res.url;
+        launchEl.setAttribute('data-studio-url', res.url);
+      }
+    }
+  }
+
+  document.getElementById('finderResetBtn')?.addEventListener('click', () => {
+    finderStep = 0;
+    finderAnswers = {};
+    renderFinder();
+  });
+
+  // Community Next Theme Poll (#pollCard)
+  const POLL_BASE_COUNTS = { doom: 38, stranger: 31, onepiece: 24, goku: 19 };
+  const POLL_THEMES = [
+    { id: 'doom', it: 'Doctor Doom — Avengers', en: 'Doctor Doom — Avengers' },
+    { id: 'stranger', it: 'Stranger Things — Upside Down', en: 'Stranger Things — Upside Down' },
+    { id: 'onepiece', it: 'One Piece — Grand Line', en: 'One Piece — Grand Line' },
+    { id: 'goku', it: 'Dragon Ball — Goku', en: 'Dragon Ball — Goku' },
+  ];
+  let userPollVote = null;
+  try {
+    const savedVote = localStorage.getItem('retroavia_poll_vote_v1');
+    if (savedVote && POLL_BASE_COUNTS[savedVote] !== undefined) userPollVote = savedVote;
+  } catch {
+    userPollVote = null;
+  }
+
+  function renderPoll() {
+    const listEl = document.getElementById('pollList');
+    const totalEl = document.getElementById('pollTotalVotes');
+    if (!listEl) return;
+    const isEn = currentLang === 'en';
+    const counts = { ...POLL_BASE_COUNTS };
+    if (userPollVote && counts[userPollVote] !== undefined) counts[userPollVote] += 1;
+    const total = Object.values(counts).reduce((a, b) => a + b, 0);
+
+    listEl.innerHTML = '';
+    POLL_THEMES.forEach((theme) => {
+      const count = counts[theme.id] || 0;
+      const pct = total > 0 ? Math.round((count / total) * 100) : 0;
+      const voted = userPollVote === theme.id;
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = `poll-option${voted ? ' is-voted' : ''}`;
+      btn.setAttribute('aria-pressed', String(voted));
+      btn.innerHTML = `
+        <span class="poll-bar-fill" style="width: ${pct}%;"></span>
+        <span class="poll-label">${voted ? '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>' : ''}<span>${isEn ? theme.en : theme.it}</span></span>
+        <span class="poll-pct">${pct}% · ${count}</span>
+      `;
+      btn.addEventListener('click', () => {
+        userPollVote = theme.id;
+        try { localStorage.setItem('retroavia_poll_vote_v1', theme.id); } catch { /* ignore */ }
+        unlockPassport('hub');
+        renderPoll();
+        showToast(I18N[currentLang].pollVotedToast);
+      });
+      listEl.appendChild(btn);
+    });
+    if (totalEl) {
+      totalEl.textContent = isEn ? `${total} community votes` : `${total} voti community`;
+    }
+  }
+
+  const supportCoffeeBtn = document.getElementById('supportCoffeeBtn');
+  if (supportCoffeeBtn) supportCoffeeBtn.href = SUPPORT_URL;
+
   const yearEl = document.getElementById('yearNow');
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
   applyLanguage(currentLang);
+  renderFinder();
+  renderPoll();
 })();
