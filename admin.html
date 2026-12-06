@@ -1,0 +1,507 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#080606" />
+    <title>RetroAvia Admin — Gestione Sondaggi &amp; Sfida Creativa</title>
+    <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+    <link rel="stylesheet" href="./styles.css?v=8" />
+    <style>
+      .admin-shell {
+        width: min(100%, 62rem);
+        margin-inline: auto;
+        padding: 2rem 1.25rem 4rem;
+      }
+      .admin-topbar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        margin-bottom: 1.75rem;
+      }
+      .admin-card {
+        padding: 1.5rem;
+        border-radius: var(--radius-lg);
+        border: 1px solid var(--border);
+        background: var(--surface);
+        box-shadow: 0 20px 44px -14px rgba(0, 0, 0, 0.9);
+        margin-bottom: 1.5rem;
+      }
+      .admin-grid {
+        display: grid;
+        gap: 0.9rem;
+      }
+      .admin-grid-2 {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 0.9rem;
+      }
+      @media (min-width: 720px) {
+        .admin-grid-2 {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+      .admin-opt-row {
+        display: grid;
+        grid-template-columns: 9rem 1fr 1fr auto auto;
+        gap: 0.55rem;
+        align-items: center;
+      }
+      @media (max-width: 760px) {
+        .admin-opt-row {
+          grid-template-columns: 1fr;
+          padding: 0.75rem;
+          border-radius: 0.85rem;
+          background: rgba(255, 255, 255, 0.03);
+        }
+      }
+      .admin-entry-card {
+        padding: 1rem;
+        border-radius: 0.95rem;
+        border: 1px solid var(--border-soft);
+        background: var(--surface-2);
+        display: grid;
+        gap: 0.45rem;
+      }
+      .admin-entry-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+      }
+      .admin-switch {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.6rem;
+        padding: 0.55rem 0.9rem;
+        border-radius: var(--radius-pill);
+        border: 1px solid var(--border);
+        background: var(--surface-2);
+        font-weight: 700;
+        font-size: 0.86rem;
+      }
+      .admin-switch input {
+        width: 1.1rem;
+        height: 1.1rem;
+        accent-color: var(--success);
+      }
+      .admin-msg {
+        font-size: 0.84rem;
+        font-weight: 600;
+        color: var(--success);
+      }
+      .admin-msg.is-err {
+        color: #f87171;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="admin-shell">
+      <div class="admin-topbar">
+        <a href="./index.html" class="brand-link">
+          <img src="./assets/logo-128.webp" alt="RetroAvia" width="36" height="36" class="brand-logo" />
+          <span>Retro<span class="brand-accent">Avia</span> Admin</span>
+        </a>
+        <div style="display: flex; gap: 0.55rem; flex-wrap: wrap;">
+          <a href="./index.html" class="btn btn-secondary btn-sm">Vai al sito pubblico</a>
+          <button type="button" id="logoutBtn" class="btn btn-secondary btn-sm" hidden>Esci</button>
+        </div>
+      </div>
+
+      <!-- Login Card -->
+      <section class="admin-card" id="loginCard">
+        <p class="eyebrow">Area Riservata Proprietario</p>
+        <h1 class="section-title" style="font-size: 1.65rem;">Accedi al pannello di controllo</h1>
+        <p class="section-subtitle" style="margin-bottom: 1.1rem;">
+          Modifica dal vivo le opzioni del sondaggio Casio, azzera o consulta i voti reali degli utenti, attiva/disattiva la Sfida Creativa e leggi tutte le idee inviate.
+        </p>
+        <form id="loginForm" class="admin-grid" style="max-width: 24rem;">
+          <label class="contest-field">
+            <span>PIN Admin</span>
+            <input type="password" id="pinInput" class="contest-input" required placeholder="Inserisci PIN" autocomplete="current-password" />
+          </label>
+          <div style="display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;">
+            <button type="submit" class="btn btn-primary btn-sm">Sblocca Pannello</button>
+            <span id="loginMsg" class="admin-msg is-err"></span>
+          </div>
+        </form>
+      </section>
+
+      <!-- Dashboard -->
+      <div id="dashboard" hidden>
+        <!-- Poll Manager -->
+        <section class="admin-card">
+          <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; margin-bottom: 1rem;">
+            <div>
+              <p class="eyebrow">Sondaggio Live Community</p>
+              <h2 style="font-size: 1.35rem; font-weight: 800;">Personalizza temi &amp; controlla i voti reali</h2>
+            </div>
+            <span class="eco-pill" id="adminTotalVotes">0 voti reali</span>
+          </div>
+
+          <form id="pollForm" class="admin-grid">
+            <div class="admin-grid-2">
+              <label class="contest-field">
+                <span>Titolo Sondaggio (IT)</span>
+                <input type="text" id="pollTitleIt" class="contest-input" required />
+              </label>
+              <label class="contest-field">
+                <span>Poll Title (EN)</span>
+                <input type="text" id="pollTitleEn" class="contest-input" required />
+              </label>
+            </div>
+            <div class="admin-grid-2">
+              <label class="contest-field">
+                <span>Descrizione (IT)</span>
+                <input type="text" id="pollSubIt" class="contest-input" />
+              </label>
+              <label class="contest-field">
+                <span>Description (EN)</span>
+                <input type="text" id="pollSubEn" class="contest-input" />
+              </label>
+            </div>
+
+            <div>
+              <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.5rem;">
+                <span style="font-size: 0.84rem; font-weight: 700;">Opzioni del Sondaggio (ID · Testo IT · Testo EN · Voti)</span>
+                <button type="button" id="addOptBtn" class="btn btn-secondary btn-sm">+ Aggiungi tema</button>
+              </div>
+              <div id="optionsContainer" class="admin-grid"></div>
+            </div>
+
+            <label class="contest-check-row">
+              <input type="checkbox" id="resetVotesCheck" />
+              <span>Azzera tutti i voti precedenti al salvataggio (utile quando lanci un nuovo sondaggio)</span>
+            </label>
+
+            <div style="display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;">
+              <button type="submit" class="btn btn-primary btn-sm">Salva Sondaggio Live</button>
+              <span id="pollMsg" class="admin-msg"></span>
+            </div>
+          </form>
+        </section>
+
+        <!-- Contest Manager -->
+        <section class="admin-card">
+          <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; margin-bottom: 1rem;">
+            <div>
+              <p class="eyebrow">Sfida Creativa (Art. 6 lett. a D.P.R. 430/2001)</p>
+              <h2 style="font-size: 1.35rem; font-weight: 800;">Decidi tu quando aprire o chiudere il Contest</h2>
+            </div>
+            <label class="admin-switch">
+              <input type="checkbox" id="contestActiveCheck" />
+              <span>Contest Attivo sul sito</span>
+            </label>
+          </div>
+
+          <form id="contestAdminForm" class="admin-grid">
+            <div class="admin-grid-2">
+              <label class="contest-field">
+                <span>Titolo Sfida (IT)</span>
+                <input type="text" id="cTitleIt" class="contest-input" required />
+              </label>
+              <label class="contest-field">
+                <span>Challenge Title (EN)</span>
+                <input type="text" id="cTitleEn" class="contest-input" required />
+              </label>
+            </div>
+
+            <div class="admin-grid-2">
+              <label class="contest-field">
+                <span>Descrizione (IT)</span>
+                <textarea id="cDescIt" class="contest-textarea" rows="3"></textarea>
+              </label>
+              <label class="contest-field">
+                <span>Description (EN)</span>
+                <textarea id="cDescEn" class="contest-textarea" rows="3"></textarea>
+              </label>
+            </div>
+
+            <div class="admin-grid-2">
+              <label class="contest-field">
+                <span>Riconoscimento Artistico (IT)</span>
+                <input type="text" id="cRecIt" class="contest-input" />
+              </label>
+              <label class="contest-field">
+                <span>Creative Recognition (EN)</span>
+                <input type="text" id="cRecEn" class="contest-input" />
+              </label>
+            </div>
+
+            <label class="contest-field" style="max-width: 28rem;">
+              <span>Badge Scadenza / Edizione</span>
+              <input type="text" id="cDeadline" class="contest-input" />
+            </label>
+
+            <div style="display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;">
+              <button type="submit" class="btn btn-primary btn-sm">Salva Impostazioni Sfida</button>
+              <span id="contestAdminMsg" class="admin-msg"></span>
+            </div>
+          </form>
+        </section>
+
+        <!-- Contest Submissions -->
+        <section class="admin-card">
+          <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; margin-bottom: 1rem;">
+            <div>
+              <p class="eyebrow">Proposte Ricevute</p>
+              <h2 style="font-size: 1.35rem; font-weight: 800;">Idee inviate dalla community (<span id="entriesCountSpan">0</span>)</h2>
+            </div>
+            <button type="button" id="clearEntriesBtn" class="btn btn-secondary btn-sm">Svuota archivio proposte</button>
+          </div>
+          <div id="entriesList" class="admin-grid"></div>
+        </section>
+
+        <!-- Security PIN -->
+        <section class="admin-card">
+          <p class="eyebrow">Sicurezza</p>
+          <h2 style="font-size: 1.2rem; font-weight: 800; margin-bottom: 0.85rem;">Cambia PIN Admin</h2>
+          <form id="pinChangeForm" style="display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center;">
+            <input type="password" id="newPinInput" class="contest-input" style="max-width: 18rem;" minlength="4" required placeholder="Nuovo PIN (min. 4 caratteri)" />
+            <button type="submit" class="btn btn-secondary btn-sm">Aggiorna PIN</button>
+            <span id="pinMsg" class="admin-msg"></span>
+          </form>
+        </section>
+      </div>
+    </div>
+
+    <script>
+      (() => {
+        'use strict';
+        const API_URL = 'https://jmtqixgtuavpjwkurakt.supabase.co/functions/v1/retroavia-hub';
+        let adminPin = sessionStorage.getItem('retroavia_admin_pin') || '';
+        let currentState = null;
+
+        async function apiPost(body) {
+          const res = await fetch(API_URL, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'X-Admin-Pin': adminPin,
+            },
+            body: JSON.stringify(body),
+          });
+          const data = await res.json();
+          if (!res.ok) throw new Error(data.error || 'Errore richiesta');
+          return data;
+        }
+
+        function setMsg(el, text, isErr = false) {
+          if (!el) return;
+          el.textContent = text;
+          el.classList.toggle('is-err', isErr);
+        }
+
+        function renderOptions(options, counts) {
+          const box = document.getElementById('optionsContainer');
+          if (!box) return;
+          box.innerHTML = '';
+          options.forEach((opt, idx) => {
+            const row = document.createElement('div');
+            row.className = 'admin-opt-row';
+            const votes = Number((counts && counts[opt.id]) || 0);
+            row.innerHTML = `
+              <input type="text" class="contest-input opt-id" placeholder="id" value="${opt.id || ''}" />
+              <input type="text" class="contest-input opt-it" placeholder="Titolo IT" value="${opt.label_it || ''}" required />
+              <input type="text" class="contest-input opt-en" placeholder="Titolo EN" value="${opt.label_en || ''}" />
+              <span class="eco-pill">${votes} voti</span>
+              <button type="button" class="btn btn-secondary btn-sm remove-opt">Rimuovi</button>
+            `;
+            row.querySelector('.remove-opt').addEventListener('click', () => {
+              if (box.children.length > 2) row.remove();
+            });
+            box.appendChild(row);
+          });
+        }
+
+        function renderEntries(entries) {
+          const list = document.getElementById('entriesList');
+          const span = document.getElementById('entriesCountSpan');
+          if (span) span.textContent = String(entries.length);
+          if (!list) return;
+          if (!entries.length) {
+            list.innerHTML = '<p style="color: var(--ink-muted); font-size: 0.9rem;">Nessuna proposta ricevuta finora in questa edizione.</p>';
+            return;
+          }
+          list.innerHTML = '';
+          entries.forEach((item) => {
+            const card = document.createElement('div');
+            card.className = 'admin-entry-card';
+            const when = item.created_at ? new Date(item.created_at).toLocaleString('it-IT') : '';
+            card.innerHTML = `
+              <div class="admin-entry-head">
+                <strong></strong>
+                <span style="font-family: var(--font-mono); font-size: 0.74rem; color: var(--accent);"></span>
+              </div>
+              <p class="entry-idea" style="font-size: 0.88rem; color: var(--ink-muted);"></p>
+              <div style="display: flex; flex-wrap: wrap; gap: 0.65rem; align-items: center; justify-content: space-between; font-size: 0.78rem;">
+                <span class="entry-meta"></span>
+                <button type="button" class="btn btn-secondary btn-sm del-entry">Elimina</button>
+              </div>
+            `;
+            card.querySelector('strong').textContent = `${item.theme_title} — di ${item.nickname}`;
+            card.querySelector('span').textContent = when;
+            card.querySelector('.entry-idea').textContent = item.idea_details;
+            const metaParts = [item.instagram, item.email, item.sandbox_link].filter(Boolean);
+            card.querySelector('.entry-meta').textContent = metaParts.join(' · ') || 'Nessun contatto aggiuntivo';
+            card.querySelector('.del-entry').addEventListener('click', async () => {
+              await apiPost({ action: 'admin_delete_entry', entry_id: item.id });
+              await bootDashboard();
+            });
+            list.appendChild(card);
+          });
+        }
+
+        async function bootDashboard() {
+          const data = await apiPost({ action: 'admin_login' });
+          currentState = data;
+          document.getElementById('loginCard').hidden = true;
+          document.getElementById('dashboard').hidden = false;
+          document.getElementById('logoutBtn').hidden = false;
+
+          if (data.poll) {
+            document.getElementById('pollTitleIt').value = data.poll.title_it || '';
+            document.getElementById('pollTitleEn').value = data.poll.title_en || '';
+            document.getElementById('pollSubIt').value = data.poll.subtitle_it || '';
+            document.getElementById('pollSubEn').value = data.poll.subtitle_en || '';
+            document.getElementById('adminTotalVotes').textContent = `${data.poll.total_votes || 0} voti reali`;
+            renderOptions(data.poll.options || [], data.poll.counts || {});
+          }
+          if (data.contest) {
+            document.getElementById('contestActiveCheck').checked = Boolean(data.contest.is_active);
+            document.getElementById('cTitleIt').value = data.contest.title_it || '';
+            document.getElementById('cTitleEn').value = data.contest.title_en || '';
+            document.getElementById('cDescIt').value = data.contest.description_it || '';
+            document.getElementById('cDescEn').value = data.contest.description_en || '';
+            document.getElementById('cRecIt').value = data.contest.recognition_it || '';
+            document.getElementById('cRecEn').value = data.contest.recognition_en || '';
+            document.getElementById('cDeadline').value = data.contest.deadline_text || '';
+          }
+          renderEntries(data.entries || []);
+        }
+
+        document.getElementById('loginForm').addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const msg = document.getElementById('loginMsg');
+          setMsg(msg, 'Verifica PIN…');
+          adminPin = document.getElementById('pinInput').value.trim();
+          try {
+            await bootDashboard();
+            sessionStorage.setItem('retroavia_admin_pin', adminPin);
+            setMsg(msg, '');
+          } catch (err) {
+            sessionStorage.removeItem('retroavia_admin_pin');
+            adminPin = '';
+            setMsg(msg, err.message || 'PIN errato', true);
+          }
+        });
+
+        document.getElementById('logoutBtn').addEventListener('click', () => {
+          sessionStorage.removeItem('retroavia_admin_pin');
+          adminPin = '';
+          location.reload();
+        });
+
+        document.getElementById('addOptBtn').addEventListener('click', () => {
+          const box = document.getElementById('optionsContainer');
+          const row = document.createElement('div');
+          row.className = 'admin-opt-row';
+          row.innerHTML = `
+            <input type="text" class="contest-input opt-id" placeholder="es. batman" value="tema_${box.children.length + 1}" />
+            <input type="text" class="contest-input opt-it" placeholder="Nuovo Tema (IT)" required />
+            <input type="text" class="contest-input opt-en" placeholder="New Theme (EN)" />
+            <span class="eco-pill">0 voti</span>
+            <button type="button" class="btn btn-secondary btn-sm remove-opt">Rimuovi</button>
+          `;
+          row.querySelector('.remove-opt').addEventListener('click', () => {
+            if (box.children.length > 2) row.remove();
+          });
+          box.appendChild(row);
+        });
+
+        document.getElementById('pollForm').addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const msg = document.getElementById('pollMsg');
+          setMsg(msg, 'Salvataggio…');
+          const rows = Array.from(document.querySelectorAll('#optionsContainer .admin-opt-row'));
+          const options = rows.map((r, i) => ({
+            id: r.querySelector('.opt-id').value.trim() || `opt_${i + 1}`,
+            label_it: r.querySelector('.opt-it').value.trim(),
+            label_en: r.querySelector('.opt-en').value.trim() || r.querySelector('.opt-it').value.trim(),
+          }));
+          try {
+            await apiPost({
+              action: 'admin_save_poll',
+              title_it: document.getElementById('pollTitleIt').value.trim(),
+              title_en: document.getElementById('pollTitleEn').value.trim(),
+              subtitle_it: document.getElementById('pollSubIt').value.trim(),
+              subtitle_en: document.getElementById('pollSubEn').value.trim(),
+              options,
+              reset_votes: document.getElementById('resetVotesCheck').checked,
+            });
+            document.getElementById('resetVotesCheck').checked = false;
+            await bootDashboard();
+            setMsg(msg, 'Sondaggio salvato e aggiornato live!');
+          } catch (err) {
+            setMsg(msg, err.message, true);
+          }
+        });
+
+        document.getElementById('contestAdminForm').addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const msg = document.getElementById('contestAdminMsg');
+          setMsg(msg, 'Salvataggio…');
+          try {
+            await apiPost({
+              action: 'admin_save_contest',
+              is_active: document.getElementById('contestActiveCheck').checked,
+              title_it: document.getElementById('cTitleIt').value.trim(),
+              title_en: document.getElementById('cTitleEn').value.trim(),
+              description_it: document.getElementById('cDescIt').value.trim(),
+              description_en: document.getElementById('cDescEn').value.trim(),
+              recognition_it: document.getElementById('cRecIt').value.trim(),
+              recognition_en: document.getElementById('cRecEn').value.trim(),
+              deadline_text: document.getElementById('cDeadline').value.trim(),
+            });
+            await bootDashboard();
+            setMsg(msg, 'Impostazioni Sfida aggiornate live!');
+          } catch (err) {
+            setMsg(msg, err.message, true);
+          }
+        });
+
+        document.getElementById('clearEntriesBtn').addEventListener('click', async () => {
+          if (!confirm('Vuoi eliminare tutte le proposte salvate?')) return;
+          await apiPost({ action: 'admin_clear_entries' });
+          await bootDashboard();
+        });
+
+        document.getElementById('pinChangeForm').addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const msg = document.getElementById('pinMsg');
+          const nextPin = document.getElementById('newPinInput').value.trim();
+          try {
+            await apiPost({ action: 'admin_change_pin', new_pin: nextPin });
+            adminPin = nextPin;
+            sessionStorage.setItem('retroavia_admin_pin', adminPin);
+            document.getElementById('newPinInput').value = '';
+            setMsg(msg, 'PIN aggiornato!');
+          } catch (err) {
+            setMsg(msg, err.message, true);
+          }
+        });
+
+        if (adminPin) {
+          bootDashboard().catch(() => {
+            sessionStorage.removeItem('retroavia_admin_pin');
+            adminPin = '';
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>

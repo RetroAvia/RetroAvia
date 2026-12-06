@@ -62,7 +62,7 @@
       href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="./styles.css?v=7" />
+    <link rel="stylesheet" href="./styles.css?v=8" />
   </head>
   <body>
     <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
@@ -215,10 +215,12 @@
             <button type="button" class="bento-tile bento-tile--tall" data-tilt data-lightbox-index="0">
               <span class="bento-pill glass-surface" data-i18n="bentoCasioPill">Mod · F-91W / A158W</span>
               <img
-                src="./assets/gallery/casio-f91w-spiderman-watch.jpg"
-                alt="Casio A158W personalizzato a tema Spider-Man"
+                src="./assets/gallery/casio-f91w-spiderman-watch.webp"
+                alt="Casio A158W personalizzato con display a tema Spider-Man"
                 width="480"
                 height="600"
+                fetchpriority="high"
+                decoding="async"
               />
               <span class="bento-caption" data-i18n="bentoCasioCap">Casio A158W &amp; F-91W Custom</span>
             </button>
@@ -226,10 +228,11 @@
             <button type="button" class="bento-tile" data-tilt data-lightbox-index="1">
               <span class="bento-pill glass-surface" data-i18n="bento3dPill">Box 3D</span>
               <img
-                src="./assets/gallery/box-3d-spiderman.jpg"
+                src="./assets/gallery/box-3d-spiderman.webp"
                 alt="Box personalizzato stampato in 3D"
                 width="400"
                 height="440"
+                decoding="async"
               />
               <span class="bento-caption" data-i18n="bento3dCap">Stampa 3D su misura</span>
             </button>
@@ -237,10 +240,11 @@
             <button type="button" class="bento-tile" data-tilt data-lightbox-index="2">
               <span class="bento-pill glass-surface" data-i18n="bentoGbPill">Custom Shell</span>
               <img
-                src="./assets/gallery/gba-sp-gameboy-boot.jpg"
+                src="./assets/gallery/gba-sp-gameboy-boot.webp"
                 alt="Game Boy Advance SP con scocca trasparente"
                 width="400"
                 height="440"
+                decoding="async"
               />
               <span class="bento-caption" data-i18n="bentoGbCap">Game Boy Collector Mod</span>
             </button>
@@ -252,24 +256,24 @@
       <div class="marquee-wrap" aria-label="Creazioni in evidenza">
         <div class="marquee-track">
           <div class="marquee-group">
-            <button type="button" class="marquee-chip" data-lightbox-index="0"><img src="./assets/gallery/casio-f91w-spiderman-watch.jpg" alt="" width="34" height="34" /><span>Casio Spider-Man</span></button>
-            <button type="button" class="marquee-chip" data-lightbox-index="7"><img src="./assets/gallery/gba-sp-mega-charizard-x.webp" alt="" width="34" height="34" /><span>GBA SP Mega Charizard X</span></button>
-            <button type="button" class="marquee-chip" data-lightbox-index="5"><img src="./assets/gallery/casio-zelda.webp" alt="" width="34" height="34" /><span>Casio The Legend of Zelda</span></button>
-            <button type="button" class="marquee-chip" data-lightbox-index="11"><img src="./assets/gallery/custodia-3d-umbreon.webp" alt="" width="34" height="34" /><span>Custodia 3D Umbreon VMAX</span></button>
-            <button type="button" class="marquee-chip" data-lightbox-index="8"><img src="./assets/gallery/gba-sp-gengar.webp" alt="" width="34" height="34" /><span>GBA SP Pokémon Gengar</span></button>
-            <button type="button" class="marquee-chip" data-lightbox-index="10"><img src="./assets/gallery/dsi-spiderman.webp" alt="" width="34" height="34" /><span>Nintendo DSi Spider-Man</span></button>
-            <button type="button" class="marquee-chip" data-lightbox-index="6"><img src="./assets/gallery/casio-blastoise.webp" alt="" width="34" height="34" /><span>Casio Pokémon Blastoise</span></button>
-            <button type="button" class="marquee-chip" data-lightbox-index="9"><img src="./assets/gallery/gbc-charizard.webp" alt="" width="34" height="34" /><span>GBC Charizard IPS</span></button>
+            <button type="button" class="marquee-chip" data-lightbox-index="0"><img src="./assets/gallery/casio-f91w-spiderman-watch.webp" alt="" width="34" height="34" loading="lazy" decoding="async" /><span>Casio Spider-Man</span></button>
+            <button type="button" class="marquee-chip" data-lightbox-index="7"><img src="./assets/gallery/gba-sp-mega-charizard-x.webp" alt="" width="34" height="34" loading="lazy" decoding="async" /><span>GBA SP Mega Charizard X</span></button>
+            <button type="button" class="marquee-chip" data-lightbox-index="5"><img src="./assets/gallery/casio-zelda.webp" alt="" width="34" height="34" loading="lazy" decoding="async" /><span>Casio The Legend of Zelda</span></button>
+            <button type="button" class="marquee-chip" data-lightbox-index="11"><img src="./assets/gallery/custodia-3d-umbreon.webp" alt="" width="34" height="34" loading="lazy" decoding="async" /><span>Custodia 3D Umbreon VMAX</span></button>
+            <button type="button" class="marquee-chip" data-lightbox-index="8"><img src="./assets/gallery/gba-sp-gengar.webp" alt="" width="34" height="34" loading="lazy" decoding="async" /><span>GBA SP Pokémon Gengar</span></button>
+            <button type="button" class="marquee-chip" data-lightbox-index="10"><img src="./assets/gallery/dsi-spiderman.webp" alt="" width="34" height="34" loading="lazy" decoding="async" /><span>Nintendo DSi Spider-Man</span></button>
+            <button type="button" class="marquee-chip" data-lightbox-index="6"><img src="./assets/gallery/casio-blastoise.webp" alt="" width="34" height="34" loading="lazy" decoding="async" /><span>Casio Pokémon Blastoise</span></button>
+            <button type="button" class="marquee-chip" data-lightbox-index="9"><img src="./assets/gallery/gbc-charizard.webp" alt="" width="34" height="34" loading="lazy" decoding="async" /><span>GBC Charizard IPS</span></button>
           </div>
           <div class="marquee-group" aria-hidden="true">
-            <button type="button" class="marquee-chip" data-lightbox-index="0" tabindex="-1"><img src="./assets/gallery/casio-f91w-spiderman-watch.jpg" alt="" width="34" height="34" /><span>Casio Spider-Man</span></button>
-            <button type="button" class="marquee-chip" data-lightbox-index="7" tabindex="-1"><img src="./assets/gallery/gba-sp-mega-charizard-x.webp" alt="" width="34" height="34" /><span>GBA SP Mega Charizard X</span></button>
-            <button type="button" class="marquee-chip" data-lightbox-index="5" tabindex="-1"><img src="./assets/gallery/casio-zelda.webp" alt="" width="34" height="34" /><span>Casio The Legend of Zelda</span></button>
-            <button type="button" class="marquee-chip" data-lightbox-index="11" tabindex="-1"><img src="./assets/gallery/custodia-3d-umbreon.webp" alt="" width="34" height="34" /><span>Custodia 3D Umbreon VMAX</span></button>
-            <button type="button" class="marquee-chip" data-lightbox-index="8" tabindex="-1"><img src="./assets/gallery/gba-sp-gengar.webp" alt="" width="34" height="34" /><span>GBA SP Pokémon Gengar</span></button>
-            <button type="button" class="marquee-chip" data-lightbox-index="10" tabindex="-1"><img src="./assets/gallery/dsi-spiderman.webp" alt="" width="34" height="34" /><span>Nintendo DSi Spider-Man</span></button>
-            <button type="button" class="marquee-chip" data-lightbox-index="6" tabindex="-1"><img src="./assets/gallery/casio-blastoise.webp" alt="" width="34" height="34" /><span>Casio Pokémon Blastoise</span></button>
-            <button type="button" class="marquee-chip" data-lightbox-index="9" tabindex="-1"><img src="./assets/gallery/gbc-charizard.webp" alt="" width="34" height="34" /><span>GBC Charizard IPS</span></button>
+            <button type="button" class="marquee-chip" data-lightbox-index="0" tabindex="-1"><img src="./assets/gallery/casio-f91w-spiderman-watch.webp" alt="" width="34" height="34" loading="lazy" decoding="async" /><span>Casio Spider-Man</span></button>
+            <button type="button" class="marquee-chip" data-lightbox-index="7" tabindex="-1"><img src="./assets/gallery/gba-sp-mega-charizard-x.webp" alt="" width="34" height="34" loading="lazy" decoding="async" /><span>GBA SP Mega Charizard X</span></button>
+            <button type="button" class="marquee-chip" data-lightbox-index="5" tabindex="-1"><img src="./assets/gallery/casio-zelda.webp" alt="" width="34" height="34" loading="lazy" decoding="async" /><span>Casio The Legend of Zelda</span></button>
+            <button type="button" class="marquee-chip" data-lightbox-index="11" tabindex="-1"><img src="./assets/gallery/custodia-3d-umbreon.webp" alt="" width="34" height="34" loading="lazy" decoding="async" /><span>Custodia 3D Umbreon VMAX</span></button>
+            <button type="button" class="marquee-chip" data-lightbox-index="8" tabindex="-1"><img src="./assets/gallery/gba-sp-gengar.webp" alt="" width="34" height="34" loading="lazy" decoding="async" /><span>GBA SP Pokémon Gengar</span></button>
+            <button type="button" class="marquee-chip" data-lightbox-index="10" tabindex="-1"><img src="./assets/gallery/dsi-spiderman.webp" alt="" width="34" height="34" loading="lazy" decoding="async" /><span>Nintendo DSi Spider-Man</span></button>
+            <button type="button" class="marquee-chip" data-lightbox-index="6" tabindex="-1"><img src="./assets/gallery/casio-blastoise.webp" alt="" width="34" height="34" loading="lazy" decoding="async" /><span>Casio Pokémon Blastoise</span></button>
+            <button type="button" class="marquee-chip" data-lightbox-index="9" tabindex="-1"><img src="./assets/gallery/gbc-charizard.webp" alt="" width="34" height="34" loading="lazy" decoding="async" /><span>GBC Charizard IPS</span></button>
           </div>
         </div>
       </div>
@@ -329,8 +333,8 @@
                     <path d="M12 22V12" />
                   </svg>
                 </div>
-                <img src="./assets/gallery/box-3d-spiderman.jpg" alt="Box 3D personalizzato" width="52" height="52" loading="lazy" class="line-thumb line-thumb--cover" />
-                <img src="./assets/gallery/pokemon-3d-cases-trio.jpg" alt="Custodie 3D" width="52" height="52" loading="lazy" class="line-thumb line-thumb--cover" />
+                <img src="./assets/gallery/box-3d-spiderman.webp" alt="Box 3D personalizzato" width="52" height="52" loading="lazy" decoding="async" class="line-thumb line-thumb--cover" />
+                <img src="./assets/gallery/pokemon-3d-cases-trio.webp" alt="Custodie 3D" width="52" height="52" loading="lazy" decoding="async" class="line-thumb line-thumb--cover" />
               </div>
               <span class="line-tag" data-i18n="line2Tag">Box · Custodie · Desk Setup</span>
               <h3 class="line-title" data-i18n="line2Title">Stampa 3D Creativa</h3>
@@ -571,8 +575,8 @@
                 <span class="eco-pill" data-i18n="pollPill">Community · Live</span>
               </div>
 
-              <h3 class="hub-title" data-i18n="pollTitle">Vota il Prossimo Tema Casio</h3>
-              <p class="hub-desc" data-i18n="pollDesc">
+              <h3 class="hub-title" id="pollTitleEl" data-i18n="pollTitle">Vota il Prossimo Tema Casio</h3>
+              <p class="hub-desc" id="pollDescEl" data-i18n="pollDesc">
                 Scegli quale grafica tra i prossimi prototipi del banco vuoi vedere protagonista nei prossimi post e Reel.
               </p>
 
@@ -586,6 +590,86 @@
                 </a>
               </div>
             </div>
+          </div>
+
+          <!-- Legal Creative Challenge Card (controllable ON/OFF live from admin.html) -->
+          <div class="hub-card contest-card reveal" id="contestCard" hidden data-tilt>
+            <div class="hub-card-head">
+              <div class="contest-head-left">
+                <div class="hub-icon" aria-hidden="true">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6" />
+                    <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18" />
+                    <path d="M4 22h16" />
+                    <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22" />
+                    <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22" />
+                    <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z" />
+                  </svg>
+                </div>
+                <div>
+                  <span class="eco-pill" id="contestDeadlineEl">Edizione aperta</span>
+                </div>
+              </div>
+              <span class="eco-pill" id="contestEntriesBadge">0 idee inviate</span>
+            </div>
+
+            <div>
+              <h3 class="hub-title" id="contestTitleEl">Sfida Creativa della Community — Proponi il prossimo Casio</h3>
+              <p class="hub-desc" id="contestDescEl">
+                Descrivi o crea nel Sandbox 2D la tua idea di quadrante più originale. Nessun acquisto richiesto e nessuna estrazione a sorte: il concept selezionato per merito creativo diventa un prototipo reale al banco.
+              </p>
+            </div>
+
+            <div class="contest-legal-box">
+              <strong id="contestRecognitionEl">Riconoscimento artistico: realizzazione del prototipo al banco + Reel IG dedicato e menzione dell’autore in Galleria</strong>
+              <p class="contest-legal-sub" data-i18n="contestLegalNote">
+                Iniziativa culturale e creativa gratuita aperta alla community (Art. 6 lett. a D.P.R. 430/2001): nessun acquisto, nessuna donazione richiesta, nessun sorteggio. Selezione basata esclusivamente su originalità e merito creativo.
+              </p>
+            </div>
+
+            <form class="contest-form" id="contestForm">
+              <div class="contest-grid-fields">
+                <label class="contest-field">
+                  <span data-i18n="contestLblNick">Il tuo nome o nickname *</span>
+                  <input type="text" id="contestNickname" class="contest-input" required maxlength="80" placeholder="Es. Marco / PixelCollector" />
+                </label>
+                <label class="contest-field">
+                  <span data-i18n="contestLblIg">Profilo Instagram (per taggarti)</span>
+                  <input type="text" id="contestInstagram" class="contest-input" maxlength="80" placeholder="@tuoprofilo" />
+                </label>
+                <label class="contest-field">
+                  <span data-i18n="contestLblTheme">Titolo della tua idea Casio *</span>
+                  <input type="text" id="contestThemeTitle" class="contest-input" required maxlength="140" placeholder="Es. Casio F-91WS Crystal Cyber Gundam" />
+                </label>
+                <label class="contest-field">
+                  <span data-i18n="contestLblEmail">Email (facoltativa, solo contatto esito)</span>
+                  <input type="email" id="contestEmail" class="contest-input" maxlength="120" placeholder="nome@email.it" />
+                </label>
+              </div>
+
+              <label class="contest-field">
+                <span data-i18n="contestLblIdea">Descrivi la tua idea o grafica *</span>
+                <textarea id="contestIdea" class="contest-textarea" rows="3" required maxlength="1500" placeholder="Colori, modello Casio consigliato, dettagli del quadrante o mood del Reel..."></textarea>
+              </label>
+
+              <label class="contest-field">
+                <span data-i18n="contestLblLink">Link condiviso dal Sandbox 2D (facoltativo)</span>
+                <input type="url" id="contestSandboxLink" class="contest-input" maxlength="400" placeholder="https://configuratore-five.vercel.app/..." />
+              </label>
+
+              <label class="contest-check-row">
+                <input type="checkbox" id="contestRuleCheck" required />
+                <span data-i18n="contestAgreeText">Confermo che l’idea è una proposta creativa gratuita senza alcun costo o vincolo commerciale.</span>
+              </label>
+
+              <div class="contest-submit-row">
+                <button type="submit" class="btn btn-primary btn-sm" id="contestSubmitBtn">
+                  <span data-i18n="contestSubmitCta">Invia proposta alla Sfida Creativa</span>
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+                </button>
+                <span class="contest-feedback" id="contestFeedback" role="status" aria-live="polite"></span>
+              </div>
+            </form>
           </div>
         </div>
       </section>
@@ -618,7 +702,7 @@
 
           <div class="gallery-grid" id="galleryGrid">
             <button type="button" class="gallery-card reveal" data-tilt data-category="casio" data-lightbox-index="0">
-              <img src="./assets/gallery/casio-f91w-spiderman-watch.jpg" alt="Casio A158W personalizzato con display a tema Spider-Man" width="400" height="500" loading="lazy" />
+              <img src="./assets/gallery/casio-f91w-spiderman-watch.webp" alt="Casio A158W personalizzato con display a tema Spider-Man" width="400" height="500" loading="lazy" decoding="async" />
               <span class="gallery-expand glass-surface" aria-hidden="true">
                 <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m15 3 6 6" /><path d="M10 14 21 3" /><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg>
               </span>
@@ -626,7 +710,7 @@
             </button>
 
             <button type="button" class="gallery-card reveal" data-tilt data-category="3d" data-lightbox-index="1">
-              <img src="./assets/gallery/box-3d-spiderman.jpg" alt="Box 3D personalizzato Casio x Spider-Man" width="400" height="500" loading="lazy" />
+              <img src="./assets/gallery/box-3d-spiderman.webp" alt="Box 3D personalizzato Casio x Spider-Man" width="400" height="500" loading="lazy" decoding="async" />
               <span class="gallery-expand glass-surface" aria-hidden="true">
                 <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m15 3 6 6" /><path d="M10 14 21 3" /><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg>
               </span>
@@ -634,7 +718,7 @@
             </button>
 
             <button type="button" class="gallery-card reveal" data-tilt data-category="gameboy" data-lightbox-index="2">
-              <img src="./assets/gallery/gba-sp-gameboy-boot.jpg" alt="Game Boy Advance SP con scocca viola trasparente" width="400" height="500" loading="lazy" />
+              <img src="./assets/gallery/gba-sp-gameboy-boot.webp" alt="Game Boy Advance SP con scocca viola trasparente" width="400" height="500" loading="lazy" decoding="async" />
               <span class="gallery-expand glass-surface" aria-hidden="true">
                 <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m15 3 6 6" /><path d="M10 14 21 3" /><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg>
               </span>
@@ -642,7 +726,7 @@
             </button>
 
             <button type="button" class="gallery-card reveal" data-tilt data-category="gameboy" data-lightbox-index="3">
-              <img src="./assets/gallery/gba-advance-dragonite.jpg" alt="Game Boy personalizzato con grafica Dragonite Pokémon" width="400" height="500" loading="lazy" />
+              <img src="./assets/gallery/gba-advance-dragonite.webp" alt="Game Boy personalizzato con grafica Dragonite Pokémon" width="400" height="500" loading="lazy" decoding="async" />
               <span class="gallery-expand glass-surface" aria-hidden="true">
                 <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m15 3 6 6" /><path d="M10 14 21 3" /><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg>
               </span>
@@ -650,7 +734,7 @@
             </button>
 
             <button type="button" class="gallery-card reveal" data-tilt data-category="3d" data-lightbox-index="4">
-              <img src="./assets/gallery/pokemon-3d-cases-trio.jpg" alt="Tre custodie stampate in 3D con incisioni Pokémon" width="400" height="500" loading="lazy" />
+              <img src="./assets/gallery/pokemon-3d-cases-trio.webp" alt="Tre custodie stampate in 3D con incisioni Pokémon" width="400" height="500" loading="lazy" decoding="async" />
               <span class="gallery-expand glass-surface" aria-hidden="true">
                 <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m15 3 6 6" /><path d="M10 14 21 3" /><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg>
               </span>
@@ -919,7 +1003,7 @@
               </p>
             </div>
             <div class="support-actions">
-              <a id="supportCoffeeBtn" href="https://linktr.ee/RetroAviaOfficial" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+              <a id="supportCoffeeBtn" href="https://ko-fi.com/retroavia" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
                 <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
                 </svg>
@@ -958,6 +1042,7 @@
             <a href="https://www.youtube.com/@RetroAvia-Official" target="_blank" rel="noopener noreferrer">YouTube</a>
             <a href="https://www.ebay.it/usr/retroavia" target="_blank" rel="noopener noreferrer">eBay</a>
             <a href="https://it.wallapop.com/user/retroa-445893284" target="_blank" rel="noopener noreferrer">Wallapop</a>
+            <a href="https://ko-fi.com/retroavia" target="_blank" rel="noopener noreferrer">Ko-fi</a>
             <a href="https://linktr.ee/RetroAviaOfficial" target="_blank" rel="noopener noreferrer">Linktree</a>
           </div>
         </div>
@@ -1119,6 +1204,6 @@
     </button>
     <div class="toast glass-surface" id="toast" role="status" aria-live="polite"></div>
 
-    <script src="./app.js?v=7" defer></script>
+    <script src="./app.js?v=8" defer></script>
   </body>
 </html>

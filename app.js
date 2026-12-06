@@ -3,12 +3,12 @@
 
   const CONFIGURATOR_BASE = 'https://configuratore-five.vercel.app';
   const EMAIL = 'retroaviaofficial@gmail.com';
-  // Sostituisci con il tuo link Ko-fi / Buy Me a Coffee / PayPal.me appena attivo:
-  const SUPPORT_URL = 'https://linktr.ee/RetroAviaOfficial';
+  const SUPPORT_URL = 'https://ko-fi.com/retroavia';
+  const HUB_API_URL = 'https://jmtqixgtuavpjwkurakt.supabase.co/functions/v1/retroavia-hub';
 
   const GALLERY_DATA = [
     {
-      src: './assets/gallery/casio-f91w-spiderman-watch.jpg',
+      src: './assets/gallery/casio-f91w-spiderman-watch.webp',
       altIt: 'Casio A158W personalizzato con display a tema Spider-Man',
       altEn: 'Casio A158W customized with a Spider-Man themed display',
       capIt: 'Casio A158W — tema Spider-Man',
@@ -16,7 +16,7 @@
       url: `${CONFIGURATOR_BASE}/orologi/casio-a158w`,
     },
     {
-      src: './assets/gallery/box-3d-spiderman.jpg',
+      src: './assets/gallery/box-3d-spiderman.webp',
       altIt: 'Box 3D personalizzato Casio x Spider-Man',
       altEn: 'Custom 3D box, Casio x Spider-Man',
       capIt: 'Box 3D su misura abbinato all’orologio',
@@ -24,7 +24,7 @@
       url: `${CONFIGURATOR_BASE}/orologi/casio-f91w`,
     },
     {
-      src: './assets/gallery/gba-sp-gameboy-boot.jpg',
+      src: './assets/gallery/gba-sp-gameboy-boot.webp',
       altIt: 'Game Boy Advance SP con scocca viola trasparente',
       altEn: 'Game Boy Advance SP with a clear purple shell',
       capIt: 'Game Boy Advance SP — scocca trasparente',
@@ -32,7 +32,7 @@
       url: `${CONFIGURATOR_BASE}/console/gba-sp`,
     },
     {
-      src: './assets/gallery/gba-advance-dragonite.jpg',
+      src: './assets/gallery/gba-advance-dragonite.webp',
       altIt: 'Game Boy personalizzato con grafica Dragonite Pokémon',
       altEn: 'Game Boy customized with Pokémon Dragonite artwork',
       capIt: 'Game Boy — tema Pokémon Dragonite',
@@ -40,7 +40,7 @@
       url: `${CONFIGURATOR_BASE}/console/gba-advance`,
     },
     {
-      src: './assets/gallery/pokemon-3d-cases-trio.jpg',
+      src: './assets/gallery/pokemon-3d-cases-trio.webp',
       altIt: 'Tre custodie stampate in 3D con incisioni Pokémon',
       altEn: 'Three 3D-printed cases with Pokémon engravings',
       capIt: 'Custodie 3D su misura',
@@ -267,7 +267,18 @@
       pollDesc:
         'Scegli quale grafica tra i prossimi prototipi del banco vuoi vedere protagonista nei prossimi post e Reel.',
       pollSuggestDm: 'Proponi un tema in DM',
-      pollVotedToast: 'Voto registrato! Grazie per aver partecipato.',
+      pollVotedToast: 'Voto reale registrato! Grazie per aver partecipato.',
+      contestLegalNote:
+        'Iniziativa culturale e creativa gratuita aperta alla community (Art. 6 lett. a D.P.R. 430/2001): nessun acquisto, nessuna donazione richiesta, nessun sorteggio. Selezione basata esclusivamente su originalità e merito creativo.',
+      contestLblNick: 'Il tuo nome o nickname *',
+      contestLblIg: 'Profilo Instagram (per taggarti)',
+      contestLblTheme: 'Titolo della tua idea Casio *',
+      contestLblEmail: 'Email (facoltativa, solo contatto esito)',
+      contestLblIdea: 'Descrivi la tua idea o grafica *',
+      contestLblLink: 'Link condiviso dal Sandbox 2D (facoltativo)',
+      contestAgreeText: 'Confermo che l’idea è una proposta creativa gratuita senza alcun costo o vincolo commerciale.',
+      contestSubmitCta: 'Invia proposta alla Sfida Creativa',
+      contestSentToast: 'Proposta inviata alla Sfida Creativa! In bocca al lupo!',
       supportBadge: 'Supporto Volontario · Progetto Hobbistico',
       supportTitle: 'Ti è piaciuto il Sandbox gratuito o il gioco?',
       supportDesc:
@@ -456,7 +467,18 @@
       pollDesc:
         'Pick which upcoming dial design from the bench you want featured in upcoming Reels and gallery drops.',
       pollSuggestDm: 'Suggest a theme via DM',
-      pollVotedToast: 'Vote counted! Thanks for shaping the next build.',
+      pollVotedToast: 'Real vote recorded! Thanks for shaping the next build.',
+      contestLegalNote:
+        'Free creative community challenge (Italian D.P.R. 430/2001 Art. 6a exemption): no purchase required, no donations asked, no random draw. Selected purely on originality and creative merit.',
+      contestLblNick: 'Your name or nickname *',
+      contestLblIg: 'Instagram handle (for credit)',
+      contestLblTheme: 'Your Casio idea title *',
+      contestLblEmail: 'Email (optional, for result contact)',
+      contestLblIdea: 'Describe your idea or artwork *',
+      contestLblLink: 'Shared link from 2D Sandbox (optional)',
+      contestAgreeText: 'I confirm this is a free creative submission with no cost or commercial obligation.',
+      contestSubmitCta: 'Submit Creative Entry',
+      contestSentToast: 'Idea submitted to the Creative Challenge!',
       supportBadge: 'Voluntary Fan Tip · Hobbyist Project',
       supportTitle: 'Enjoyed the free 2D Sandbox or retro game?',
       supportDesc:
@@ -538,6 +560,7 @@
     if (cmdInputEl && dict.cmdPlaceholder) cmdInputEl.placeholder = dict.cmdPlaceholder;
     if (typeof renderFinder === 'function') renderFinder();
     if (typeof renderPoll === 'function') renderPoll();
+    if (typeof renderContest === 'function') renderContest();
     if (activeLightboxIndex !== null) {
       renderLightbox(activeLightboxIndex);
     }
@@ -581,11 +604,13 @@
     let cw = 1280;
     let ch = 720;
 
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    let heroRafId = 0;
+
     function resizeCanvas() {
       const rect = heroCanvas.parentElement.getBoundingClientRect();
       cw = rect.width || 1280;
       ch = rect.height || 720;
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
       heroCanvas.width = Math.max(1, Math.floor(cw * dpr));
       heroCanvas.height = Math.max(1, Math.floor(ch * dpr));
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -593,7 +618,7 @@
     resizeCanvas();
     window.addEventListener('resize', resizeCanvas, { passive: true });
 
-    const sparkCount = window.innerWidth < 768 ? 22 : 42;
+    const sparkCount = window.innerWidth < 768 ? 14 : 30;
     for (let i = 0; i < sparkCount; i++) {
       sparks.push({
         x: Math.random() * cw,
@@ -643,54 +668,95 @@
       mouse.y = -9999;
     }, { passive: true });
 
+    function drawParticles() {
+      heroRafId = 0;
+      if (!heroVisible || document.hidden) return;
+      if (ctx) paintHeroFrame();
+      heroRafId = requestAnimationFrame(drawParticles);
+    }
+
+    function ensureParticlesRunning() {
+      if (!heroRafId && heroVisible && !document.hidden && !prefersReduced) {
+        heroRafId = requestAnimationFrame(drawParticles);
+      }
+    }
+
     if ('IntersectionObserver' in window) {
       new IntersectionObserver((entries) => {
         heroVisible = entries[0]?.isIntersecting ?? true;
+        if (heroVisible) ensureParticlesRunning();
       }).observe(heroCanvas.parentElement);
     }
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden && heroVisible) ensureParticlesRunning();
+    });
 
-    function drawParticles() {
-      if (heroVisible && ctx) paintHeroFrame();
-      requestAnimationFrame(drawParticles);
-    }
-    requestAnimationFrame(drawParticles);
+    ensureParticlesRunning();
   }
 
-  // Desktop 3D Pointer Tilt + Specular Glare + Magnetic CTAs & Cursor Spotlight
+  // Desktop 3D Pointer Tilt + Specular Glare + Magnetic CTAs & Cursor Spotlight (rAF throttled)
   const canHoverTilt = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   if (canHoverTilt) {
     document.querySelectorAll('[data-tilt]').forEach((card) => {
+      let raf = 0;
+      let lastEv = null;
       card.addEventListener('pointermove', (e) => {
-        const rect = card.getBoundingClientRect();
-        const px = (e.clientX - rect.left) / rect.width;
-        const py = (e.clientY - rect.top) / rect.height;
-        const rx = (0.5 - py) * 9;
-        const ry = (px - 0.5) * 9;
-        card.style.setProperty('--glare-x', `${(px * 100).toFixed(1)}%`);
-        card.style.setProperty('--glare-y', `${(py * 100).toFixed(1)}%`);
-        card.style.transform = `perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-4px)`;
-      });
+        lastEv = e;
+        if (raf) return;
+        raf = requestAnimationFrame(() => {
+          raf = 0;
+          if (!lastEv) return;
+          const rect = card.getBoundingClientRect();
+          const px = (lastEv.clientX - rect.left) / rect.width;
+          const py = (lastEv.clientY - rect.top) / rect.height;
+          const rx = (0.5 - py) * 9;
+          const ry = (px - 0.5) * 9;
+          card.style.setProperty('--glare-x', `${(px * 100).toFixed(1)}%`);
+          card.style.setProperty('--glare-y', `${(py * 100).toFixed(1)}%`);
+          card.style.transform = `perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-4px)`;
+        });
+      }, { passive: true });
       card.addEventListener('pointerleave', () => {
+        lastEv = null;
+        if (raf) { cancelAnimationFrame(raf); raf = 0; }
         card.style.transform = '';
       });
     });
 
     document.querySelectorAll('.line-card, .eco-card, .hub-card').forEach((card) => {
+      let raf = 0;
+      let lastEv = null;
       card.addEventListener('pointermove', (e) => {
-        const rect = card.getBoundingClientRect();
-        card.style.setProperty('--mx', `${(e.clientX - rect.left).toFixed(1)}px`);
-        card.style.setProperty('--my', `${(e.clientY - rect.top).toFixed(1)}px`);
+        lastEv = e;
+        if (raf) return;
+        raf = requestAnimationFrame(() => {
+          raf = 0;
+          if (!lastEv) return;
+          const rect = card.getBoundingClientRect();
+          card.style.setProperty('--mx', `${(lastEv.clientX - rect.left).toFixed(1)}px`);
+          card.style.setProperty('--my', `${(lastEv.clientY - rect.top).toFixed(1)}px`);
+        });
       }, { passive: true });
     });
 
     document.querySelectorAll('.btn-primary').forEach((btn) => {
+      let raf = 0;
+      let lastEv = null;
       btn.addEventListener('pointermove', (e) => {
-        const rect = btn.getBoundingClientRect();
-        const dx = ((e.clientX - rect.left) / rect.width - 0.5) * 8;
-        const dy = ((e.clientY - rect.top) / rect.height - 0.5) * 6;
-        btn.style.transform = `translate(${dx.toFixed(1)}px, ${(dy - 1).toFixed(1)}px)`;
-      });
+        lastEv = e;
+        if (raf) return;
+        raf = requestAnimationFrame(() => {
+          raf = 0;
+          if (!lastEv) return;
+          const rect = btn.getBoundingClientRect();
+          const dx = ((lastEv.clientX - rect.left) / rect.width - 0.5) * 8;
+          const dy = ((lastEv.clientY - rect.top) / rect.height - 0.5) * 6;
+          btn.style.transform = `translate(${dx.toFixed(1)}px, ${(dy - 1).toFixed(1)}px)`;
+        });
+      }, { passive: true });
       btn.addEventListener('pointerleave', () => {
+        lastEv = null;
+        if (raf) { cancelAnimationFrame(raf); raf = 0; }
         btn.style.transform = '';
       });
     });
@@ -1408,58 +1474,210 @@
     renderFinder();
   });
 
-  // Community Next Theme Poll (#pollCard)
-  const POLL_BASE_COUNTS = { doom: 38, stranger: 31, onepiece: 24, goku: 19 };
-  const POLL_THEMES = [
-    { id: 'doom', it: 'Doctor Doom — Avengers', en: 'Doctor Doom — Avengers' },
-    { id: 'stranger', it: 'Stranger Things — Upside Down', en: 'Stranger Things — Upside Down' },
-    { id: 'onepiece', it: 'One Piece — Grand Line', en: 'One Piece — Grand Line' },
-    { id: 'goku', it: 'Dragon Ball — Goku', en: 'Dragon Ball — Goku' },
-  ];
-  let userPollVote = null;
-  try {
-    const savedVote = localStorage.getItem('retroavia_poll_vote_v1');
-    if (savedVote && POLL_BASE_COUNTS[savedVote] !== undefined) userPollVote = savedVote;
-  } catch {
-    userPollVote = null;
+  // Real Supabase Community Poll & Creative Challenge (#pollCard + #contestCard)
+  function getOrCreateVoterId() {
+    const key = 'retroavia_voter_id_v1';
+    try {
+      let id = localStorage.getItem(key);
+      if (!id) {
+        id = (crypto.randomUUID && crypto.randomUUID()) || `v_${Date.now()}_${Math.random().toString(36).slice(2, 10)}`;
+        localStorage.setItem(key, id);
+      }
+      return id;
+    } catch {
+      return `v_${Date.now()}`;
+    }
   }
+
+  const voterId = getOrCreateVoterId();
+  let hubState = {
+    poll: {
+      id: null,
+      title_it: 'Vota il Prossimo Tema Casio',
+      title_en: 'Vote the Next Casio Theme',
+      subtitle_it: 'Scegli quale grafica tra i prossimi prototipi del banco vuoi vedere protagonista nei prossimi post e Reel.',
+      subtitle_en: 'Pick which upcoming dial design from the bench you want featured in upcoming Reels and gallery drops.',
+      options: [
+        { id: 'doom', label_it: 'Doctor Doom — Avengers', label_en: 'Doctor Doom — Avengers' },
+        { id: 'stranger', label_it: 'Stranger Things — Upside Down', label_en: 'Stranger Things — Upside Down' },
+        { id: 'onepiece', label_it: 'One Piece — Grand Line', label_en: 'One Piece — Grand Line' },
+        { id: 'goku', label_it: 'Dragon Ball — Goku', label_en: 'Dragon Ball — Goku' },
+      ],
+      counts: { doom: 0, stranger: 0, onepiece: 0, goku: 0 },
+      total_votes: 0,
+      user_vote: null,
+    },
+    contest: null,
+  };
+  let isVotingBusy = false;
 
   function renderPoll() {
     const listEl = document.getElementById('pollList');
     const totalEl = document.getElementById('pollTotalVotes');
-    if (!listEl) return;
-    const isEn = currentLang === 'en';
-    const counts = { ...POLL_BASE_COUNTS };
-    if (userPollVote && counts[userPollVote] !== undefined) counts[userPollVote] += 1;
-    const total = Object.values(counts).reduce((a, b) => a + b, 0);
+    const titleEl = document.getElementById('pollTitleEl');
+    const descEl = document.getElementById('pollDescEl');
+    if (!listEl || !hubState.poll) return;
 
+    const p = hubState.poll;
+    const isEn = currentLang === 'en';
+    if (titleEl) titleEl.textContent = (isEn ? p.title_en : p.title_it) || p.title_it;
+    if (descEl) descEl.textContent = (isEn ? p.subtitle_en : p.subtitle_it) || p.subtitle_it;
+
+    const total = Number(p.total_votes || 0);
+    const opts = Array.isArray(p.options) ? p.options : [];
     listEl.innerHTML = '';
-    POLL_THEMES.forEach((theme) => {
-      const count = counts[theme.id] || 0;
+
+    opts.forEach((opt) => {
+      const count = Number((p.counts && p.counts[opt.id]) || 0);
       const pct = total > 0 ? Math.round((count / total) * 100) : 0;
-      const voted = userPollVote === theme.id;
+      const voted = p.user_vote === opt.id;
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = `poll-option${voted ? ' is-voted' : ''}`;
       btn.setAttribute('aria-pressed', String(voted));
+      btn.disabled = isVotingBusy;
+
+      const labelText = (isEn ? opt.label_en : opt.label_it) || opt.label_it || opt.id;
       btn.innerHTML = `
         <span class="poll-bar-fill" style="width: ${pct}%;"></span>
-        <span class="poll-label">${voted ? '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>' : ''}<span>${isEn ? theme.en : theme.it}</span></span>
+        <span class="poll-label">${voted ? '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>' : ''}<span></span></span>
         <span class="poll-pct">${pct}% · ${count}</span>
       `;
-      btn.addEventListener('click', () => {
-        userPollVote = theme.id;
-        try { localStorage.setItem('retroavia_poll_vote_v1', theme.id); } catch { /* ignore */ }
-        unlockPassport('hub');
-        renderPoll();
-        showToast(I18N[currentLang].pollVotedToast);
-      });
+      const textSpan = btn.querySelector('.poll-label > span:last-child');
+      if (textSpan) textSpan.textContent = labelText;
+
+      btn.addEventListener('click', () => submitVote(opt.id));
       listEl.appendChild(btn);
     });
+
     if (totalEl) {
-      totalEl.textContent = isEn ? `${total} community votes` : `${total} voti community`;
+      totalEl.textContent = isEn ? `${total} real community votes` : `${total} voti reali community`;
     }
   }
+
+  function renderContest() {
+    const card = document.getElementById('contestCard');
+    if (!card) return;
+    const c = hubState.contest;
+    if (!c || !c.is_active) {
+      card.setAttribute('hidden', '');
+      return;
+    }
+    card.removeAttribute('hidden');
+    const isEn = currentLang === 'en';
+    const titleEl = document.getElementById('contestTitleEl');
+    const descEl = document.getElementById('contestDescEl');
+    const recEl = document.getElementById('contestRecognitionEl');
+    const deadlineEl = document.getElementById('contestDeadlineEl');
+    const countBadge = document.getElementById('contestEntriesBadge');
+
+    if (titleEl) titleEl.textContent = (isEn ? c.title_en : c.title_it) || c.title_it;
+    if (descEl) descEl.textContent = (isEn ? c.description_en : c.description_it) || c.description_it;
+    if (recEl) recEl.textContent = (isEn ? c.recognition_en : c.recognition_it) || c.recognition_it;
+    if (deadlineEl) deadlineEl.textContent = c.deadline_text || (isEn ? 'Open round' : 'Edizione aperta');
+    if (countBadge) {
+      const n = Number(c.entries_count || 0);
+      countBadge.textContent = isEn ? `${n} ideas submitted` : `${n} idee inviate`;
+    }
+  }
+
+  async function loadHubState() {
+    try {
+      const res = await fetch(`${HUB_API_URL}?action=state&voter_id=${encodeURIComponent(voterId)}`);
+      if (!res.ok) return;
+      const data = await res.json();
+      if (data.poll) hubState.poll = data.poll;
+      hubState.contest = data.contest || null;
+      renderPoll();
+      renderContest();
+    } catch {
+      /* keep graceful defaults when offline */
+    }
+  }
+
+  async function submitVote(optionId) {
+    if (isVotingBusy) return;
+    if (!hubState.poll || !hubState.poll.id) {
+      await loadHubState();
+      if (!hubState.poll?.id) return;
+    }
+    isVotingBusy = true;
+    renderPoll();
+    try {
+      const res = await fetch(HUB_API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          action: 'vote',
+          poll_id: hubState.poll.id,
+          voter_id: voterId,
+          option_id: optionId,
+        }),
+      });
+      const data = await res.json();
+      if (res.ok && data.poll) {
+        hubState.poll = data.poll;
+        unlockPassport('hub');
+        showToast(I18N[currentLang].pollVotedToast);
+      }
+    } finally {
+      isVotingBusy = false;
+      renderPoll();
+    }
+  }
+
+  document.getElementById('contestForm')?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = document.getElementById('contestSubmitBtn');
+    const feedback = document.getElementById('contestFeedback');
+    const nickname = document.getElementById('contestNickname')?.value.trim() || '';
+    const instagram = document.getElementById('contestInstagram')?.value.trim() || '';
+    const email = document.getElementById('contestEmail')?.value.trim() || '';
+    const themeTitle = document.getElementById('contestThemeTitle')?.value.trim() || '';
+    const ideaDetails = document.getElementById('contestIdea')?.value.trim() || '';
+    const sandboxLink = document.getElementById('contestSandboxLink')?.value.trim() || '';
+
+    if (!nickname || !themeTitle || !ideaDetails) return;
+    if (btn) btn.disabled = true;
+    if (feedback) { feedback.textContent = ''; feedback.classList.remove('is-error'); }
+
+    try {
+      const res = await fetch(HUB_API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          action: 'contest_submit',
+          nickname,
+          instagram,
+          email,
+          theme_title: themeTitle,
+          idea_details: ideaDetails,
+          sandbox_link: sandboxLink,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        if (feedback) {
+          feedback.textContent = data.error || 'Errore durante invio.';
+          feedback.classList.add('is-error');
+        }
+      } else {
+        if (hubState.contest) hubState.contest.entries_count = data.entries_count;
+        renderContest();
+        e.target.reset();
+        unlockPassport('hub');
+        if (feedback) feedback.textContent = I18N[currentLang].contestSentToast;
+        showToast(I18N[currentLang].contestSentToast);
+      }
+    } catch {
+      if (feedback) {
+        feedback.textContent = 'Connessione non riuscita, riprova tra poco.';
+        feedback.classList.add('is-error');
+      }
+    } finally {
+      if (btn) btn.disabled = false;
+    }
+  });
 
   const supportCoffeeBtn = document.getElementById('supportCoffeeBtn');
   if (supportCoffeeBtn) supportCoffeeBtn.href = SUPPORT_URL;
@@ -1467,6 +1685,6 @@
   const yearEl = document.getElementById('yearNow');
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
   applyLanguage(currentLang);
-  renderFinder();
   renderPoll();
+  loadHubState();
 })();
