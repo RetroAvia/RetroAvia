@@ -62,7 +62,7 @@
       href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./styles.css?v=3" />
   </head>
   <body>
     <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
@@ -88,6 +88,14 @@
         </nav>
 
         <div class="header-actions">
+          <button type="button" class="cmd-trigger" id="cmdOpenBtn" aria-label="Cerca o apri comandi">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8" />
+              <path d="m21 21-4.3-4.3" />
+            </svg>
+            <span class="cmd-trigger-label" data-i18n="cmdTriggerLabel">Cerca</span>
+            <kbd class="cmd-kbd">⌘K</kbd>
+          </button>
           <button type="button" class="lang-btn" id="langToggle" aria-label="Cambia lingua">
             <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <circle cx="12" cy="12" r="10" />
@@ -145,7 +153,7 @@
     <main id="main">
       <!-- 1. Editorial Split Hero + Interactive Particle Canvas + 3D Bento -->
       <section class="hero" id="home">
-        <canvas class="hero-canvas" id="heroCanvas" aria-hidden="true"></canvas>
+        <canvas class="hero-canvas" id="heroCanvas" width="1280" height="720" aria-hidden="true"></canvas>
         <div class="hero-glow" aria-hidden="true"></div>
         <div class="container hero-grid">
           <div>
@@ -393,6 +401,78 @@
             </p>
           </div>
 
+          <!-- Playable Live Casio F-91W Simulator -->
+          <div class="casio-sim-card reveal" id="casioSimulator">
+            <div class="casio-sim-stage">
+              <div class="casio-bezel-wrap">
+                <button type="button" class="casio-side-btn casio-side-btn--tl" id="casioLightBtn" aria-label="Accendi luce retroilluminata" title="LIGHT">
+                  <span>LIGHT</span>
+                </button>
+                <button type="button" class="casio-side-btn casio-side-btn--bl" id="casioModeBtn" aria-label="Cambia modalità orologio" title="MODE">
+                  <span>MODE</span>
+                </button>
+                <button type="button" class="casio-side-btn casio-side-btn--br" id="casioActionBtn" aria-label="Avvia cronometro o segnale acustico" title="START / ♫">
+                  <span>START</span>
+                </button>
+
+                <div class="casio-bezel" id="casioWatchFrame">
+                  <div class="casio-bezel-top">
+                    <span class="casio-brand-mark">CASIO</span>
+                    <span class="casio-model-mark">F-91W · LAB</span>
+                  </div>
+                  <div class="casio-screen" id="casioScreen">
+                    <img id="casioDialBg" src="./assets/gallery/casio-f91w-spiderman-watch.jpg" alt="Quadrante Casio F-91W Spider-Man" width="260" height="180" />
+                    <div class="casio-dial-tint" aria-hidden="true"></div>
+                    <div class="casio-lcd-glow" id="casioLcdGlow" aria-hidden="true"></div>
+                    <div class="casio-lcd-grid">
+                      <div class="casio-lcd-top">
+                        <span class="casio-mode-tag" id="casioModeTag">TIME</span>
+                        <span class="casio-day" id="casioDay">SAT</span>
+                        <span class="casio-date" id="casioDate">12-06</span>
+                      </div>
+                      <div class="casio-time" id="casioTime">12:00:00</div>
+                    </div>
+                  </div>
+                  <div class="casio-bezel-bottom">
+                    <span>WATER RESIST</span>
+                    <span>RETROAVIA MOD</span>
+                  </div>
+                </div>
+              </div>
+              <p class="casio-btn-hint" data-i18n="casioBtnHint">Premi i tasti laterali: LIGHT, MODE, START</p>
+            </div>
+
+            <div class="casio-sim-info">
+              <div class="casio-sim-head">
+                <span class="workbench-kicker" data-i18n="casioKicker">Simulatore Casio Live · Audio &amp; LCD Reali</span>
+                <h3 class="casio-sim-title" data-i18n="casioTitle">Prova un Casio F-91W custom al polso</h3>
+                <p class="casio-sim-desc" data-i18n="casioDesc">
+                  Clicca i 3 tasti fisici dell’orologio per accendere la retroilluminazione vintage, cambiare tra Ora locale / Cronometro / Test LCD (con beep piezo da 4096 Hz) e testare 6 quadranti dal vivo.
+                </p>
+              </div>
+
+              <div class="casio-themes-wrap">
+                <span class="casio-themes-label" data-i18n="casioThemesLabel">Quadranti istantanei:</span>
+                <div class="casio-themes-grid" role="group" aria-label="Scegli tema quadrante Casio">
+                  <button type="button" class="casio-theme-pill is-active" data-casio-theme="spiderman">Spider-Man</button>
+                  <button type="button" class="casio-theme-pill" data-casio-theme="zelda">Zelda</button>
+                  <button type="button" class="casio-theme-pill" data-casio-theme="blastoise">Blastoise</button>
+                  <button type="button" class="casio-theme-pill" data-casio-theme="gengar">Gengar</button>
+                  <button type="button" class="casio-theme-pill" data-casio-theme="cyber-gold">Cyber Gold</button>
+                  <button type="button" class="casio-theme-pill" data-casio-theme="stealth">Stealth</button>
+                </div>
+              </div>
+
+              <div class="casio-sim-footer">
+                <span class="casio-status-readout" id="casioStatusReadout">Modalità Orologio · Fuso Locale</span>
+                <a href="https://configuratore-five.vercel.app/orologi/casio-f91w" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+                  <span data-i18n="casioSandboxCta">Carica tua foto nel Sandbox 2D</span>
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                </a>
+              </div>
+            </div>
+          </div>
+
           <div class="workbench-grid">
             <!-- Interactive 3D Collector Card -->
             <div class="workbench-card reveal">
@@ -401,21 +481,61 @@
                   <span class="workbench-kicker" data-i18n="wbHoloKicker">Vetrina 3D · Trascina per ruotare</span>
                   <h3 class="workbench-title" id="holoTitle">Casio F-91W Spider-Man</h3>
                 </div>
-                <button type="button" class="workbench-toggle is-active" id="holoOrbitBtn" aria-pressed="true">
-                  <span class="pulse-dot" aria-hidden="true"></span>
-                  <span data-i18n="wbOrbit">Auto-Orbita</span>
-                </button>
+                <div class="workbench-ctrl-group">
+                  <button type="button" class="workbench-toggle" id="holoFlipBtn" aria-pressed="false">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+                    <span data-i18n="wbFlip">Gira 180°</span>
+                  </button>
+                  <button type="button" class="workbench-toggle is-active" id="holoOrbitBtn" aria-pressed="true">
+                    <span class="pulse-dot" aria-hidden="true"></span>
+                    <span data-i18n="wbOrbit">Auto-Orbita</span>
+                  </button>
+                </div>
               </div>
 
               <div class="holo-viewport" id="holoViewport">
-                <div class="holo-card" id="holoCard">
-                  <div class="holo-frame">
-                    <img id="holoImg" src="./assets/gallery/casio-f91w-spiderman-watch.jpg" alt="Casio F-91W Spider-Man" width="420" height="480" />
-                    <div class="holo-sheen" aria-hidden="true"></div>
-                    <div class="holo-depth-badge glass-surface" id="holoBadge">Casio Mod</div>
-                    <div class="holo-depth-caption">
-                      <span class="holo-mono" id="holoCode">RA-MOD #01</span>
-                      <span id="holoSub">Quadrante &amp; filtro personalizzato</span>
+                <div class="holo-tilt-wrap" id="holoTiltWrap">
+                  <div class="holo-card" id="holoCard">
+                    <div class="holo-face holo-face--front">
+                      <div class="holo-frame">
+                        <img id="holoImg" src="./assets/gallery/casio-f91w-spiderman-watch.jpg" alt="Casio F-91W Spider-Man" width="420" height="480" />
+                        <div class="holo-sheen" aria-hidden="true"></div>
+                        <div class="holo-depth-badge glass-surface" id="holoBadge">Casio Mod</div>
+                        <div class="holo-depth-caption">
+                          <span class="holo-mono" id="holoCode">RA-MOD #01</span>
+                          <span id="holoSub">Quadrante &amp; filtro personalizzato</span>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="holo-face holo-face--back">
+                      <div class="holo-back-inner">
+                        <div class="holo-sheen" aria-hidden="true"></div>
+                        <div class="holo-back-top">
+                          <span class="holo-mono" id="holoBackCode">RA-MOD #01</span>
+                          <span class="holo-back-seal glass-surface">SPEC SHEET</span>
+                        </div>
+                        <h4 class="holo-back-title" id="holoBackModel">Casio F-91W Spider-Man</h4>
+                        <dl class="holo-spec-list">
+                          <div class="holo-spec-row">
+                            <dt data-i18n="holoSpecCraftLabel">Tecnica</dt>
+                            <dd id="holoBackCraft">Filtro polarizzato + inserto grafico custom</dd>
+                          </div>
+                          <div class="holo-spec-row">
+                            <dt data-i18n="holoSpecDetailsLabel">Dettagli</dt>
+                            <dd id="holoBackDetails">Leggibilità LCD ad alto contrasto &amp; guarnizione testata</dd>
+                          </div>
+                          <div class="holo-spec-row">
+                            <dt data-i18n="holoSpecTimeLabel">Tempo al banco</dt>
+                            <dd id="holoBackTime">~1 settimana (tempo libero)</dd>
+                          </div>
+                        </dl>
+                        <div class="holo-back-actions">
+                          <a id="holoBackCta" href="https://configuratore-five.vercel.app/orologi/casio-f91w" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+                            <span data-i18n="holoBackCtaLabel">Apri nel Sandbox</span>
+                          </a>
+                          <button type="button" class="btn btn-secondary btn-sm" id="holoBackFlipBtn" data-i18n="wbFlipFront">Fronte</button>
+                        </div>
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -970,12 +1090,64 @@
       </div>
     </div>
 
+    <!-- Command Palette (Ctrl+K / Cmd+K) -->
+    <div class="cmd-palette" id="cmdPalette" role="dialog" aria-modal="true" aria-labelledby="cmdTitle" hidden>
+      <div class="cmd-dialog glass-surface">
+        <div class="cmd-head">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8" />
+            <path d="m21 21-4.3-4.3" />
+          </svg>
+          <span id="cmdTitle" class="sr-only">Ricerca rapida RetroAvia</span>
+          <input type="search" id="cmdInput" class="cmd-input" placeholder="Cerca creazioni, Casio, Game Boy, Sandbox, Galleria..." autocomplete="off" />
+          <button type="button" class="cmd-close" id="cmdCloseBtn" aria-label="Chiudi">ESC</button>
+        </div>
+        <div class="cmd-list" id="cmdList" role="listbox"></div>
+      </div>
+    </div>
+
+    <!-- Collector Discovery Passport -->
+    <div class="passport-widget" id="passportWidget">
+      <div class="passport-drawer glass-surface" id="passportDrawer" hidden>
+        <div class="passport-drawer-head">
+          <div>
+            <p class="eyebrow" data-i18n="passEyebrow">Passaporto Collezionista</p>
+            <h3 class="passport-drawer-title" data-i18n="passTitle">Esplora il banco da lavoro</h3>
+          </div>
+          <button type="button" class="passport-close" id="passportCloseBtn" aria-label="Chiudi">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+          </button>
+        </div>
+        <ul class="passport-list" id="passportList">
+          <li data-pass-key="casio"><span class="pass-check" aria-hidden="true"></span><span data-i18n="passTaskCasio">Accendi o prova il Casio F-91W Live</span></li>
+          <li data-pass-key="flip"><span class="pass-check" aria-hidden="true"></span><span data-i18n="passTaskFlip">Ruota sul retro la scheda 3D Spec Sheet</span></li>
+          <li data-pass-key="compare"><span class="pass-check" aria-hidden="true"></span><span data-i18n="passTaskCompare">Confronta base Stock vs Mod RetroAvia</span></li>
+          <li data-pass-key="random"><span class="pass-check" aria-hidden="true"></span><span data-i18n="passTaskRandom">Apri una creazione a sorpresa</span></li>
+          <li data-pass-key="cmd"><span class="pass-check" aria-hidden="true"></span><span data-i18n="passTaskCmd">Apri il navigatore rapido ⌘K</span></li>
+        </ul>
+        <div class="passport-reward" id="passportReward" hidden>
+          <span class="passport-reward-label" data-i18n="passUnlocked">Badge Sbloccato (5/5):</span>
+          <div class="passport-reward-row">
+            <code>AVIATORE-PRO</code>
+            <button type="button" class="btn btn-primary btn-sm" id="copyPassportCodeBtn" data-i18n="konamiCopy">Copia badge</button>
+          </div>
+        </div>
+      </div>
+      <button type="button" class="passport-pill glass-surface" id="passportPill" aria-expanded="false">
+        <span class="passport-dot" aria-hidden="true"></span>
+        <span data-i18n="passPillLabel">Scoperte</span>
+        <strong id="passportCount">0/5</strong>
+      </button>
+    </div>
+
+    <canvas class="confetti-canvas" id="confettiCanvas" width="1280" height="720" aria-hidden="true"></canvas>
+
     <!-- Scroll to top & Toast -->
     <button type="button" class="scroll-top glass-surface" id="scrollTop" aria-label="Torna in cima">
       <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>
     </button>
     <div class="toast glass-surface" id="toast" role="status" aria-live="polite"></div>
 
-    <script src="./app.js" defer></script>
+    <script src="./app.js?v=3" defer></script>
   </body>
 </html>

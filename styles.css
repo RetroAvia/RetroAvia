@@ -1720,12 +1720,119 @@ img {
   cursor: grabbing;
 }
 
-.holo-card {
+.holo-tilt-wrap {
   width: min(100%, 19.5rem);
   aspect-ratio: 4 / 4.6;
   transform-style: preserve-3d;
   transition: transform 0.08s linear;
   will-change: transform;
+}
+
+.holo-card {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.holo-card.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.holo-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transform-style: preserve-3d;
+}
+
+.holo-face--back {
+  transform: rotateY(180deg);
+}
+
+.holo-back-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 1.35rem;
+  overflow: hidden;
+  border: 1.5px solid rgba(232, 176, 75, 0.55);
+  background:
+    radial-gradient(circle at 18% 15%, rgba(193, 39, 45, 0.22), transparent 55%),
+    radial-gradient(circle at 85% 88%, rgba(232, 176, 75, 0.16), transparent 52%),
+    linear-gradient(155deg, #211915, #120e0c);
+  box-shadow:
+    0 30px 55px -16px rgba(0, 0, 0, 0.9),
+    0 0 36px -8px rgba(232, 176, 75, 0.25);
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.holo-back-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.holo-back-seal {
+  padding: 0.22rem 0.65rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(232, 176, 75, 0.45);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.holo-back-title {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.25;
+}
+
+.holo-spec-list {
+  display: grid;
+  gap: 0.65rem;
+  margin: 0;
+  flex: 1;
+}
+
+.holo-spec-row {
+  padding-top: 0.55rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.holo-spec-row dt {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+  margin-bottom: 0.15rem;
+}
+
+.holo-spec-row dd {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+  line-height: 1.4;
+}
+
+.holo-back-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  position: relative;
+  z-index: 5;
 }
 
 .holo-frame {
@@ -1928,5 +2035,623 @@ img {
   .marquee-track,
   .text-shimmer {
     animation: none !important;
+  }
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Header Command Palette Trigger */
+.cmd-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.44rem 0.72rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--ink-muted);
+  font-size: 0.8rem;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.cmd-trigger:hover {
+  border-color: var(--accent);
+  color: var(--ink);
+}
+
+.cmd-trigger .icon {
+  width: 0.95rem;
+  height: 0.95rem;
+  color: var(--accent);
+}
+
+.cmd-kbd {
+  padding: 0.1rem 0.38rem;
+  border-radius: 0.38rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(18, 14, 12, 0.75);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--ink-muted);
+}
+
+@media (max-width: 640px) {
+  .cmd-trigger-label,
+  .cmd-kbd {
+    display: none;
+  }
+}
+
+/* Workbench Controls Grouping */
+.workbench-ctrl-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  align-items: center;
+}
+
+/* Playable Live Casio F-91W Simulator */
+.casio-sim-card {
+  margin-top: 2.25rem;
+  margin-bottom: 1.5rem;
+  padding: clamp(1.35rem, 3vw, 2rem);
+  border-radius: var(--radius-xl);
+  border: 1px solid rgba(232, 176, 75, 0.28);
+  background:
+    radial-gradient(circle at 12% 20%, rgba(193, 39, 45, 0.14), transparent 50%),
+    radial-gradient(circle at 88% 82%, rgba(232, 176, 75, 0.12), transparent 50%),
+    var(--surface);
+  display: grid;
+  gap: 1.75rem;
+  align-items: center;
+  box-shadow: 0 24px 55px -20px rgba(0, 0, 0, 0.75);
+}
+
+@media (min-width: 900px) {
+  .casio-sim-card {
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+    gap: 2.5rem;
+  }
+}
+
+.casio-sim-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.casio-bezel-wrap {
+  position: relative;
+  padding: 0 2.1rem;
+  max-width: 100%;
+}
+
+.casio-bezel {
+  width: min(100%, 18.5rem);
+  padding: 1rem 1.05rem;
+  border-radius: 1.55rem 1.55rem 1.85rem 1.85rem;
+  background: linear-gradient(155deg, #25201d, #0f0c0a);
+  border: 2px solid #44372d;
+  box-shadow:
+    inset 0 2px 6px rgba(255, 255, 255, 0.08),
+    inset 0 -8px 18px rgba(0, 0, 0, 0.7),
+    0 22px 42px -12px rgba(0, 0, 0, 0.9);
+  position: relative;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.casio-bezel-top,
+.casio-bezel-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+  color: rgba(246, 239, 228, 0.7);
+  padding-inline: 0.25rem;
+}
+
+.casio-bezel-top {
+  margin-bottom: 0.55rem;
+}
+
+.casio-brand-mark {
+  font-weight: 800;
+  color: #fff;
+  letter-spacing: 0.16em;
+}
+
+.casio-model-mark {
+  color: var(--accent);
+}
+
+.casio-bezel-bottom {
+  margin-top: 0.55rem;
+  font-size: 0.56rem;
+  color: rgba(193, 39, 45, 0.9);
+  font-weight: 700;
+}
+
+.casio-screen {
+  position: relative;
+  aspect-ratio: 1.48 / 1;
+  border-radius: 0.72rem;
+  overflow: hidden;
+  border: 2.5px solid #090706;
+  background: #98a991;
+  box-shadow: inset 0 4px 12px rgba(0, 0, 0, 0.65);
+}
+
+.casio-screen img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(0.95) contrast(1.08);
+  transition: opacity 0.25s ease, transform 0.35s ease;
+}
+
+.casio-dial-tint {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(145deg, rgba(18, 14, 12, 0.45), rgba(18, 14, 12, 0.62));
+}
+
+.casio-lcd-glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 12% 35%, rgba(163, 255, 118, 0.78), rgba(232, 176, 75, 0.26) 55%, transparent 82%);
+  opacity: 0;
+  transition: opacity 0.18s ease;
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+
+.casio-lcd-glow.is-lit {
+  opacity: 1;
+}
+
+.casio-lcd-grid {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  padding: 0.65rem 0.85rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: #f6efe4;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
+}
+
+.casio-lcd-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.casio-mode-tag {
+  padding: 0.08rem 0.38rem;
+  border-radius: 0.3rem;
+  background: rgba(18, 14, 12, 0.65);
+  border: 1px solid rgba(232, 176, 75, 0.45);
+  color: var(--accent);
+  font-size: 0.64rem;
+}
+
+.casio-time {
+  font-family: var(--font-mono);
+  font-size: clamp(1.55rem, 4vw, 2.05rem);
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  background: rgba(18, 14, 12, 0.56);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 0.45rem;
+  padding: 0.22rem 0.35rem;
+  backdrop-filter: blur(4px);
+}
+
+.casio-side-btn {
+  position: absolute;
+  z-index: 3;
+  padding: 0.28rem 0.45rem;
+  border-radius: 0.45rem;
+  border: 1px solid rgba(232, 176, 75, 0.5);
+  background: linear-gradient(180deg, #3c3128, #241c17);
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.65);
+  transition: transform 0.12s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.casio-side-btn:hover {
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.casio-side-btn:active {
+  transform: scale(0.92);
+}
+
+.casio-side-btn--tl {
+  top: 22%;
+  left: 0;
+}
+
+.casio-side-btn--bl {
+  bottom: 22%;
+  left: 0;
+}
+
+.casio-side-btn--br {
+  bottom: 22%;
+  right: 0;
+}
+
+.casio-btn-hint {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+  text-align: center;
+}
+
+.casio-sim-info {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.casio-sim-title {
+  margin-top: 0.3rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 2.6vw, 1.7rem);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.casio-sim-desc {
+  margin-top: 0.5rem;
+  font-size: 0.92rem;
+  color: var(--ink-muted);
+  line-height: 1.6;
+}
+
+.casio-themes-label {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+  margin-bottom: 0.55rem;
+}
+
+.casio-themes-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.casio-theme-pill {
+  padding: 0.38rem 0.82rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+  transition: all 0.2s ease;
+}
+
+.casio-theme-pill:hover {
+  border-color: rgba(232, 176, 75, 0.55);
+  color: var(--ink);
+}
+
+.casio-theme-pill.is-active {
+  background-image: var(--brand-gradient);
+  border-color: transparent;
+  color: #fff;
+}
+
+.casio-sim-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.casio-status-readout {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--accent);
+}
+
+/* Command Palette */
+.cmd-palette {
+  position: fixed;
+  inset: 0;
+  z-index: 140;
+  background: rgba(12, 9, 8, 0.78);
+  backdrop-filter: blur(8px);
+  display: grid;
+  place-items: start center;
+  padding: clamp(2.5rem, 10vh, 6rem) 1rem 1rem;
+}
+
+.cmd-dialog {
+  width: min(100%, 38rem);
+  border-radius: var(--radius-xl);
+  border: 1px solid rgba(232, 176, 75, 0.35);
+  overflow: hidden;
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.9);
+}
+
+.cmd-head {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.85rem 1.1rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.cmd-head .icon {
+  width: 1.15rem;
+  height: 1.15rem;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.cmd-input {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: 0;
+  color: var(--ink);
+  font-size: 0.96rem;
+  outline: none;
+}
+
+.cmd-input::placeholder {
+  color: var(--ink-muted);
+}
+
+.cmd-close {
+  padding: 0.25rem 0.55rem;
+  border-radius: 0.45rem;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--ink-muted);
+}
+
+.cmd-list {
+  max-height: 22rem;
+  overflow-y: auto;
+  padding: 0.55rem;
+  display: grid;
+  gap: 0.3rem;
+}
+
+.cmd-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.68rem 0.85rem;
+  border-radius: 0.85rem;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ink);
+  text-align: left;
+  transition: all 0.15s ease;
+}
+
+.cmd-item:hover,
+.cmd-item.is-selected {
+  background: rgba(232, 176, 75, 0.12);
+  border-color: rgba(232, 176, 75, 0.35);
+}
+
+.cmd-item-title {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.cmd-item-tag {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+/* Collector Discovery Passport */
+.passport-widget {
+  position: fixed;
+  left: 1rem;
+  bottom: 1rem;
+  z-index: 95;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.6rem;
+  max-width: calc(100vw - 2rem);
+}
+
+.passport-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.48rem;
+  padding: 0.5rem 0.9rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(232, 176, 75, 0.42);
+  color: var(--ink);
+  font-size: 0.78rem;
+  font-weight: 600;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.passport-pill:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+}
+
+.passport-pill strong {
+  font-family: var(--font-mono);
+  color: var(--accent);
+}
+
+.passport-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--primary);
+  box-shadow: 0 0 8px var(--primary);
+}
+
+.passport-pill.is-complete .passport-dot {
+  background: var(--success);
+  box-shadow: 0 0 8px var(--success);
+}
+
+.passport-drawer {
+  width: min(20.5rem, calc(100vw - 2rem));
+  padding: 1rem 1.05rem;
+  border-radius: var(--radius-lg);
+  border: 1px solid rgba(232, 176, 75, 0.35);
+  box-shadow: 0 24px 55px rgba(0, 0, 0, 0.82);
+}
+
+.passport-drawer-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.65rem;
+  margin-bottom: 0.75rem;
+}
+
+.passport-drawer-title {
+  font-size: 0.98rem;
+  font-weight: 700;
+  margin-top: 0.15rem;
+}
+
+.passport-close {
+  color: var(--ink-muted);
+  padding: 0.2rem;
+}
+
+.passport-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.48rem;
+}
+
+.passport-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+}
+
+.passport-list li.is-done {
+  color: var(--ink);
+}
+
+.pass-check {
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  border: 1.5px solid var(--border);
+  flex-shrink: 0;
+}
+
+.passport-list li.is-done .pass-check {
+  background: var(--success);
+  border-color: var(--success);
+  box-shadow: 0 0 8px rgba(111, 174, 111, 0.6);
+}
+
+.passport-reward {
+  margin-top: 0.85rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid rgba(232, 176, 75, 0.25);
+}
+
+.passport-reward-label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--accent);
+  margin-bottom: 0.4rem;
+}
+
+.passport-reward-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.passport-reward-row code {
+  padding: 0.28rem 0.6rem;
+  border-radius: 0.5rem;
+  background: var(--surface-2);
+  border: 1px solid rgba(232, 176, 75, 0.4);
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 0.82rem;
+  color: var(--accent);
+}
+
+.confetti-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 150;
+  pointer-events: none;
+}
+
+@media (max-width: 720px) {
+  .casio-bezel-wrap {
+    padding: 0 1.65rem;
+  }
+  .casio-side-btn {
+    font-size: 0.56rem;
+    padding: 0.24rem 0.34rem;
   }
 }

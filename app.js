@@ -112,6 +112,13 @@
       subIt: 'Quadrante & filtro personalizzato',
       subEn: 'Custom dial insert & LCD filter',
       img: './assets/gallery/casio-f91w-spiderman-watch.jpg',
+      craftIt: 'Inserto grafico + filtro polarizzato ad alto contrasto',
+      craftEn: 'Custom dial insert + high-contrast polarized film',
+      detailsIt: 'Leggibilità LCD nitida & guarnizione controllata al banco',
+      detailsEn: 'Crisp LCD readability & bench-checked gasket seal',
+      timeIt: '~1 settimana (tempo libero)',
+      timeEn: '~1 week (spare time)',
+      sandboxUrl: `${CONFIGURATOR_BASE}/orologi/casio-f91w`,
     },
     {
       title: 'GBA SP Mega Charizard X',
@@ -121,6 +128,13 @@
       subIt: 'Scocca UV custom · Schermo IPS V3',
       subEn: 'UV custom shell · IPS V3 screen',
       img: './assets/gallery/gba-sp-mega-charizard-x.webp',
+      craftIt: 'Stampa UV dedicata + pannello IPS V3 laminato',
+      craftEn: 'Custom UV-printed shell + laminated IPS V3 panel',
+      detailsIt: 'Batteria ad alta capacità + pulsanti tattili calibrati',
+      detailsEn: 'High-capacity cell + tuned tactile button membranes',
+      timeIt: '~4-5 settimane (tempo libero)',
+      timeEn: '~4-5 weeks (spare time)',
+      sandboxUrl: `${CONFIGURATOR_BASE}/console/gba-sp`,
     },
     {
       title: 'Custodia 3D Umbreon VMAX',
@@ -130,6 +144,13 @@
       subIt: 'Case rigido multicolore stampato in 3D',
       subEn: 'Multi-color 3D-printed hard case',
       img: './assets/gallery/custodia-3d-umbreon.webp',
+      craftIt: 'Stampa FDM multicolore multi-strato con rilievo',
+      craftEn: 'Multi-color layered FDM print with embossed relief',
+      detailsIt: 'Interno sagomato su misura + chiusura magnetica precisa',
+      detailsEn: 'Precision contoured cradle + snug magnetic closure',
+      timeIt: '~2-3 giorni di prototipazione',
+      timeEn: '~2-3 days prototyping',
+      sandboxUrl: 'https://retroavia.github.io/Galleria/',
     },
   ];
 
@@ -298,6 +319,30 @@
       footerConfig: 'Sandbox 2D',
       footerGallery: 'Galleria',
       footerNote: 'Progetto amatoriale e portfolio collezionistico personale dal 2023 — nessuna attività commerciale o vendita diretta su questo sito.',
+      cmdTriggerLabel: 'Cerca',
+      casioBtnHint: 'Premi i tasti laterali: LIGHT, MODE, START',
+      casioKicker: 'Simulatore Casio Live · Audio & LCD Reali',
+      casioTitle: 'Prova un Casio F-91W custom al polso',
+      casioDesc: 'Clicca i 3 tasti fisici dell’orologio per accendere la retroilluminazione vintage, cambiare tra Ora locale / Cronometro / Test LCD (con beep piezo da 4096 Hz) e testare 6 quadranti dal vivo.',
+      casioThemesLabel: 'Quadranti istantanei:',
+      casioSandboxCta: 'Carica tua foto nel Sandbox 2D',
+      wbFlip: 'Gira 180°',
+      wbFlipFront: 'Fronte',
+      holoSpecCraftLabel: 'Tecnica',
+      holoSpecDetailsLabel: 'Dettagli',
+      holoSpecTimeLabel: 'Tempo al banco',
+      holoBackCtaLabel: 'Apri nel Sandbox',
+      passEyebrow: 'Passaporto Collezionista',
+      passTitle: 'Esplora il banco da lavoro',
+      passTaskCasio: 'Accendi o prova il Casio F-91W Live',
+      passTaskFlip: 'Ruota sul retro la scheda 3D Spec Sheet',
+      passTaskCompare: 'Confronta base Stock vs Mod RetroAvia',
+      passTaskRandom: 'Apri una creazione a sorpresa',
+      passTaskCmd: 'Apri il navigatore rapido ⌘K',
+      passUnlocked: 'Badge Sbloccato (5/5):',
+      passPillLabel: 'Scoperte',
+      passBadgeCopied: 'Badge AVIATORE-PRO copiato!',
+      cmdPlaceholder: 'Cerca creazioni, Casio, Game Boy, Sandbox, Galleria...',
       lightboxCta: 'Prova nel Sandbox 2D',
       konamiEyebrow: 'Easter Egg Sbloccato',
       konamiTitle: 'Club Segreto Aviatore!',
@@ -455,6 +500,30 @@
       footerConfig: '2D Sandbox',
       footerGallery: 'Gallery',
       footerNote: 'Personal amateur & collector portfolio since 2023 — no commercial business activity or direct online store.',
+      cmdTriggerLabel: 'Search',
+      casioBtnHint: 'Press watch side buttons: LIGHT, MODE, START',
+      casioKicker: 'Live Casio Simulator · Real LCD & Piezo Beep',
+      casioTitle: 'Try a custom Casio F-91W live',
+      casioDesc: 'Press the 3 watch buttons to trigger vintage electro-backlight, cycle Local Time / Stopwatch / LCD Test (with 4096 Hz piezo chime), and swap 6 dials live.',
+      casioThemesLabel: 'Instant dial presets:',
+      casioSandboxCta: 'Upload your photo in 2D Sandbox',
+      wbFlip: 'Flip 180°',
+      wbFlipFront: 'Front',
+      holoSpecCraftLabel: 'Craft',
+      holoSpecDetailsLabel: 'Details',
+      holoSpecTimeLabel: 'Bench time',
+      holoBackCtaLabel: 'Open in Sandbox',
+      passEyebrow: 'Collector Passport',
+      passTitle: 'Explore the workbench',
+      passTaskCasio: 'Test or light up the Live Casio F-91W',
+      passTaskFlip: 'Flip the 3D card to its Spec Sheet back',
+      passTaskCompare: 'Compare Stock vs RetroAvia Mod slider',
+      passTaskRandom: 'Open a Surprise Me showcase piece',
+      passTaskCmd: 'Open the ⌘K quick command palette',
+      passUnlocked: 'Badge Unlocked (5/5):',
+      passPillLabel: 'Discoveries',
+      passBadgeCopied: 'Badge AVIATORE-PRO copied!',
+      cmdPlaceholder: 'Search builds, Casio, Game Boy, Sandbox, Gallery...',
       lightboxCta: 'Try in 2D Sandbox',
       konamiEyebrow: 'Easter Egg Unlocked',
       konamiTitle: 'Secret Aviator Club!',
@@ -514,11 +583,23 @@
     const badgeEl = document.getElementById('holoBadge');
     const codeEl = document.getElementById('holoCode');
     const subEl = document.getElementById('holoSub');
+    const backCodeEl = document.getElementById('holoBackCode');
+    const backModelEl = document.getElementById('holoBackModel');
+    const backCraftEl = document.getElementById('holoBackCraft');
+    const backDetailsEl = document.getElementById('holoBackDetails');
+    const backTimeEl = document.getElementById('holoBackTime');
+    const backCtaEl = document.getElementById('holoBackCta');
     if (titleEl) titleEl.textContent = item.title;
     if (imgEl) { imgEl.src = item.img; imgEl.alt = item.title; }
     if (badgeEl) badgeEl.textContent = currentLang === 'en' ? item.badgeEn : item.badgeIt;
     if (codeEl) codeEl.textContent = item.code;
     if (subEl) subEl.textContent = currentLang === 'en' ? item.subEn : item.subIt;
+    if (backCodeEl) backCodeEl.textContent = item.code;
+    if (backModelEl) backModelEl.textContent = item.title;
+    if (backCraftEl) backCraftEl.textContent = currentLang === 'en' ? item.craftEn : item.craftIt;
+    if (backDetailsEl) backDetailsEl.textContent = currentLang === 'en' ? item.detailsEn : item.detailsIt;
+    if (backTimeEl) backTimeEl.textContent = currentLang === 'en' ? item.timeEn : item.timeIt;
+    if (backCtaEl && item.sandboxUrl) backCtaEl.href = item.sandboxUrl;
     document.querySelectorAll('.wb-pill').forEach((b, i) => b.classList.toggle('is-active', i === activeHoloIdx));
   }
 
@@ -543,6 +624,8 @@
       const key = el.getAttribute('data-i18n');
       if (key && dict[key]) el.textContent = dict[key];
     });
+    const cmdInputEl = document.getElementById('cmdInput');
+    if (cmdInputEl && dict.cmdPlaceholder) cmdInputEl.placeholder = dict.cmdPlaceholder;
     renderHoloState();
     renderCompareModel();
     if (activeLightboxIndex !== null) {
@@ -577,21 +660,21 @@
     });
   }
 
-  // Hero Interactive Amber/Crimson Ember Canvas (pauses when reduced-motion or off-screen)
+  // Hero Interactive Amber/Crimson Ember Canvas (always sizes & renders initial frame)
   const heroCanvas = document.getElementById('heroCanvas');
   const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (heroCanvas && heroCanvas.getContext && !prefersReduced) {
+  if (heroCanvas && heroCanvas.getContext) {
     const ctx = heroCanvas.getContext('2d');
     const sparks = [];
     const mouse = { x: -9999, y: -9999 };
     let heroVisible = true;
-    let cw = 0;
-    let ch = 0;
+    let cw = 1280;
+    let ch = 720;
 
     function resizeCanvas() {
       const rect = heroCanvas.parentElement.getBoundingClientRect();
-      cw = rect.width;
-      ch = rect.height;
+      cw = rect.width || 1280;
+      ch = rect.height || 720;
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       heroCanvas.width = Math.max(1, Math.floor(cw * dpr));
       heroCanvas.height = Math.max(1, Math.floor(ch * dpr));
@@ -613,50 +696,56 @@
       });
     }
 
-    heroCanvas.parentElement.addEventListener('pointermove', (e) => {
-      const r = heroCanvas.getBoundingClientRect();
-      mouse.x = e.clientX - r.left;
-      mouse.y = e.clientY - r.top;
-    }, { passive: true });
-    heroCanvas.parentElement.addEventListener('pointerleave', () => {
-      mouse.x = -9999;
-      mouse.y = -9999;
-    }, { passive: true });
-
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver((entries) => {
-        heroVisible = entries[0]?.isIntersecting ?? true;
-      }).observe(heroCanvas.parentElement);
+    function paintHeroFrame() {
+      ctx.clearRect(0, 0, cw, ch);
+      for (let i = 0; i < sparks.length; i++) {
+        const s = sparks[i];
+        const dx = s.x - mouse.x;
+        const dy = s.y - mouse.y;
+        const dist = Math.hypot(dx, dy);
+        if (dist < 110 && dist > 1) {
+          s.x += (dx / dist) * 0.8;
+          s.y += (dy / dist) * 0.8;
+        }
+        s.x += s.vx;
+        s.y += s.vy;
+        if (s.y < -8) { s.y = ch + 8; s.x = Math.random() * cw; }
+        if (s.x < -8) s.x = cw + 8;
+        if (s.x > cw + 8) s.x = -8;
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx.fillStyle = s.brass
+          ? `rgba(232, 176, 75, ${s.alpha})`
+          : `rgba(193, 39, 45, ${s.alpha * 0.85})`;
+        ctx.fill();
+      }
     }
 
-    function drawParticles() {
-      if (heroVisible && ctx) {
-        ctx.clearRect(0, 0, cw, ch);
-        for (let i = 0; i < sparks.length; i++) {
-          const s = sparks[i];
-          const dx = s.x - mouse.x;
-          const dy = s.y - mouse.y;
-          const dist = Math.hypot(dx, dy);
-          if (dist < 110 && dist > 1) {
-            s.x += (dx / dist) * 0.8;
-            s.y += (dy / dist) * 0.8;
-          }
-          s.x += s.vx;
-          s.y += s.vy;
-          if (s.y < -8) { s.y = ch + 8; s.x = Math.random() * cw; }
-          if (s.x < -8) s.x = cw + 8;
-          if (s.x > cw + 8) s.x = -8;
-          ctx.beginPath();
-          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-          ctx.fillStyle = s.brass
-            ? `rgba(232, 176, 75, ${s.alpha})`
-            : `rgba(193, 39, 45, ${s.alpha * 0.85})`;
-          ctx.fill();
-        }
+    paintHeroFrame();
+
+    if (!prefersReduced) {
+      heroCanvas.parentElement.addEventListener('pointermove', (e) => {
+        const r = heroCanvas.getBoundingClientRect();
+        mouse.x = e.clientX - r.left;
+        mouse.y = e.clientY - r.top;
+      }, { passive: true });
+      heroCanvas.parentElement.addEventListener('pointerleave', () => {
+        mouse.x = -9999;
+        mouse.y = -9999;
+      }, { passive: true });
+
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver((entries) => {
+          heroVisible = entries[0]?.isIntersecting ?? true;
+        }).observe(heroCanvas.parentElement);
+      }
+
+      function drawParticles() {
+        if (heroVisible && ctx) paintHeroFrame();
+        requestAnimationFrame(drawParticles);
       }
       requestAnimationFrame(drawParticles);
     }
-    requestAnimationFrame(drawParticles);
   }
 
   // Desktop 3D Pointer Tilt + Specular Glare
@@ -679,17 +768,135 @@
     });
   }
 
-  // Interactive 3D Collector Showcase (#holoStage)
+  // Collector Discovery Passport + Confetti
+  const PASSPORT_KEYS = ['casio', 'flip', 'compare', 'random', 'cmd'];
+  let passportState = {};
+  try {
+    passportState = JSON.parse(localStorage.getItem('retroavia_passport') || '{}') || {};
+  } catch {
+    passportState = {};
+  }
+  const passportPill = document.getElementById('passportPill');
+  const passportDrawer = document.getElementById('passportDrawer');
+  const passportCount = document.getElementById('passportCount');
+  const passportReward = document.getElementById('passportReward');
+
+  function launchConfetti() {
+    const cvs = document.getElementById('confettiCanvas');
+    if (!cvs || !cvs.getContext || prefersReduced) return;
+    const cctx = cvs.getContext('2d');
+    cvs.width = window.innerWidth;
+    cvs.height = window.innerHeight;
+    const pieces = Array.from({ length: 78 }, () => ({
+      x: Math.random() * cvs.width,
+      y: -20 - Math.random() * 140,
+      w: 6 + Math.random() * 6,
+      h: 4 + Math.random() * 5,
+      vx: (Math.random() - 0.5) * 4,
+      vy: 3 + Math.random() * 4,
+      rot: Math.random() * Math.PI,
+      vr: (Math.random() - 0.5) * 0.2,
+      color: ['#e8b04b', '#c1272d', '#f6efe4', '#6fae6f'][Math.floor(Math.random() * 4)],
+    }));
+    const endAt = performance.now() + 2600;
+    function frame(now) {
+      cctx.clearRect(0, 0, cvs.width, cvs.height);
+      let alive = false;
+      for (const p of pieces) {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.06;
+        p.rot += p.vr;
+        if (p.y < cvs.height + 30) alive = true;
+        cctx.save();
+        cctx.translate(p.x, p.y);
+        cctx.rotate(p.rot);
+        cctx.fillStyle = p.color;
+        cctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        cctx.restore();
+      }
+      if (alive && now < endAt) {
+        requestAnimationFrame(frame);
+      } else {
+        cctx.clearRect(0, 0, cvs.width, cvs.height);
+      }
+    }
+    requestAnimationFrame(frame);
+  }
+
+  function renderPassport() {
+    const doneCount = PASSPORT_KEYS.filter((k) => Boolean(passportState[k])).length;
+    if (passportCount) passportCount.textContent = `${doneCount}/${PASSPORT_KEYS.length}`;
+    if (passportPill) passportPill.classList.toggle('is-complete', doneCount === PASSPORT_KEYS.length);
+    document.querySelectorAll('#passportList li[data-pass-key]').forEach((li) => {
+      const k = li.getAttribute('data-pass-key');
+      li.classList.toggle('is-done', Boolean(k && passportState[k]));
+    });
+    if (passportReward) passportReward.toggleAttribute('hidden', doneCount < PASSPORT_KEYS.length);
+  }
+
+  function unlockPassport(key) {
+    if (!PASSPORT_KEYS.includes(key) || passportState[key]) return;
+    const prevDone = PASSPORT_KEYS.filter((k) => Boolean(passportState[k])).length;
+    passportState[key] = true;
+    try { localStorage.setItem('retroavia_passport', JSON.stringify(passportState)); } catch { /* ignore */ }
+    renderPassport();
+    const nowDone = PASSPORT_KEYS.filter((k) => Boolean(passportState[k])).length;
+    if (prevDone < PASSPORT_KEYS.length && nowDone === PASSPORT_KEYS.length) {
+      passportDrawer?.removeAttribute('hidden');
+      passportPill?.setAttribute('aria-expanded', 'true');
+      launchConfetti();
+      showToast('5/5! Badge AVIATORE-PRO');
+    }
+  }
+
+  passportPill?.addEventListener('click', () => {
+    const isHidden = passportDrawer?.hasAttribute('hidden');
+    if (isHidden) {
+      passportDrawer.removeAttribute('hidden');
+      passportPill.setAttribute('aria-expanded', 'true');
+    } else {
+      passportDrawer?.setAttribute('hidden', '');
+      passportPill.setAttribute('aria-expanded', 'false');
+    }
+  });
+  document.getElementById('passportCloseBtn')?.addEventListener('click', () => {
+    passportDrawer?.setAttribute('hidden', '');
+    passportPill?.setAttribute('aria-expanded', 'false');
+  });
+  document.getElementById('copyPassportCodeBtn')?.addEventListener('click', async () => {
+    if (await copyText('AVIATORE-PRO')) {
+      showToast(I18N[currentLang].passBadgeCopied);
+    }
+  });
+  renderPassport();
+
+  // Interactive 3D Collector Showcase (#holoViewport + #holoTiltWrap + #holoCard flip)
   const holoViewport = document.getElementById('holoViewport');
+  const holoTiltWrap = document.getElementById('holoTiltWrap');
   const holoCard = document.getElementById('holoCard');
   const holoOrbitBtn = document.getElementById('holoOrbitBtn');
+  const holoFlipBtn = document.getElementById('holoFlipBtn');
+  const holoBackFlipBtn = document.getElementById('holoBackFlipBtn');
   let holoAutoOrbit = true;
+  let holoFlipped = false;
   let holoDragging = false;
   let holoRx = 4;
   let holoRy = -8;
   let lastDragX = 0;
   let lastDragY = 0;
   let orbitAngle = 0;
+
+  function setHoloFlipped(next) {
+    holoFlipped = next;
+    holoCard?.classList.toggle('is-flipped', holoFlipped);
+    holoFlipBtn?.classList.toggle('is-active', holoFlipped);
+    holoFlipBtn?.setAttribute('aria-pressed', String(holoFlipped));
+    if (holoFlipped) unlockPassport('flip');
+  }
+
+  holoFlipBtn?.addEventListener('click', () => setHoloFlipped(!holoFlipped));
+  holoBackFlipBtn?.addEventListener('click', () => setHoloFlipped(false));
 
   document.querySelectorAll('.wb-pill').forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -704,8 +911,9 @@
     holoOrbitBtn.setAttribute('aria-pressed', String(holoAutoOrbit));
   });
 
-  if (holoViewport && holoCard) {
+  if (holoViewport && holoTiltWrap) {
     holoViewport.addEventListener('pointerdown', (e) => {
+      if (e.target.closest('a, button')) return;
       holoDragging = true;
       lastDragX = e.clientX;
       lastDragY = e.clientY;
@@ -713,8 +921,10 @@
     });
     holoViewport.addEventListener('pointermove', (e) => {
       const r = holoViewport.getBoundingClientRect();
-      holoCard.style.setProperty('--holo-x', `${(((e.clientX - r.left) / r.width) * 100).toFixed(1)}%`);
-      holoCard.style.setProperty('--holo-y', `${(((e.clientY - r.top) / r.height) * 100).toFixed(1)}%`);
+      if (holoCard) {
+        holoCard.style.setProperty('--holo-x', `${(((e.clientX - r.left) / r.width) * 100).toFixed(1)}%`);
+        holoCard.style.setProperty('--holo-y', `${(((e.clientY - r.top) / r.height) * 100).toFixed(1)}%`);
+      }
       if (!holoDragging) return;
       holoRy = Math.max(-26, Math.min(26, holoRy + (e.clientX - lastDragX) * 0.35));
       holoRx = Math.max(-20, Math.min(20, holoRx - (e.clientY - lastDragY) * 0.35));
@@ -731,11 +941,150 @@
         holoRy = Math.sin(orbitAngle) * 14;
         holoRx = Math.cos(orbitAngle * 0.7) * 6;
       }
-      holoCard.style.transform = `rotateX(${holoRx.toFixed(2)}deg) rotateY(${holoRy.toFixed(2)}deg)`;
+      holoTiltWrap.style.transform = `rotateX(${holoRx.toFixed(2)}deg) rotateY(${holoRy.toFixed(2)}deg)`;
       requestAnimationFrame(animateHolo);
     }
     requestAnimationFrame(animateHolo);
   }
+
+  // Playable Live Casio F-91W Simulator
+  const CASIO_SVG_CYBER = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 180"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1a120b"/><stop offset="100%" stop-color="#4d3310"/></linearGradient></defs><rect width="260" height="180" fill="url(#g)"/><path d="M0 36H90L120 66H260M0 144H140L170 114H260" stroke="#e8b04b" stroke-width="2" fill="none" opacity="0.55"/><circle cx="120" cy="66" r="4" fill="#e8b04b"/><circle cx="170" cy="114" r="4" fill="#e8b04b"/></svg>');
+  const CASIO_SVG_STEALTH = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 180"><rect width="260" height="180" fill="#12100f"/><path d="M0 0L260 180M260 0L0 180" stroke="#c1272d" stroke-width="1.5" opacity="0.35"/><rect x="18" y="18" width="224" height="144" rx="12" fill="none" stroke="#3a2c22" stroke-width="2"/></svg>');
+  const CASIO_THEMES = {
+    spiderman: { img: './assets/gallery/casio-f91w-spiderman-watch.jpg', bezel: '#c1272d', label: 'Spider-Man Mod' },
+    zelda: { img: './assets/gallery/casio-zelda.webp', bezel: '#6fae6f', label: 'The Legend of Zelda Mod' },
+    blastoise: { img: './assets/gallery/casio-blastoise.webp', bezel: '#4a90e2', label: 'Pokémon Blastoise Mod' },
+    gengar: { img: './assets/gallery/gba-sp-gengar.webp', bezel: '#a855f7', label: 'Pokémon Gengar Edition' },
+    'cyber-gold': { img: CASIO_SVG_CYBER, bezel: '#e8b04b', label: 'Cyber Gold Circuit' },
+    stealth: { img: CASIO_SVG_STEALTH, bezel: '#5a4638', label: 'Obsidian Stealth' },
+  };
+  let casioAudioCtx = null;
+  function playCasioBeep(freq = 4096, dur = 0.055) {
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      if (!casioAudioCtx) casioAudioCtx = new AC();
+      const osc = casioAudioCtx.createOscillator();
+      const gain = casioAudioCtx.createGain();
+      osc.type = 'square';
+      osc.frequency.setValueAtTime(freq, casioAudioCtx.currentTime);
+      gain.gain.setValueAtTime(0.035, casioAudioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.0001, casioAudioCtx.currentTime + dur);
+      osc.connect(gain);
+      gain.connect(casioAudioCtx.destination);
+      osc.start();
+      osc.stop(casioAudioCtx.currentTime + dur);
+    } catch { /* ignore audio errors */ }
+  }
+
+  const casioTimeEl = document.getElementById('casioTime');
+  const casioDateEl = document.getElementById('casioDate');
+  const casioDayEl = document.getElementById('casioDay');
+  const casioModeTagEl = document.getElementById('casioModeTag');
+  const casioGlowEl = document.getElementById('casioLcdGlow');
+  const casioDialBgEl = document.getElementById('casioDialBg');
+  const casioWatchFrame = document.getElementById('casioWatchFrame');
+  const casioReadoutEl = document.getElementById('casioStatusReadout');
+  const CASIO_MODES = ['TIME', 'STW', 'TEST'];
+  let casioModeIdx = 0;
+  let stwRunning = false;
+  let stwElapsedMs = 0;
+  let stwStartStamp = 0;
+  let lightTimer = null;
+
+  function renderCasioClock() {
+    if (!casioTimeEl || !casioDateEl || !casioDayEl || !casioModeTagEl) return;
+    const mode = CASIO_MODES[casioModeIdx];
+    casioModeTagEl.textContent = mode;
+    const now = new Date();
+    const days = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
+    casioDayEl.textContent = days[now.getDay()];
+    casioDateEl.textContent = `${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+
+    if (mode === 'TEST') {
+      casioTimeEl.textContent = '88:88:88';
+      casioDayEl.textContent = 'CAS';
+      casioDateEl.textContent = '10-88';
+    } else if (mode === 'STW') {
+      const total = stwRunning ? stwElapsedMs + (performance.now() - stwStartStamp) : stwElapsedMs;
+      const mins = Math.floor(total / 60000) % 60;
+      const secs = Math.floor(total / 1000) % 60;
+      const cs = Math.floor((total % 1000) / 10);
+      casioTimeEl.textContent = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}.${String(cs).padStart(2, '0')}`;
+    } else {
+      const h = String(now.getHours()).padStart(2, '0');
+      const m = String(now.getMinutes()).padStart(2, '0');
+      const s = String(now.getSeconds()).padStart(2, '0');
+      casioTimeEl.textContent = `${h}:${m}:${s}`;
+    }
+  }
+  if (casioTimeEl) {
+    renderCasioClock();
+    setInterval(renderCasioClock, 100);
+  }
+
+  document.getElementById('casioLightBtn')?.addEventListener('click', () => {
+    playCasioBeep(3200, 0.04);
+    unlockPassport('casio');
+    if (CASIO_MODES[casioModeIdx] === 'STW' && !stwRunning && stwElapsedMs > 0) {
+      stwElapsedMs = 0;
+      renderCasioClock();
+    }
+    casioGlowEl?.classList.add('is-lit');
+    if (casioReadoutEl) casioReadoutEl.textContent = currentLang === 'en' ? 'Electro Backlight Active (2.8s)' : 'Retroilluminazione Attiva (2.8s)';
+    if (lightTimer) clearTimeout(lightTimer);
+    lightTimer = setTimeout(() => casioGlowEl?.classList.remove('is-lit'), 2800);
+  });
+
+  document.getElementById('casioModeBtn')?.addEventListener('click', () => {
+    playCasioBeep(4096, 0.06);
+    unlockPassport('casio');
+    casioModeIdx = (casioModeIdx + 1) % CASIO_MODES.length;
+    const mode = CASIO_MODES[casioModeIdx];
+    if (casioReadoutEl) {
+      const labels = {
+        TIME: currentLang === 'en' ? 'Clock Mode · Local Time' : 'Modalità Orologio · Fuso Locale',
+        STW: currentLang === 'en' ? 'Stopwatch · Press START (LIGHT resets)' : 'Cronometro · Premi START (LIGHT azzera)',
+        TEST: currentLang === 'en' ? 'Casio LCD Diagnostic Check' : 'Diagnostica Segmenti LCD Casio',
+      };
+      casioReadoutEl.textContent = labels[mode];
+    }
+    renderCasioClock();
+  });
+
+  document.getElementById('casioActionBtn')?.addEventListener('click', () => {
+    playCasioBeep(4400, 0.075);
+    unlockPassport('casio');
+    if (CASIO_MODES[casioModeIdx] === 'STW') {
+      if (stwRunning) {
+        stwElapsedMs += performance.now() - stwStartStamp;
+        stwRunning = false;
+      } else {
+        stwStartStamp = performance.now();
+        stwRunning = true;
+      }
+      renderCasioClock();
+    } else if (casioReadoutEl) {
+      casioReadoutEl.textContent = currentLang === 'en' ? '4096 Hz Piezo Chime Triggered!' : 'Segnale Piezo 4096 Hz Attivato!';
+    }
+  });
+
+  document.querySelectorAll('[data-casio-theme]').forEach((pill) => {
+    pill.addEventListener('click', () => {
+      const key = pill.getAttribute('data-casio-theme');
+      const theme = key && CASIO_THEMES[key];
+      if (!theme) return;
+      unlockPassport('casio');
+      playCasioBeep(3800, 0.04);
+      document.querySelectorAll('[data-casio-theme]').forEach((b) => b.classList.toggle('is-active', b === pill));
+      if (casioDialBgEl) {
+        casioDialBgEl.src = theme.img;
+        casioDialBgEl.alt = theme.label;
+      }
+      if (casioWatchFrame) casioWatchFrame.style.borderColor = theme.bezel;
+      if (casioReadoutEl) casioReadoutEl.textContent = `${theme.label} · LCD Crisp`;
+    });
+  });
 
   // Interactive Before / After Comparison Slider
   const compareStage = document.getElementById('compareStage');
@@ -760,6 +1109,7 @@
     };
     compareStage.addEventListener('pointerdown', (e) => {
       compareDragging = true;
+      unlockPassport('compare');
       updateFromClientX(e.clientX);
       compareStage.setPointerCapture(e.pointerId);
     });
@@ -770,13 +1120,14 @@
     compareStage.addEventListener('pointerup', stopCmp);
     compareStage.addEventListener('pointercancel', stopCmp);
     compareHandle.addEventListener('keydown', (e) => {
-      if (e.key === 'ArrowLeft') setComparePercent(comparePct - 4);
-      if (e.key === 'ArrowRight') setComparePercent(comparePct + 4);
+      if (e.key === 'ArrowLeft') { unlockPassport('compare'); setComparePercent(comparePct - 4); }
+      if (e.key === 'ArrowRight') { unlockPassport('compare'); setComparePercent(comparePct + 4); }
     });
     setComparePercent(52);
   }
 
   document.getElementById('compareModelBtn')?.addEventListener('click', () => {
+    unlockPassport('compare');
     activeCompareIdx = (activeCompareIdx + 1) % COMPARE_MODELS.length;
     renderCompareModel();
   });
@@ -794,6 +1145,7 @@
   });
 
   document.getElementById('randomWorkBtn')?.addEventListener('click', () => {
+    unlockPassport('random');
     const rand = Math.floor(Math.random() * GALLERY_DATA.length);
     openLightbox(rand);
   });
@@ -937,11 +1289,116 @@
     revealEls.forEach((el) => el.classList.add('is-visible'));
   }
 
-  // Konami Code + Global Escape / Arrow navigation
+  // Command Palette (Ctrl+K / Cmd+K)
+  const cmdPalette = document.getElementById('cmdPalette');
+  const cmdInput = document.getElementById('cmdInput');
+  const cmdList = document.getElementById('cmdList');
+  let cmdSelectedIdx = 0;
+
+  function buildCommandItems() {
+    const isEn = currentLang === 'en';
+    const items = [
+      { title: isEn ? 'Sim: Casio F-91W Spider-Man' : 'Simulatore: Casio F-91W Spider-Man', tag: 'Casio Live', run: () => { document.getElementById('casioSimulator')?.scrollIntoView({ behavior: 'smooth' }); document.querySelector('[data-casio-theme="spiderman"]')?.click(); } },
+      { title: isEn ? 'Sim: Casio F-91W Zelda' : 'Simulatore: Casio F-91W Zelda', tag: 'Casio Live', run: () => { document.getElementById('casioSimulator')?.scrollIntoView({ behavior: 'smooth' }); document.querySelector('[data-casio-theme="zelda"]')?.click(); } },
+      { title: isEn ? 'Sim: Casio Cyber Gold' : 'Simulatore: Casio Cyber Gold', tag: 'Casio Live', run: () => { document.getElementById('casioSimulator')?.scrollIntoView({ behavior: 'smooth' }); document.querySelector('[data-casio-theme="cyber-gold"]')?.click(); } },
+      { title: isEn ? '3D Flip Card: Spec Sheet' : 'Scheda 3D 180°: Spec Sheet', tag: 'Workbench 3D', run: () => { document.getElementById('workbench')?.scrollIntoView({ behavior: 'smooth' }); setHoloFlipped(true); } },
+      { title: isEn ? 'Sandbox 2D — Casio F-91W' : 'Sandbox 2D — Casio F-91W', tag: 'Sandbox', run: () => window.open(`${CONFIGURATOR_BASE}/orologi/casio-f91w`, '_blank', 'noopener') },
+      { title: isEn ? 'Sandbox 2D — Casio A158W' : 'Sandbox 2D — Casio A158W', tag: 'Sandbox', run: () => window.open(`${CONFIGURATOR_BASE}/orologi/casio-a158w`, '_blank', 'noopener') },
+      { title: isEn ? 'Sandbox 2D — Game Boy Advance SP' : 'Sandbox 2D — Game Boy Advance SP', tag: 'Sandbox', run: () => window.open(`${CONFIGURATOR_BASE}/console/gba-sp`, '_blank', 'noopener') },
+      { title: isEn ? 'Full Archive Gallery (76 projects)' : 'Galleria Archivio Completa (76 progetti)', tag: 'Galleria', run: () => window.open('https://retroavia.github.io/Galleria/', '_blank', 'noopener') },
+      { title: 'The Dark Chronicles (v4.2.0)', tag: 'Gioco', run: () => window.open('https://thedarkchronicles.vercel.app/', '_blank', 'noopener') },
+      { title: isEn ? 'Switch Language: Italiano / English' : 'Cambia Lingua: English / Italiano', tag: 'IT / EN', run: () => applyLanguage(currentLang === 'it' ? 'en' : 'it') },
+      ...GALLERY_DATA.map((g, idx) => ({
+        title: isEn ? g.capEn : g.capIt,
+        tag: `#${String(idx + 1).padStart(2, '0')}`,
+        run: () => openLightbox(idx),
+      })),
+    ];
+    return items;
+  }
+
+  let filteredCmds = [];
+  function renderCommandList(query = '') {
+    if (!cmdList) return;
+    const q = query.trim().toLowerCase();
+    const all = buildCommandItems();
+    filteredCmds = q ? all.filter((i) => i.title.toLowerCase().includes(q) || i.tag.toLowerCase().includes(q)) : all.slice(0, 10);
+    cmdSelectedIdx = Math.min(cmdSelectedIdx, Math.max(0, filteredCmds.length - 1));
+    cmdList.innerHTML = '';
+    filteredCmds.forEach((item, idx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = `cmd-item${idx === cmdSelectedIdx ? ' is-selected' : ''}`;
+      btn.setAttribute('role', 'option');
+      btn.innerHTML = `<span class="cmd-item-title"></span><span class="cmd-item-tag"></span>`;
+      btn.querySelector('.cmd-item-title').textContent = item.title;
+      btn.querySelector('.cmd-item-tag').textContent = item.tag;
+      btn.addEventListener('click', () => {
+        closeCmdPalette();
+        item.run();
+      });
+      cmdList.appendChild(btn);
+    });
+  }
+
+  function openCmdPalette() {
+    if (!cmdPalette) return;
+    unlockPassport('cmd');
+    cmdPalette.removeAttribute('hidden');
+    if (cmdInput) { cmdInput.value = ''; cmdInput.focus(); }
+    cmdSelectedIdx = 0;
+    renderCommandList('');
+  }
+
+  function closeCmdPalette() {
+    cmdPalette?.setAttribute('hidden', '');
+  }
+
+  document.getElementById('cmdOpenBtn')?.addEventListener('click', openCmdPalette);
+  document.getElementById('cmdCloseBtn')?.addEventListener('click', closeCmdPalette);
+  cmdPalette?.addEventListener('click', (e) => {
+    if (e.target === cmdPalette) closeCmdPalette();
+  });
+  cmdInput?.addEventListener('input', () => {
+    cmdSelectedIdx = 0;
+    renderCommandList(cmdInput.value);
+  });
+
+  // Konami Code + Global Escape / Arrow / Ctrl+K navigation
   const KONAMI = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'KeyB', 'KeyA'];
   const keyBuffer = [];
 
   document.addEventListener('keydown', (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      if (cmdPalette && !cmdPalette.hasAttribute('hidden')) closeCmdPalette();
+      else openCmdPalette();
+      return;
+    }
+
+    if (cmdPalette && !cmdPalette.hasAttribute('hidden')) {
+      if (e.key === 'Escape') { closeCmdPalette(); return; }
+      if (e.key === 'ArrowDown' && filteredCmds.length) {
+        e.preventDefault();
+        cmdSelectedIdx = (cmdSelectedIdx + 1) % filteredCmds.length;
+        renderCommandList(cmdInput?.value || '');
+        return;
+      }
+      if (e.key === 'ArrowUp' && filteredCmds.length) {
+        e.preventDefault();
+        cmdSelectedIdx = (cmdSelectedIdx - 1 + filteredCmds.length) % filteredCmds.length;
+        renderCommandList(cmdInput?.value || '');
+        return;
+      }
+      if (e.key === 'Enter' && filteredCmds[cmdSelectedIdx]) {
+        e.preventDefault();
+        const chosen = filteredCmds[cmdSelectedIdx];
+        closeCmdPalette();
+        chosen.run();
+        return;
+      }
+    }
+
     if (e.key === 'Escape') {
       if (activeLightboxIndex !== null) closeLightbox();
       if (konamiModal && !konamiModal.hasAttribute('hidden')) konamiModal.setAttribute('hidden', '');
