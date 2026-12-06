@@ -234,7 +234,7 @@
       faqEyebrow: 'Domande frequenti',
       faqTitle: 'Tutto spiegato in trasparenza',
       faqQ1: 'RetroAvia è un negozio online o un progetto personale?',
-      faqA1: 'RetroAvia è il mio portfolio hobbistico e creativo dedicato a Casio custom, Game Boy e stampa 3D. Non è un e-commerce commerciale né un’attività con P.IVA: non c’è alcun carrello né checkout, e alcuni pezzi della mia raccolta appaiono solo occasionalmente come cessioni tra privati.',
+      faqA1: 'RetroAvia è il mio portfolio hobbistico e creativo dedicato a Casio custom, Game Boy e stampa 3D: non c’è alcun carrello né checkout sul sito, e alcuni pezzi della mia raccolta appaiono solo occasionalmente come scambi o cessioni tra privati.',
       faqQ2: 'Quanto tempo richiede una creazione nel tempo libero?',
       faqA2: 'Essendo una passione coltivata al di fuori degli impegni quotidiani, servono indicativamente circa 1 settimana per un quadrante Casio e 4–5 settimane per un restauro completo Game Boy.',
       faqQ3: 'Il Sandbox 2D online ha qualche costo o vincolo?',
@@ -932,7 +932,7 @@
     try {
       const u = new URL(rawUrl);
       if (u.origin === CONFIGURATOR_BASE) {
-        if (u.pathname === '/' || u.pathname === '/orologi' || u.pathname === '/orologi/') {
+        if (u.pathname === '/orologi' || u.pathname === '/orologi/') {
           u.pathname = '/orologi/casio-f91w';
         } else if (u.pathname === '/console' || u.pathname === '/console/') {
           u.pathname = '/console/gba-sp';
@@ -941,7 +941,7 @@
       u.searchParams.delete('embed');
       return u.toString();
     } catch {
-      return `${CONFIGURATOR_BASE}/orologi/casio-f91w`;
+      return `${CONFIGURATOR_BASE}/`;
     }
   }
 
@@ -955,7 +955,10 @@
     if (studioExternalLink) studioExternalLink.href = cleanUrl;
     document.querySelectorAll('.studio-tab').forEach((tab) => {
       const target = tab.getAttribute('data-studio-target') || '';
-      const active = cleanUrl.startsWith(target);
+      const active =
+        target === `${CONFIGURATOR_BASE}/`
+          ? cleanUrl === `${CONFIGURATOR_BASE}/` || cleanUrl === CONFIGURATOR_BASE
+          : cleanUrl.startsWith(target);
       tab.classList.toggle('is-active', active);
     });
 
@@ -1022,6 +1025,7 @@
     const isEn = currentLang === 'en';
     const items = [
       { title: isEn ? 'Jump: Creations & Gallery' : 'Vai a: Creazioni & Galleria', tag: 'Sezione', run: () => document.getElementById('gallery')?.scrollIntoView({ behavior: 'smooth' }) },
+      { title: isEn ? 'Studio — Home Lab (All models)' : 'Studio — Home Lab (Tutti i modelli)', tag: 'Sandbox', run: () => openStudio(`${CONFIGURATOR_BASE}/`) },
       { title: isEn ? 'Studio — Casio F-91W' : 'Studio — Casio F-91W', tag: 'Sandbox', run: () => openStudio(`${CONFIGURATOR_BASE}/orologi/casio-f91w`) },
       { title: isEn ? 'Studio — Casio A158W' : 'Studio — Casio A158W', tag: 'Sandbox', run: () => openStudio(`${CONFIGURATOR_BASE}/orologi/casio-a158w`) },
       { title: isEn ? 'Studio — Game Boy Advance SP' : 'Studio — Game Boy Advance SP', tag: 'Sandbox', run: () => openStudio(`${CONFIGURATOR_BASE}/console/gba-sp`) },
