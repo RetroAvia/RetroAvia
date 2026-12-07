@@ -2769,3 +2769,303 @@ main > .section:nth-of-type(n + 2) {
       0 14px 30px -12px rgba(0, 0, 0, 0.85);
   }
 }
+
+/* ==========================================================================
+   Dark Chronicles Arcade Visual Card (#gameCard)
+   ========================================================================== */
+.eco-card--game {
+  border-color: rgba(56, 189, 248, 0.42);
+  background:
+    radial-gradient(260px circle at 85% 15%, rgba(56, 189, 248, 0.16), transparent 65%),
+    linear-gradient(155deg, rgba(193, 39, 45, 0.14), rgba(14, 24, 48, 0.55) 55%, var(--surface));
+}
+
+.eco-card--game:hover {
+  border-color: rgba(56, 189, 248, 0.82);
+  box-shadow:
+    inset 0 1px 0 rgba(186, 230, 253, 0.3),
+    0 32px 64px -14px rgba(0, 0, 0, 0.96),
+    0 0 34px -6px rgba(56, 189, 248, 0.35),
+    0 0 24px -8px rgba(217, 45, 52, 0.32);
+}
+
+.eco-game-banner {
+  position: relative;
+  margin: -0.35rem 0 0.95rem;
+  border-radius: 0.9rem;
+  overflow: hidden;
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  background: #070b18;
+  aspect-ratio: 21 / 9;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.08),
+    0 10px 24px -10px rgba(0, 0, 0, 0.85);
+}
+
+.eco-game-banner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  image-rendering: pixelated;
+  display: block;
+  transition: transform 0.55s var(--ease-fluid);
+}
+
+.eco-card--game:hover .eco-game-banner img {
+  transform: scale(1.04);
+}
+
+.eco-game-banner::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 0) 0px,
+      rgba(0, 0, 0, 0) 2px,
+      rgba(0, 0, 0, 0.18) 3px
+    ),
+    linear-gradient(to top, rgba(7, 11, 24, 0.72) 0%, transparent 45%);
+  pointer-events: none;
+}
+
+.eco-game-badge {
+  position: absolute;
+  left: 0.65rem;
+  bottom: 0.55rem;
+  z-index: 2;
+  padding: 0.22rem 0.6rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(56, 189, 248, 0.65);
+  background: rgba(7, 14, 30, 0.88);
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #7dd3fc;
+}
+
+.eco-game-specs {
+  margin-top: 0.75rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.eco-game-chip {
+  padding: 0.22rem 0.55rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  background: rgba(56, 189, 248, 0.08);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: #bae6fd;
+}
+
+.eco-card--game .eco-link {
+  color: #7dd3fc;
+}
+
+/* Mobile-only helpers (hidden on desktop >= 769px) */
+.mobile-swipe-hint,
+.contest-toggle-btn,
+.gallery-expand-mobile,
+.mobile-dock {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .mobile-swipe-hint {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.38rem;
+    margin-top: 1.15rem;
+    padding: 0.28rem 0.75rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid rgba(232, 176, 75, 0.28);
+    background: rgba(232, 176, 75, 0.08);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--accent);
+  }
+
+  /* Horizontal snap carousels for Creations & Ecosystem to avoid endless vertical scroll */
+  .lines-grid,
+  .ecosystem-grid {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    gap: 0.9rem;
+    margin-top: 1rem;
+    padding-bottom: 0.65rem;
+    scrollbar-width: none;
+  }
+
+  .lines-grid::-webkit-scrollbar,
+  .ecosystem-grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .lines-grid .line-card,
+  .ecosystem-grid .eco-card {
+    flex: 0 0 85%;
+    min-width: 0;
+    scroll-snap-align: start;
+    padding: 1.3rem;
+  }
+
+  /* Compact 2x2 grid for Process steps & stats on mobile */
+  .steps-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+    margin-top: 1.75rem;
+  }
+
+  .step-card {
+    padding: 1.1rem 0.8rem;
+  }
+
+  .step-desc {
+    font-size: 0.78rem;
+    line-height: 1.4;
+  }
+
+  .stats-grid {
+    gap: 0.75rem;
+    margin-top: 1.25rem;
+  }
+
+  .stat-card {
+    padding: 1rem 0.9rem;
+  }
+
+  .stat-value {
+    font-size: 1.4rem;
+  }
+
+  /* Contest card mobile overlap & collapsible form fix */
+  .contest-card .hub-card-head {
+    flex-wrap: wrap;
+    row-gap: 0.6rem;
+    gap: 0.55rem;
+  }
+
+  .contest-head-left {
+    min-width: 0;
+    flex: 1 1 100%;
+  }
+
+  .contest-card .eco-pill {
+    max-width: 100%;
+    white-space: normal;
+    line-height: 1.3;
+    font-size: 0.68rem;
+  }
+
+  .contest-toggle-btn {
+    display: inline-flex;
+    width: 100%;
+    justify-content: center;
+  }
+
+  .contest-collapsible {
+    display: none;
+  }
+
+  .contest-collapsible.is-open {
+    display: block;
+    margin-top: 0.35rem;
+    animation: hubFadeIn 0.24s ease;
+  }
+
+  .contest-input,
+  .contest-textarea {
+    font-size: 1rem;
+  }
+
+  /* Gallery 6-card initial mobile fold */
+  .gallery-grid.is-collapsed-mobile[data-active-filter="all"] .gallery-card:nth-child(n + 7) {
+    display: none;
+  }
+
+  .gallery-more {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.75rem;
+  }
+
+  .gallery-expand-mobile:not([hidden]) {
+    display: inline-flex;
+    justify-content: center;
+  }
+
+  .gallery-more .btn {
+    justify-content: center;
+  }
+
+  /* Sticky 5-button Bottom Quick Dock + bottom safe clearance */
+  .site-footer {
+    padding-bottom: calc(5.5rem + env(safe-area-inset-bottom));
+  }
+
+  .passport-widget {
+    bottom: calc(4.85rem + env(safe-area-inset-bottom));
+  }
+
+  .scroll-top {
+    bottom: calc(4.85rem + env(safe-area-inset-bottom));
+  }
+
+  .toast {
+    bottom: calc(5rem + env(safe-area-inset-bottom));
+  }
+
+  .mobile-dock {
+    position: fixed;
+    left: 0.65rem;
+    right: 0.65rem;
+    bottom: calc(0.55rem + env(safe-area-inset-bottom));
+    z-index: 98;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0.2rem;
+    padding: 0.35rem 0.3rem;
+    border-radius: 1.25rem;
+    border: 1px solid rgba(232, 176, 75, 0.34);
+    box-shadow: 0 18px 42px rgba(0, 0, 0, 0.85);
+  }
+
+  .mobile-dock-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.18rem;
+    padding: 0.35rem 0.15rem;
+    border-radius: 0.9rem;
+    color: var(--ink-muted);
+    font-size: 0.66rem;
+    font-weight: 700;
+    line-height: 1;
+    transition: color 0.18s ease, background-color 0.18s ease;
+  }
+
+  .mobile-dock-item svg {
+    width: 1.05rem;
+    height: 1.05rem;
+  }
+
+  .mobile-dock-item--game {
+    color: #7dd3fc;
+  }
+
+  .mobile-dock-item:active {
+    background: rgba(232, 176, 75, 0.14);
+    color: var(--ink);
+  }
+}

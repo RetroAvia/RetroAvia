@@ -62,7 +62,7 @@
       href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="./styles.css?v=8" />
+    <link rel="stylesheet" href="./styles.css?v=9" />
   </head>
   <body>
     <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
@@ -289,6 +289,11 @@
             </p>
           </div>
 
+          <div class="mobile-swipe-hint" aria-hidden="true">
+            <span data-i18n="swipeHintLines">Scorri le 3 anime</span>
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </div>
+
           <div class="lines-grid">
             <!-- Casio -->
             <article class="line-card reveal" data-tilt>
@@ -404,8 +409,13 @@
             </p>
           </div>
 
+          <div class="mobile-swipe-hint" aria-hidden="true">
+            <span data-i18n="swipeHintEco">Scorri gli strumenti</span>
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </div>
+
           <div class="ecosystem-grid">
-            <div class="eco-card eco-card--featured reveal" data-tilt>
+            <div class="eco-card eco-card--featured reveal" id="sandboxCard" data-tilt>
               <div>
                 <div class="eco-head">
                   <div class="eco-icon" aria-hidden="true">
@@ -434,12 +444,27 @@
               </a>
             </div>
 
-            <div class="eco-card reveal" data-tilt>
+            <div class="eco-card eco-card--game reveal" id="gameCard" data-tilt>
               <div>
+                <div class="eco-game-banner">
+                  <img
+                    src="./assets/dark-chronicles-banner.webp"
+                    alt="The Dark Chronicles pixel-art sci-fi platformer con eroe a jetpack, cristalli e portale"
+                    width="840"
+                    height="380"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <span class="eco-game-badge" data-i18n="ecoGameBadge">ARCADE PLATFORMER · GRATIS</span>
+                </div>
                 <div class="eco-head">
                   <div class="eco-icon" aria-hidden="true">
                     <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                      <polygon points="6 3 20 12 6 21 6 3" />
+                      <line x1="6" x2="10" y1="12" y2="12" />
+                      <line x1="8" x2="8" y1="10" y2="14" />
+                      <line x1="15" x2="15.01" y1="13" y2="13" />
+                      <line x1="18" x2="18.01" y1="11" y2="11" />
+                      <rect width="20" height="12" x="2" y="6" rx="2" />
                     </svg>
                   </div>
                   <span class="eco-pill" data-i18n="ecoGamePill">v4.2 · 8 Dimensioni</span>
@@ -448,6 +473,12 @@
                 <p class="eco-desc" data-i18n="ecoGameDesc">
                   Otto dimensioni, 4 boss, colonna sonora chiptune e classifica settimanale live: gioca gratis dal browser e sblocca codici bonus community.
                 </p>
+                <div class="eco-game-specs">
+                  <span class="eco-game-chip" data-i18n="ecoGameFeat1">8 Dimensioni</span>
+                  <span class="eco-game-chip" data-i18n="ecoGameFeat2">4 Boss</span>
+                  <span class="eco-game-chip" data-i18n="ecoGameFeat3">Audio 8-bit</span>
+                  <span class="eco-game-chip" data-i18n="ecoGameFeat4">Classifica Live</span>
+                </div>
               </div>
               <a href="https://thedarkchronicles.vercel.app/" target="_blank" rel="noopener noreferrer" class="eco-link">
                 <span data-i18n="ecoGameCta">Gioca ora</span>
@@ -627,7 +658,13 @@
               </p>
             </div>
 
-            <form class="contest-form" id="contestForm">
+            <button type="button" class="btn btn-secondary btn-sm contest-toggle-btn" id="contestToggleBtn" aria-expanded="false" aria-controls="contestCollapsible">
+              <span>Partecipa alla Sfida (Apri modulo)</span>
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+
+            <div class="contest-collapsible" id="contestCollapsible">
+              <form class="contest-form" id="contestForm">
               <div class="contest-grid-fields">
                 <label class="contest-field">
                   <span data-i18n="contestLblNick">Il tuo nome o nickname *</span>
@@ -669,7 +706,8 @@
                 </button>
                 <span class="contest-feedback" id="contestFeedback" role="status" aria-live="polite"></span>
               </div>
-            </form>
+              </form>
+            </div>
           </div>
         </div>
       </section>
@@ -700,7 +738,7 @@
             </div>
           </div>
 
-          <div class="gallery-grid" id="galleryGrid">
+          <div class="gallery-grid is-collapsed-mobile" id="galleryGrid" data-active-filter="all">
             <button type="button" class="gallery-card reveal" data-tilt data-category="casio" data-lightbox-index="0">
               <img src="./assets/gallery/casio-f91w-spiderman-watch.webp" alt="Casio A158W personalizzato con display a tema Spider-Man" width="400" height="500" loading="lazy" decoding="async" />
               <span class="gallery-expand glass-surface" aria-hidden="true">
@@ -799,6 +837,12 @@
           </div>
 
           <div class="gallery-more reveal">
+            <button type="button" class="btn btn-secondary gallery-expand-mobile" id="galleryExpandMobileBtn">
+              <span data-i18n="galleryExpandMobile">Mostra altre 6 foto</span>
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </button>
             <a href="https://retroavia.github.io/Galleria/" data-studio-url="https://retroavia.github.io/Galleria/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
               <span data-i18n="galleryAllCta">Esplora tutta la Galleria (76 progetti)</span>
               <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1194,6 +1238,30 @@
       </div>
     </div>
 
+    <!-- Sticky Mobile Quick Navigation Dock -->
+    <nav class="mobile-dock glass-surface" id="mobileDock" aria-label="Navigazione rapida mobile">
+      <a href="#top" data-dock-target="top" class="mobile-dock-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+        <span data-i18n="dockHome">Top</span>
+      </a>
+      <a href="#tools" data-dock-target="sandboxCard" class="mobile-dock-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" x2="20" y1="12" y2="12"/><circle cx="9" cy="12" r="2.2"/><path d="M4 6h16"/><path d="M4 18h16"/></svg>
+        <span data-i18n="dockSandbox">Sandbox</span>
+      </a>
+      <a href="#gameCard" data-dock-target="gameCard" class="mobile-dock-item mobile-dock-item--game">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="6" x2="10" y1="12" y2="12"/><line x1="8" x2="8" y1="10" y2="14"/><rect width="20" height="12" x="2" y="6" rx="2"/></svg>
+        <span data-i18n="dockGame">Gioco</span>
+      </a>
+      <a href="#lab-hub" data-dock-target="lab-hub" class="mobile-dock-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+        <span data-i18n="dockVote">Vota</span>
+      </a>
+      <a href="#gallery" data-dock-target="gallery" class="mobile-dock-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+        <span data-i18n="dockGallery">Galleria</span>
+      </a>
+    </nav>
+
     <!-- Scroll to top & Toast -->
     <button type="button" class="scroll-top glass-surface" id="scrollTop" aria-label="Torna in cima">
       <svg class="scroll-ring" viewBox="0 0 44 44" aria-hidden="true">
@@ -1204,6 +1272,6 @@
     </button>
     <div class="toast glass-surface" id="toast" role="status" aria-live="polite"></div>
 
-    <script src="./app.js?v=8" defer></script>
+    <script src="./app.js?v=9" defer></script>
   </body>
 </html>

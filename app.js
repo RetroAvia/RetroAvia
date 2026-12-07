@@ -279,6 +279,21 @@
       contestAgreeText: 'Confermo che l’idea è una proposta creativa gratuita senza alcun costo o vincolo commerciale.',
       contestSubmitCta: 'Invia proposta alla Sfida Creativa',
       contestSentToast: 'Proposta inviata alla Sfida Creativa! In bocca al lupo!',
+      contestToggleOpen: 'Partecipa alla Sfida (Apri modulo)',
+      contestToggleClose: 'Nascondi modulo',
+      swipeHintLines: 'Scorri le 3 anime',
+      swipeHintEco: 'Scorri gli strumenti',
+      ecoGameBadge: 'ARCADE PLATFORMER · GRATIS',
+      ecoGameFeat1: '8 Dimensioni',
+      ecoGameFeat2: '4 Boss',
+      ecoGameFeat3: 'Audio 8-bit',
+      ecoGameFeat4: 'Classifica Live',
+      galleryExpandMobile: 'Mostra altre 6 foto',
+      dockHome: 'Top',
+      dockSandbox: 'Sandbox',
+      dockGame: 'Gioco',
+      dockVote: 'Vota',
+      dockGallery: 'Galleria',
       supportBadge: 'Supporto Volontario · Progetto Hobbistico',
       supportTitle: 'Ti è piaciuto il Sandbox gratuito o il gioco?',
       supportDesc:
@@ -479,6 +494,21 @@
       contestAgreeText: 'I confirm this is a free creative submission with no cost or commercial obligation.',
       contestSubmitCta: 'Submit Creative Entry',
       contestSentToast: 'Idea submitted to the Creative Challenge!',
+      contestToggleOpen: 'Join the Challenge (Open form)',
+      contestToggleClose: 'Hide form',
+      swipeHintLines: 'Swipe 3 branches',
+      swipeHintEco: 'Swipe tools',
+      ecoGameBadge: 'ARCADE PLATFORMER · FREE',
+      ecoGameFeat1: '8 Dimensions',
+      ecoGameFeat2: '4 Bosses',
+      ecoGameFeat3: '8-bit Audio',
+      ecoGameFeat4: 'Live Leaderboard',
+      galleryExpandMobile: 'Show 6 more photos',
+      dockHome: 'Top',
+      dockSandbox: 'Sandbox',
+      dockGame: 'Game',
+      dockVote: 'Vote',
+      dockGallery: 'Gallery',
       supportBadge: 'Voluntary Fan Tip · Hobbyist Project',
       supportTitle: 'Enjoyed the free 2D Sandbox or retro game?',
       supportDesc:
@@ -561,6 +591,7 @@
     if (typeof renderFinder === 'function') renderFinder();
     if (typeof renderPoll === 'function') renderPoll();
     if (typeof renderContest === 'function') renderContest();
+    if (typeof syncContestToggleText === 'function') syncContestToggleText();
     if (activeLightboxIndex !== null) {
       renderLightbox(activeLightboxIndex);
     }
@@ -866,11 +897,19 @@
   });
   renderPassport();
 
-  // Gallery filter + Surprise Me Random Picker
+  // Gallery filter + Mobile 6-card collapse + Surprise Me Random Picker
+  const galleryGridEl = document.getElementById('galleryGrid');
+  const galleryExpandMobileBtn = document.getElementById('galleryExpandMobileBtn');
+
   document.querySelectorAll('.filter-pill').forEach((btn) => {
     btn.addEventListener('click', () => {
       unlockPassport('filter');
       const filter = btn.getAttribute('data-filter') || 'all';
+      if (galleryGridEl) galleryGridEl.setAttribute('data-active-filter', filter);
+      if (galleryExpandMobileBtn) {
+        const expanded = galleryGridEl && !galleryGridEl.classList.contains('is-collapsed-mobile');
+        galleryExpandMobileBtn.hidden = filter !== 'all' || expanded;
+      }
       document.querySelectorAll('.filter-pill').forEach((b) => b.classList.toggle('is-active', b === btn));
       document.querySelectorAll('.gallery-card').forEach((card) => {
         const cat = card.getAttribute('data-category');
@@ -878,6 +917,13 @@
       });
     });
   });
+
+  if (galleryExpandMobileBtn && galleryGridEl) {
+    galleryExpandMobileBtn.addEventListener('click', () => {
+      galleryGridEl.classList.remove('is-collapsed-mobile');
+      galleryExpandMobileBtn.hidden = true;
+    });
+  }
 
   document.getElementById('randomWorkBtn')?.addEventListener('click', () => {
     unlockPassport('random');
@@ -1676,6 +1722,41 @@
       }
     } finally {
       if (btn) btn.disabled = false;
+    }
+  });
+
+  // Collapsible Contest Form on Mobile + Sticky Bottom Mobile Dock
+  const contestCollapsible = document.getElementById('contestCollapsible');
+  const contestToggleBtn = document.getElementById('contestToggleBtn');
+  function syncContestToggleText() {
+    if (!contestToggleBtn || !contestCollapsible) return;
+    const isOpen = contestCollapsible.classList.contains('is-open');
+    const dict = I18N[currentLang] || I18N.it;
+    const span = contestToggleBtn.querySelector('span');
+    if (span) span.textContent = isOpen ? dict.contestToggleClose : dict.contestToggleOpen;
+    contestToggleBtn.setAttribute('aria-expanded', String(isOpen));
+  }
+  if (contestToggleBtn && contestCollapsible) {
+    contestToggleBtn.addEventListener('click', () => {
+      contestCollapsible.classList.toggle('is-open');
+      syncContestToggleText();
+    });
+    syncContestToggleText();
+  }
+
+  document.getElementById('mobileDock')?.addEventListener('click', (e) => {
+    const link = e.target.closest('a[data-dock-target]');
+    if (!link) return;
+    const targetId = link.getAttribute('data-dock-target');
+    if (targetId === 'top') {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+    const target = document.getElementById(targetId);
+    if (target) {
+      e.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth', block: 'center', inline: 'center' });
     }
   });
 
