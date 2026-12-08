@@ -306,6 +306,16 @@
       champReviewBracket: 'Rivedi il Tabellone',
       champHideBracket: 'Nascondi Tabellone',
       runnerUpBadge: '2° Classificato · Finalista',
+      storyBtnCta: 'Storia IG 9:16',
+      storySavedToast: 'Card Storia 9:16 pronta per Instagram!',
+      hofEyebrow: 'Albo d’Oro Ufficiale',
+      hofTitle: 'Campioni RetroAvia Cup',
+      reelsEyebrow: 'Dal Profilo @retroavia_',
+      reelsTitle: 'Ultimi Reel dal Banco',
+      reelsAllCta: 'Tutti i Reel',
+      wbLivePill: 'AL BANCO ORA',
+      lbTitle: 'Top 3 Settimanale · Dim. 1',
+      lbEmpty: 'Classifica settimanale aperta — Segna il primo record!',
       swipeHintLines: 'Scorri le 3 anime',
       swipeHintEco: 'Scorri gli strumenti',
       ecoGameBadge: 'ARCADE PLATFORMER · GRATIS',
@@ -545,6 +555,16 @@
       champReviewBracket: 'Review Bracket',
       champHideBracket: 'Hide Bracket',
       runnerUpBadge: '2nd Place · Finalist',
+      storyBtnCta: 'IG Story 9:16',
+      storySavedToast: '9:16 Story card ready for Instagram!',
+      hofEyebrow: 'Official Archive',
+      hofTitle: 'RetroAvia Cup Champions',
+      reelsEyebrow: 'From @retroavia_',
+      reelsTitle: 'Latest Reels from the Bench',
+      reelsAllCta: 'All Reels',
+      wbLivePill: 'ON THE BENCH NOW',
+      lbTitle: 'Weekly Top 3 · Dim. 1',
+      lbEmpty: 'Weekly board open — Set the first record!',
       swipeHintLines: 'Swipe 3 branches',
       swipeHintEco: 'Swipe tools',
       ecoGameBadge: 'ARCADE PLATFORMER · FREE',
@@ -638,8 +658,12 @@
     const cmdInputEl = document.getElementById('cmdInput');
     if (cmdInputEl && dict.cmdPlaceholder) cmdInputEl.placeholder = dict.cmdPlaceholder;
     if (typeof renderFinder === 'function') renderFinder();
+    if (typeof renderWorkbench === 'function') renderWorkbench();
     if (typeof renderPoll === 'function') renderPoll();
     if (typeof renderContest === 'function') renderContest();
+    if (typeof renderHallOfFame === 'function') renderHallOfFame();
+    if (typeof renderReelsStrip === 'function') renderReelsStrip();
+    if (typeof renderTdcLeaderboard === 'function') renderTdcLeaderboard();
     if (typeof syncContestToggleText === 'function') syncContestToggleText();
     if (activeLightboxIndex !== null) {
       renderLightbox(activeLightboxIndex);
@@ -781,6 +805,10 @@
       let raf = 0;
       let lastEv = null;
       card.addEventListener('pointermove', (e) => {
+        if (e.target && e.target.closest('input, textarea, select, form')) {
+          card.style.transform = '';
+          return;
+        }
         lastEv = e;
         if (raf) return;
         raf = requestAnimationFrame(() => {
@@ -807,6 +835,10 @@
       let raf = 0;
       let lastEv = null;
       card.addEventListener('pointermove', (e) => {
+        if (e.target && e.target.closest('input, textarea, select, form')) {
+          card.style.transform = '';
+          return;
+        }
         lastEv = e;
         if (raf) return;
         raf = requestAnimationFrame(() => {
@@ -1756,12 +1788,22 @@
     },
     contest: null,
     tournament: null,
+    hall_of_fame: [],
+    workbench: null,
+    reels: [
+      { title_it: 'Casio A158W Spider-Man Mod', title_en: 'Casio A158W Spider-Man Mod', tag_label: 'Casio Mod', cover_url: './assets/gallery/casio-f91w-spiderman-watch.webp', reel_url: 'https://www.instagram.com/retroavia_/reels/' },
+      { title_it: 'GBA SP IPS Mega Charizard X', title_en: 'GBA SP IPS Mega Charizard X', tag_label: 'Game Boy', cover_url: './assets/gallery/gba-sp-mega-charizard-x.webp', reel_url: 'https://www.instagram.com/retroavia_/reels/' },
+      { title_it: 'Box 3D Su Misura Multicolore', title_en: 'Custom Multicolor 3D Box', tag_label: 'Stampa 3D', cover_url: './assets/gallery/box-3d-spiderman.webp', reel_url: 'https://www.instagram.com/retroavia_/reels/' },
+      { title_it: 'Casio F-91W The Legend of Zelda', title_en: 'Casio F-91W The Legend of Zelda', tag_label: 'Casio Mod', cover_url: './assets/gallery/casio-zelda.webp', reel_url: 'https://www.instagram.com/retroavia_/reels/' },
+    ],
   };
   let isVotingBusy = false;
   let isTourneyVotingBusy = false;
   let activeTourneyTab = 'duels';
   let championConfettiTriggered = false;
-  let pendingContestUpload = null; // { blob, ext, previewUrl, name, sizeLabel }
+  let pendingContestUpload = null;
+  let countdownTimerId = null;
+  let tdcLeaderboardCache = null;
 
   function renderPoll() {
     const listEl = document.getElementById('pollList');
@@ -2010,7 +2052,13 @@
           <article class="tourney-duel-card">
             <div class="tourney-duel-head">
               <span class="tourney-duel-title">${escapeHtml(getRoundLabel(currentRound, totalRounds, isEn))} · ${isEn ? 'Match' : 'Sfida'} ${idx + 1}</span>
-              <span class="eco-pill">${Number(m.votes_a || 0) + Number(m.votes_b || 0)} ${isEn ? 'votes' : 'voti'}</span>
+              <div class="tourney-duel-actions">
+                <span class="eco-pill">${Number(m.votes_a || 0) + Number(m.votes_b || 0)} ${isEn ? 'votes' : 'voti'}</span>
+                <button type="button" class="btn btn-secondary btn-sm tourney-story-btn" data-match-id="${escapeHtml(m.id)}">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="12" height="20" x="6" y="2" rx="2"/><path d="M12 18h.01"/></svg>
+                  <span>${escapeHtml(I18N[currentLang].storyBtnCta)}</span>
+                </button>
+              </div>
             </div>
             <div class="tourney-contenders">
               ${renderFighterCard(m, m.entry_a, 'a', commW, Boolean(t.show_jury_live), isEn)}
@@ -2031,6 +2079,35 @@
         `;
       })
       .join('');
+
+    duelsGridEl.querySelectorAll('.tourney-story-btn').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const mid = btn.getAttribute('data-match-id');
+        const m = activeDuels.find((x) => x.id === mid);
+        if (!m || !window.RetroAviaStoryCard) return;
+        btn.disabled = true;
+        try {
+          const cdEl = document.getElementById('tourneyCountdownPill');
+          await window.RetroAviaStoryCard.downloadMatchStory({
+            roundLabel: getRoundLabel(currentRound, totalRounds, isEn),
+            title: `${m.entry_a?.theme_title || ''} vs ${m.entry_b?.theme_title || ''}`,
+            entryA: m.entry_a,
+            entryB: m.entry_b,
+            commPctA: m.comm_pct_a,
+            commPctB: m.comm_pct_b,
+            votesA: m.votes_a,
+            votesB: m.votes_b,
+            scoreA: m.score_a,
+            scoreB: m.score_b,
+            communityWeight: commW,
+            countdownText: cdEl && !cdEl.hidden ? cdEl.textContent : '',
+          });
+          showToast(I18N[currentLang].storySavedToast);
+        } finally {
+          btn.disabled = false;
+        }
+      });
+    });
 
     duelsGridEl.querySelectorAll('.tourney-vote-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -2205,8 +2282,241 @@
 
     if (status === 'tournament' && hubState.tournament) {
       renderTournamentView(c, hubState.tournament, isEn);
-    } else if (status === 'completed' && hubState.tournament) {
-      renderChampionView(hubState.tournament, isEn);
+      startTourneyCountdown(c.round_ends_at || hubState.tournament.round_ends_at, isEn);
+    } else {
+      startTourneyCountdown(null, isEn);
+      if (status === 'completed' && hubState.tournament) {
+        renderChampionView(hubState.tournament, isEn);
+      }
+    }
+  }
+
+  function startTourneyCountdown(isoEnd, isEn) {
+    if (countdownTimerId) {
+      clearInterval(countdownTimerId);
+      countdownTimerId = null;
+    }
+    const pill = document.getElementById('tourneyCountdownPill');
+    if (!pill) return;
+    if (!isoEnd) {
+      pill.hidden = true;
+      return;
+    }
+    const targetMs = new Date(isoEnd).getTime();
+    if (!Number.isFinite(targetMs)) {
+      pill.hidden = true;
+      return;
+    }
+    const tick = () => {
+      const diff = targetMs - Date.now();
+      pill.hidden = false;
+      if (diff <= 0) {
+        pill.textContent = isEn ? 'Round closing shortly' : 'Chiusura round imminente';
+        return;
+      }
+      const totalSec = Math.floor(diff / 1000);
+      const d = Math.floor(totalSec / 86400);
+      const h = Math.floor((totalSec % 86400) / 3600);
+      const m = Math.floor((totalSec % 3600) / 60);
+      const s = totalSec % 60;
+      const parts = d > 0 ? `${d}g ${h}h ${m}m` : `${String(h).padStart(2, '0')}h ${String(m).padStart(2, '0')}m ${String(s).padStart(2, '0')}s`;
+      pill.textContent = isEn ? `Closes in ${parts}` : `Chiude tra ${parts}`;
+    };
+    tick();
+    countdownTimerId = setInterval(tick, 1000);
+  }
+
+  function renderWorkbench() {
+    const card = document.getElementById('workbenchCard');
+    if (!card) return;
+    const wb = hubState.workbench;
+    if (!wb || wb.is_active === false) {
+      card.hidden = true;
+      return;
+    }
+    const isEn = currentLang === 'en';
+    const cat = getCategoryMeta(wb.category || 'casio');
+    const title = (isEn ? wb.title_en : wb.title_it) || wb.title_it;
+    const note = (isEn ? wb.status_note_en : wb.status_note_it) || wb.status_note_it;
+    const eta = (isEn ? wb.eta_text_en : wb.eta_text_it) || wb.eta_text_it;
+    const pct = Math.min(100, Math.max(0, Number(wb.progress_pct ?? 70)));
+    const imgUrl = safeImageUrl(wb.image_url);
+
+    card.hidden = false;
+    card.innerHTML = `
+      ${imgUrl ? `
+        <div class="workbench-media" id="workbenchZoomBox" title="${isEn ? 'Zoom WIP photo' : 'Ingrandisci foto lavori'}">
+          <img src="${escapeHtml(imgUrl)}" alt="${escapeHtml(title)}" loading="lazy" />
+        </div>
+      ` : ''}
+      <div class="workbench-body">
+        <div class="workbench-top">
+          <div class="tourney-duel-actions">
+            <span class="hub-live-beacon"><span class="hub-live-dot" aria-hidden="true"></span><span>${escapeHtml(I18N[currentLang].wbLivePill)}</span></span>
+            <span class="tourney-cat-pill">${cat.svg}<span>${escapeHtml(cat.label)}</span></span>
+          </div>
+          <span class="eco-pill">${escapeHtml(eta)}</span>
+        </div>
+        <h3 class="workbench-title">${escapeHtml(title)}</h3>
+        <p class="workbench-desc">${escapeHtml(note)}</p>
+        <div class="workbench-progress-row">
+          <div class="workbench-progress-bar" aria-hidden="true"><div class="workbench-progress-fill" style="width:${pct}%"></div></div>
+          <span class="workbench-pct">${pct}%</span>
+        </div>
+      </div>
+    `;
+    document.getElementById('workbenchZoomBox')?.addEventListener('click', () => {
+      openCustomLightbox({ src: imgUrl, title, badge: I18N[currentLang].wbLivePill });
+    });
+  }
+
+  function renderHallOfFame() {
+    const sec = document.getElementById('hofSection');
+    const grid = document.getElementById('hofGrid');
+    const countPill = document.getElementById('hofCountPill');
+    if (!sec || !grid) return;
+    const list = Array.isArray(hubState.hall_of_fame) ? hubState.hall_of_fame : [];
+    if (!list.length) {
+      sec.hidden = true;
+      return;
+    }
+    sec.hidden = false;
+    const isEn = currentLang === 'en';
+    if (countPill) {
+      countPill.textContent = isEn ? `${list.length} editions` : `${list.length} ${list.length === 1 ? 'edizione' : 'edizioni'}`;
+    }
+    grid.innerHTML = list
+      .map((h) => {
+        const cat = getCategoryMeta(h.category || 'casio');
+        const cImg = safeImageUrl(h.concept_image_url);
+        const rImg = safeImageUrl(h.real_prototype_image_url);
+        const author = h.instagram ? `${h.nickname} (${h.instagram})` : h.nickname;
+        return `
+          <article class="hof-card">
+            <div class="hof-card-head">
+              <span class="eco-pill">${escapeHtml(h.edition_label)}</span>
+              <span class="tourney-cat-pill">${cat.svg}<span>${escapeHtml(cat.label)}</span></span>
+            </div>
+            <div class="hof-photos">
+              ${cImg ? `
+                <div class="hof-photo-box" data-zoom-src="${escapeHtml(cImg)}" data-zoom-title="${escapeHtml(h.theme_title)}" data-zoom-badge="${escapeHtml(h.edition_label)}">
+                  <img src="${escapeHtml(cImg)}" alt="${escapeHtml(h.theme_title)}" loading="lazy" />
+                  <span class="hof-photo-tag">${rImg ? (isEn ? 'Concept' : 'Concept') : 'RetroAvia Cup'}</span>
+                </div>
+              ` : ''}
+              ${rImg ? `
+                <div class="hof-photo-box" data-zoom-src="${escapeHtml(rImg)}" data-zoom-title="${escapeHtml(h.theme_title)} — Prototipo Reale" data-zoom-badge="${escapeHtml(h.edition_label)}">
+                  <img src="${escapeHtml(rImg)}" alt="${escapeHtml(h.theme_title)} real" loading="lazy" />
+                  <span class="hof-photo-tag">${isEn ? 'Real Build' : 'Prototipo Reale'}</span>
+                </div>
+              ` : ''}
+            </div>
+            <div style="font-weight:800; font-size:0.98rem;">${escapeHtml(h.theme_title)}</div>
+            <div style="font-size:0.78rem; color:var(--accent); font-weight:600;">${isEn ? 'By' : 'Ideato da'} ${escapeHtml(author)}</div>
+            <div style="display:flex; flex-wrap:wrap; gap:0.4rem;">
+              ${h.final_score !== null && h.final_score !== undefined ? `<span class="eco-pill">${isEn ? 'Score' : 'Totale'}: ${Number(h.final_score).toFixed(1)}/100</span>` : ''}
+              ${h.community_pct !== null && h.community_pct !== undefined ? `<span class="eco-pill">Community: ${Number(h.community_pct).toFixed(0)}%</span>` : ''}
+              ${h.jury_score !== null && h.jury_score !== undefined ? `<span class="eco-pill">${isEn ? 'Jury' : 'Giuria'}: ${Number(h.jury_score).toFixed(1)}/10</span>` : ''}
+            </div>
+          </article>
+        `;
+      })
+      .join('');
+
+    grid.querySelectorAll('.hof-photo-box[data-zoom-src]').forEach((box) => {
+      box.addEventListener('click', () => {
+        openCustomLightbox({
+          src: box.getAttribute('data-zoom-src'),
+          title: box.getAttribute('data-zoom-title'),
+          badge: box.getAttribute('data-zoom-badge'),
+        });
+      });
+    });
+  }
+
+  function renderReelsStrip() {
+    const strip = document.getElementById('reelsStrip');
+    const sec = document.getElementById('reelsStripSection');
+    if (!strip || !sec) return;
+    const list = Array.isArray(hubState.reels) ? hubState.reels : [];
+    if (!list.length) {
+      sec.hidden = true;
+      return;
+    }
+    sec.hidden = false;
+    const isEn = currentLang === 'en';
+    strip.innerHTML = list
+      .map((r) => {
+        const img = safeImageUrl(r.cover_url);
+        const href = (typeof r.reel_url === 'string' && r.reel_url.startsWith('https://')) ? r.reel_url : 'https://www.instagram.com/retroavia_/reels/';
+        const title = (isEn ? r.title_en : r.title_it) || r.title_it;
+        return `
+          <a href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer" class="reel-card">
+            ${img ? `<img src="${escapeHtml(img)}" alt="${escapeHtml(title)}" class="reel-cover" loading="lazy" />` : ''}
+            <span class="reel-play-badge" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+            </span>
+            <div class="reel-overlay">
+              <span class="reel-tag">${escapeHtml(r.tag_label || 'RetroAvia')}</span>
+              <span class="reel-title">${escapeHtml(title)}</span>
+            </div>
+          </a>
+        `;
+      })
+      .join('');
+  }
+
+  function renderTdcLeaderboard() {
+    const strip = document.getElementById('tdcLeaderboardStrip');
+    if (!strip) return;
+    const isEn = currentLang === 'en';
+    const entries = tdcLeaderboardCache?.entries || [];
+    if (!entries.length) {
+      strip.innerHTML = `
+        <div class="tdc-lb-head"><span>${escapeHtml(I18N[currentLang].lbTitle)}</span><span>LIVE</span></div>
+        <div style="font-size:0.74rem; color:var(--ink-muted);">${escapeHtml(I18N[currentLang].lbEmpty)}</div>
+      `;
+      return;
+    }
+    strip.innerHTML = `
+      <div class="tdc-lb-head"><span>${escapeHtml(tdcLeaderboardCache.label || I18N[currentLang].lbTitle)}</span><span>TOP 3</span></div>
+      <div class="tdc-lb-list">
+        ${entries.slice(0, 3).map((e, i) => `
+          <div class="tdc-lb-row">
+            <span class="tdc-lb-left">
+              <span class="tdc-lb-rank">#${i + 1}</span>
+              <span class="tdc-lb-name">${escapeHtml(e.name || 'Explorer')}</span>
+            </span>
+            <span class="tdc-lb-time">${Number(e.time || 0).toFixed(1)}s</span>
+          </div>
+        `).join('')}
+      </div>
+    `;
+  }
+
+  async function loadDarkChroniclesTop3() {
+    renderTdcLeaderboard();
+    try {
+      const res = await fetch('https://thedarkchronicles.vercel.app/api/leaderboard?level=1');
+      if (res.ok) {
+        const data = await res.json();
+        if (Array.isArray(data.entries) && data.entries.length > 0) {
+          tdcLeaderboardCache = { label: data.weekLabel || '', entries: data.entries };
+          renderTdcLeaderboard();
+          return;
+        }
+      }
+      const hallRes = await fetch('https://thedarkchronicles.vercel.app/api/leaderboard?hall=1');
+      if (hallRes.ok) {
+        const hData = await hallRes.json();
+        const latest = Array.isArray(hData.weeks) ? hData.weeks[0] : null;
+        if (latest && Array.isArray(latest.champions) && latest.champions.length > 0) {
+          tdcLeaderboardCache = { label: latest.weekStart || '', entries: latest.champions };
+          renderTdcLeaderboard();
+        }
+      }
+    } catch {
+      /* keep graceful empty/open leaderboard state */
     }
   }
 
@@ -2216,8 +2526,14 @@
       if (data.poll) hubState.poll = data.poll;
       hubState.contest = data.contest || null;
       hubState.tournament = data.tournament || null;
+      if (Array.isArray(data.hall_of_fame)) hubState.hall_of_fame = data.hall_of_fame;
+      if (data.workbench) hubState.workbench = data.workbench;
+      if (Array.isArray(data.reels) && data.reels.length) hubState.reels = data.reels;
+      renderWorkbench();
       renderPoll();
       renderContest();
+      renderHallOfFame();
+      renderReelsStrip();
     } catch {
       /* keep graceful defaults when offline */
     }
@@ -2380,6 +2696,7 @@
 
     try {
       const imageUrl = await uploadContestImageBlob(pendingContestUpload.blob, pendingContestUpload.ext);
+      const hpVal = document.getElementById('contestWebsiteHp')?.value || '';
       const data = await rpcCall('retroavia_contest_submit', {
         p_nickname: nickname,
         p_instagram: instagram,
@@ -2388,6 +2705,7 @@
         p_idea_details: ideaDetails,
         p_category: category,
         p_image_url: imageUrl,
+        p_honeypot: hpVal,
       });
       if (hubState.contest) hubState.contest.entries_count = data.entries_count;
       clearPendingUpload();
@@ -2434,6 +2752,34 @@
   });
   document.getElementById('championShareBtn')?.addEventListener('click', () => {
     shareHubAnchor(I18N[currentLang].champShareToast);
+  });
+  document.getElementById('championStoryBtn')?.addEventListener('click', async () => {
+    const t = hubState.tournament;
+    if (!t || !t.champion || !window.RetroAviaStoryCard) return;
+    const btn = document.getElementById('championStoryBtn');
+    if (btn) btn.disabled = true;
+    try {
+      const matches = Array.isArray(t.matches) ? t.matches : [];
+      const finalMatch = matches.find((m) => Number(m.round_number) === Number(t.total_rounds) && !m.is_bye);
+      let finalScore = null;
+      let commPct = null;
+      if (finalMatch) {
+        const isA = finalMatch.entry_a_id === t.champion.id;
+        finalScore = isA ? finalMatch.score_a : finalMatch.score_b;
+        commPct = isA ? finalMatch.comm_pct_a : finalMatch.comm_pct_b;
+      }
+      await window.RetroAviaStoryCard.downloadChampionStory({
+        editionLabel: hubState.contest?.deadline_text || '',
+        champion: t.champion,
+        runnerUp: t.runner_up,
+        finalScore,
+        commPct,
+        juryScore: t.champion.jury_score,
+      });
+      showToast(I18N[currentLang].storySavedToast);
+    } finally {
+      if (btn) btn.disabled = false;
+    }
   });
   document.getElementById('championConfettiBtn')?.addEventListener('click', () => {
     launchConfetti();
@@ -2505,6 +2851,9 @@
   const yearEl = document.getElementById('yearNow');
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
   applyLanguage(currentLang);
+  renderWorkbench();
   renderPoll();
+  renderReelsStrip();
   loadHubState();
+  loadDarkChroniclesTop3();
 })();

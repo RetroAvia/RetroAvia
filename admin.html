@@ -7,7 +7,8 @@
     <meta name="theme-color" content="#080606" />
     <title>RetroAvia Admin — Sondaggi, Immagini &amp; Torneo Community</title>
     <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
-    <link rel="stylesheet" href="./styles.css?v=10" />
+    <link rel="stylesheet" href="./styles.css?v=11" />
+    <script src="./story-card.js?v=11" defer></script>
     <style>
       .admin-shell {
         width: min(100%, 66rem);
@@ -356,6 +357,19 @@
               </label>
             </div>
 
+            <div class="admin-range-box">
+              <div class="admin-range-head">
+                <span>Countdown chiusura Round corrente (opzionale)</span>
+                <div style="display:flex; flex-wrap:wrap; gap:0.35rem;">
+                  <button type="button" class="btn btn-secondary btn-sm cd-preset" data-hours="24">+24h</button>
+                  <button type="button" class="btn btn-secondary btn-sm cd-preset" data-hours="48">+48h</button>
+                  <button type="button" class="btn btn-secondary btn-sm cd-preset" data-hours="72">+72h</button>
+                  <button type="button" class="btn btn-secondary btn-sm cd-preset" data-hours="0">Nessuna</button>
+                </div>
+              </div>
+              <input type="datetime-local" id="cRoundEndsAt" class="contest-input" style="max-width: 22rem;" />
+            </div>
+
             <div class="admin-grid-2">
               <label class="contest-field">
                 <span>Descrizione (IT)</span>
@@ -457,6 +471,105 @@
           <div id="entriesList" class="admin-grid"></div>
         </section>
 
+        <!-- Live Workbench Manager -->
+        <section class="admin-card" id="workbenchAdminCard">
+          <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; margin-bottom: 1rem;">
+            <div>
+              <p class="eyebrow">Widget Live sul Sito</p>
+              <h2 style="font-size: 1.35rem; font-weight: 800;">In Lavorazione al Banco</h2>
+            </div>
+            <label class="admin-switch">
+              <input type="checkbox" id="wbActiveCheck" checked />
+              <span>Mostra widget sul sito</span>
+            </label>
+          </div>
+          <form id="wbForm" class="admin-grid">
+            <div class="admin-grid-2">
+              <label class="contest-field">
+                <span>Titolo Progetto (IT)</span>
+                <input type="text" id="wbTitleIt" class="contest-input" required />
+              </label>
+              <label class="contest-field">
+                <span>Project Title (EN)</span>
+                <input type="text" id="wbTitleEn" class="contest-input" />
+              </label>
+              <label class="contest-field">
+                <span>Categoria</span>
+                <select id="wbCategory" class="contest-input">
+                  <option value="casio">Quadrante Casio</option>
+                  <option value="gameboy">Shell Game Boy</option>
+                  <option value="3d">Stampa 3D</option>
+                  <option value="other">Altro Concept</option>
+                </select>
+              </label>
+              <label class="contest-field">
+                <span>Avanzamento (<strong id="wbPctReadout">75%</strong>)</span>
+                <input type="range" id="wbProgress" min="0" max="100" step="5" value="75" style="accent-color: var(--accent);" />
+              </label>
+              <label class="contest-field">
+                <span>Nota Stato (IT)</span>
+                <input type="text" id="wbNoteIt" class="contest-input" />
+              </label>
+              <label class="contest-field">
+                <span>Status Note (EN)</span>
+                <input type="text" id="wbNoteEn" class="contest-input" />
+              </label>
+              <label class="contest-field">
+                <span>Badge Tempistica (IT)</span>
+                <input type="text" id="wbEtaIt" class="contest-input" />
+              </label>
+              <label class="contest-field">
+                <span>ETA Badge (EN)</span>
+                <input type="text" id="wbEtaEn" class="contest-input" />
+              </label>
+            </div>
+            <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem;">
+              <div class="admin-thumb" id="wbThumbBox"></div>
+              <input type="hidden" id="wbImageUrl" />
+              <input type="file" id="wbFileInput" accept="image/png,image/jpeg,image/webp,image/gif" hidden />
+              <button type="button" id="wbUploadBtn" class="btn btn-secondary btn-sm">Carica Foto WIP</button>
+              <button type="button" id="wbRemoveImgBtn" class="btn btn-secondary btn-sm" hidden>Rimuovi Foto</button>
+            </div>
+            <div style="display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;">
+              <button type="submit" class="btn btn-primary btn-sm">Salva Widget Banco</button>
+              <span id="wbMsg" class="admin-msg"></span>
+            </div>
+          </form>
+        </section>
+
+        <!-- Hall of Fame Manager -->
+        <section class="admin-card" id="hofAdminCard">
+          <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; margin-bottom: 1rem;">
+            <div>
+              <p class="eyebrow">Albo d'Oro Permanente</p>
+              <h2 style="font-size: 1.35rem; font-weight: 800;">Campioni RetroAvia Cup (<span id="hofAdminCount">0</span>)</h2>
+            </div>
+          </div>
+          <p style="font-size: 0.84rem; color: var(--ink-muted); margin-bottom: 0.9rem;">
+            Ogni torneo concluso salva automaticamente qui il vincitore. Puoi caricare la foto del <strong>Prototipo Reale</strong> creato al banco per mostrarla fianco a fianco al concept!
+          </p>
+          <div id="hofAdminList" class="admin-grid"></div>
+          <span id="hofAdminMsg" class="admin-msg" style="display:block; margin-top:0.5rem;"></span>
+        </section>
+
+        <!-- Ultimi Reel Manager -->
+        <section class="admin-card" id="reelsAdminCard">
+          <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; margin-bottom: 1rem;">
+            <div>
+              <p class="eyebrow">Vetrina Video Verticali</p>
+              <h2 style="font-size: 1.35rem; font-weight: 800;">Ultimi Reel 9:16 nella Galleria</h2>
+            </div>
+            <button type="button" id="addReelBtn" class="btn btn-secondary btn-sm">+ Aggiungi Reel</button>
+          </div>
+          <form id="reelsForm" class="admin-grid">
+            <div id="reelsAdminList" class="admin-grid"></div>
+            <div style="display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;">
+              <button type="submit" class="btn btn-primary btn-sm">Salva Strip Reel</button>
+              <span id="reelsMsg" class="admin-msg"></span>
+            </div>
+          </form>
+        </section>
+
         <!-- Security PIN -->
         <section class="admin-card">
           <p class="eyebrow">Sicurezza</p>
@@ -478,6 +591,7 @@
 
         let adminPin = sessionStorage.getItem('retroavia_admin_pin') || '';
         let currentState = null;
+        let customSeedOrder = [];
 
         function escapeHtml(str) {
           return String(str ?? '')
@@ -501,6 +615,21 @@
           el.classList.toggle('is-err', isErr);
         }
 
+        async function cleanupDeletedPaths(paths) {
+          if (!Array.isArray(paths) || !paths.length) return;
+          await Promise.allSettled(
+            paths.map((objPath) =>
+              fetch(`${SUPABASE_URL}/storage/v1/object/retroavia-media/${objPath}`, {
+                method: 'DELETE',
+                headers: {
+                  apikey: SUPABASE_ANON_KEY,
+                  Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
+                },
+              }),
+            ),
+          );
+        }
+
         async function adminAction(action, payload = {}) {
           const res = await fetch(`${SUPABASE_URL}/rest/v1/rpc/retroavia_admin_action`, {
             method: 'POST',
@@ -517,7 +646,33 @@
           });
           const data = await res.json().catch(() => ({}));
           if (!res.ok) throw new Error(data.message || data.error || 'Errore richiesta');
+          if (Array.isArray(data.delete_paths) && data.delete_paths.length) {
+            cleanupDeletedPaths(data.delete_paths);
+          }
           return data;
+        }
+
+        function buildSeedOrder(size) {
+          let order = [0];
+          while (order.length < size) {
+            const nextSize = order.length * 2;
+            order = order.flatMap((s) => [s, nextSize - 1 - s]);
+          }
+          return order;
+        }
+
+        function toLocalInputValue(iso) {
+          if (!iso) return '';
+          const d = new Date(iso);
+          if (Number.isNaN(d.getTime())) return '';
+          const pad = (n) => String(n).padStart(2, '0');
+          return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+        }
+
+        function fromLocalInputValue(val) {
+          if (!val) return '';
+          const d = new Date(val);
+          return Number.isNaN(d.getTime()) ? '' : d.toISOString();
         }
 
         async function compressImageToBlob(file, maxDim = 1200, quality = 0.85) {
@@ -687,27 +842,116 @@
 
           if (status === 'submissions' || status === 'hidden') {
             if (heading) heading.textContent = 'Pronto per trasformare le idee in un Torneo';
-            const rounds = approvedCount >= 2 ? Math.ceil(Math.log2(Math.min(32, approvedCount))) : 0;
+            const allEntries = Array.isArray(data.entries) ? data.entries : [];
+            const approved = allEntries.filter((e) => e.is_approved !== false);
+            const approvedMap = new Map(approved.map((e) => [e.id, e]));
+
+            // Sync customSeedOrder with current approved entries (sorted by jury_score DESC, created_at ASC initially)
+            const defaultSortedIds = [...approved]
+              .sort((a, b) => {
+                const diff = Number(b.jury_score ?? 7) - Number(a.jury_score ?? 7);
+                if (Math.abs(diff) > 0.001) return diff;
+                return new Date(a.created_at).getTime() - new Date(b.created_at).getTime();
+              })
+              .map((e) => e.id);
+
+            customSeedOrder = customSeedOrder.filter((id) => approvedMap.has(id));
+            defaultSortedIds.forEach((id) => {
+              if (!customSeedOrder.includes(id)) customSeedOrder.push(id);
+            });
+            const orderedEntries = customSeedOrder.slice(0, 32).map((id) => approvedMap.get(id)).filter(Boolean);
+
+            const n = orderedEntries.length;
+            const rounds = n >= 2 ? Math.ceil(Math.log2(n)) : 0;
             const bracketSize = rounds > 0 ? Math.pow(2, rounds) : 0;
-            const byes = bracketSize - Math.min(32, approvedCount);
+            const byes = bracketSize - n;
+
+            let pairingPreviewHtml = '';
+            if (n >= 2) {
+              const sOrder = buildSeedOrder(bracketSize);
+              const pairsHtml = [];
+              for (let i = 0; i < bracketSize; i += 2) {
+                let a = orderedEntries[sOrder[i]] || null;
+                let b = orderedEntries[sOrder[i + 1]] || null;
+                if (!a && !b) continue;
+                if (!a && b) { a = b; b = null; }
+                const mNum = pairsHtml.length + 1;
+                if (a && !b) {
+                  pairsHtml.push(`<div class="admin-match-card" style="padding:0.6rem 0.8rem;"><span style="font-size:0.8rem; color:var(--accent);">Sfida ${mNum} (BYE): <strong>${escapeHtml(a.theme_title)}</strong> avanza al Round 2</span></div>`);
+                } else if (a && b) {
+                  pairsHtml.push(`<div class="admin-match-card" style="padding:0.6rem 0.8rem;"><span style="font-size:0.8rem;">Sfida ${mNum}: <strong>${escapeHtml(a.theme_title)}</strong> vs <strong>${escapeHtml(b.theme_title)}</strong></span></div>`);
+                }
+              }
+
+              const seedListHtml = orderedEntries
+                .map((e, idx) => `
+                  <div style="display:flex; align-items:center; justify-content:space-between; gap:0.5rem; padding:0.45rem 0.65rem; border-radius:0.65rem; background:var(--surface-2); border:1px solid var(--border);">
+                    <span style="font-size:0.82rem; font-weight:700; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">#${idx + 1} · ${escapeHtml(e.theme_title)} <span style="color:var(--ink-muted); font-weight:500;">(${escapeHtml(e.nickname)} · ${Number(e.jury_score ?? 7).toFixed(1)})</span></span>
+                    <div style="display:flex; gap:0.3rem; flex-shrink:0;">
+                      <button type="button" class="btn btn-secondary btn-sm seed-up" data-idx="${idx}" ${idx === 0 ? 'disabled' : ''}>Su</button>
+                      <button type="button" class="btn btn-secondary btn-sm seed-down" data-idx="${idx}" ${idx === orderedEntries.length - 1 ? 'disabled' : ''}>Giu</button>
+                    </div>
+                  </div>
+                `)
+                .join('');
+
+              pairingPreviewHtml = `
+                <details style="padding:0.75rem; border-radius:0.85rem; border:1px solid var(--border); background:rgba(255,255,255,0.02);">
+                  <summary style="cursor:pointer; font-weight:700; font-size:0.84rem; color:var(--accent);">Ordine Teste di Serie &amp; Anteprima Accoppiamenti Round 1 (${pairsHtml.length} sfide)</summary>
+                  <div class="admin-grid" style="margin-top:0.75rem;">
+                    <div class="admin-grid">${seedListHtml}</div>
+                    <hr class="admin-divider" />
+                    <div class="admin-grid">${pairsHtml.join('')}</div>
+                  </div>
+                </details>
+              `;
+            }
+
             body.innerHTML = `
               <p style="font-size:0.88rem; color:var(--ink-muted); line-height:1.5;">
-                Quando chiudi le iscrizioni, tutte le proposte spuntate come <strong>Ammesse al Torneo</strong> vengono ordinate in base al voto Giuria iniziale e inserite automaticamente nel tabellone ad eliminazione diretta.
-                ${approvedCount >= 2 ? `<br><strong style="color:var(--accent);">Anteprima tabellone:</strong> ${approvedCount} partecipanti · ${rounds} round (${getRoundLabel(1, rounds)} → Gran Finale)${byes > 0 ? ` · ${byes} BYE per le teste di serie.` : '.'}` : '<br><strong style="color:#f87171;">Servono almeno 2 proposte approvate per avviare il torneo.</strong>'}
+                Quando chiudi le iscrizioni, tutte le proposte spuntate come <strong>Ammesse al Torneo</strong> entrano nel tabellone ad eliminazione diretta secondo l'ordine scelto qui sotto.
+                ${n >= 2 ? `<br><strong style="color:var(--accent);">Anteprima tabellone:</strong> ${n} partecipanti · ${rounds} round (${getRoundLabel(1, rounds)} → Gran Finale)${byes > 0 ? ` · ${byes} BYE per le teste di serie.` : '.'}` : '<br><strong style="color:#f87171;">Servono almeno 2 proposte approvate per avviare il torneo.</strong>'}
               </p>
+              ${pairingPreviewHtml}
               <div style="display:flex; flex-wrap:wrap; gap:0.65rem; align-items:center;">
-                <button type="button" id="startTourneyBtn" class="btn btn-primary btn-sm" ${approvedCount < 2 ? 'disabled' : ''}>
+                <button type="button" id="startTourneyBtn" class="btn btn-primary btn-sm" ${n < 2 ? 'disabled' : ''}>
                   Chiudi Iscrizioni &amp; Avvia Torneo
                 </button>
               </div>
             `;
+
+            body.querySelectorAll('.seed-up').forEach((b) => {
+              b.addEventListener('click', () => {
+                const i = Number(b.getAttribute('data-idx'));
+                if (i > 0) {
+                  const tmp = customSeedOrder[i - 1];
+                  customSeedOrder[i - 1] = customSeedOrder[i];
+                  customSeedOrder[i] = tmp;
+                  renderTournamentControl(data);
+                }
+              });
+            });
+            body.querySelectorAll('.seed-down').forEach((b) => {
+              b.addEventListener('click', () => {
+                const i = Number(b.getAttribute('data-idx'));
+                if (i < customSeedOrder.length - 1) {
+                  const tmp = customSeedOrder[i + 1];
+                  customSeedOrder[i + 1] = customSeedOrder[i];
+                  customSeedOrder[i] = tmp;
+                  renderTournamentControl(data);
+                }
+              });
+            });
+
             document.getElementById('startTourneyBtn')?.addEventListener('click', async () => {
-              if (!confirm(`Vuoi chiudere le iscrizioni e avviare il torneo con ${approvedCount} proposte?`)) return;
+              if (!confirm(`Vuoi chiudere le iscrizioni e avviare il torneo con ${n} proposte?`)) return;
               setMsg(msgEl, 'Generazione tabellone in corso…');
               try {
                 const nextData = await adminAction('admin_start_tournament', {
                   community_weight: Number(document.getElementById('cCommunityWeight').value),
                   show_jury_live: document.getElementById('cShowJuryLive').checked,
+                  round_ends_at: fromLocalInputValue(document.getElementById('cRoundEndsAt').value),
+                  custom_order: customSeedOrder.slice(0, 32),
                 });
                 applyAdminPayload(nextData);
                 setMsg(msgEl, 'Torneo avviato live sul sito!');
@@ -772,7 +1016,10 @@
                 <div class="admin-match-card">
                   <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
                     <strong style="font-size:0.86rem; color:var(--accent);">${escapeHtml(roundName)} · Sfida ${idx + 1}</strong>
-                    <span class="eco-pill">In vantaggio: ${escapeHtml(aLeads ? m.entry_a.theme_title : m.entry_b.theme_title)}</span>
+                    <div style="display:flex; flex-wrap:wrap; gap:0.45rem; align-items:center;">
+                      <span class="eco-pill">In vantaggio: ${escapeHtml(aLeads ? m.entry_a.theme_title : m.entry_b.theme_title)}</span>
+                      <button type="button" class="btn btn-secondary btn-sm admin-story-match-btn" data-match-id="${escapeHtml(m.id)}">Storia IG 9:16</button>
+                    </div>
                   </div>
                   <div class="admin-match-grid">
                     ${sideHtml(m.entry_a, m.votes_a, m.comm_pct_a, sa, aLeads)}
@@ -788,9 +1035,49 @@
                 <button type="button" id="advanceRoundBtn" class="btn btn-primary btn-sm">
                   ${isFinal ? 'Calcola &amp; Incorona il Campione sotto la Coppa!' : 'Calcola &amp; Avanza al Prossimo Round'}
                 </button>
+                ${curR > 1 ? '<button type="button" id="undoRoundBtn" class="btn btn-secondary btn-sm">Torna indietro di 1 Round</button>' : ''}
                 <button type="button" id="resetTourneyBtn" class="btn btn-secondary btn-sm">Reimposta / Annulla Torneo</button>
               </div>
             `;
+
+            body.querySelectorAll('.admin-story-match-btn').forEach((btn) => {
+              btn.addEventListener('click', async () => {
+                const mid = btn.getAttribute('data-match-id');
+                const m = matches.find((x) => x.id === mid);
+                if (!m || !window.RetroAviaStoryCard) return;
+                btn.disabled = true;
+                try {
+                  await window.RetroAviaStoryCard.downloadMatchStory({
+                    roundLabel: roundName,
+                    title: `${m.entry_a.theme_title} vs ${m.entry_b.theme_title}`,
+                    entryA: m.entry_a,
+                    entryB: m.entry_b,
+                    commPctA: m.comm_pct_a,
+                    commPctB: m.comm_pct_b,
+                    votesA: m.votes_a,
+                    votesB: m.votes_b,
+                    scoreA: m.score_a,
+                    scoreB: m.score_b,
+                    communityWeight: commW,
+                  });
+                  setMsg(msgEl, 'Card Storia 9:16 esportata!');
+                } finally {
+                  btn.disabled = false;
+                }
+              });
+            });
+
+            document.getElementById('undoRoundBtn')?.addEventListener('click', async () => {
+              if (!confirm(`Vuoi annullare l'avanzamento a ${roundName} e riaprire il round precedente?`)) return;
+              setMsg(msgEl, 'Ripristino round precedente…');
+              try {
+                const nextData = await adminAction('admin_undo_round');
+                applyAdminPayload(nextData);
+                setMsg(msgEl, 'Round precedente riaperto!');
+              } catch (err) {
+                setMsg(msgEl, err.message, true);
+              }
+            });
 
             body.querySelectorAll('.save-match-jury').forEach((btn) => {
               btn.addEventListener('click', async () => {
@@ -860,10 +1147,32 @@
                 ${ru ? `<div style="font-size:0.82rem; color:var(--ink-muted);"><strong>2° Classificato:</strong> ${escapeHtml(ru.theme_title)} (${escapeHtml(ru.nickname)})</div>` : ''}
               </div>
               <div style="display:flex; flex-wrap:wrap; gap:0.65rem;">
+                <button type="button" id="adminChampStoryBtn" class="btn btn-secondary btn-sm">Storia IG 9:16 Campione</button>
+                <button type="button" id="undoChampBtn" class="btn btn-secondary btn-sm">Torna alla Finale (Annulla Esito)</button>
                 <button type="button" id="reopenEdBtn" class="btn btn-primary btn-sm">Apri Nuova Edizione (Torna a Raccolta Idee)</button>
                 <button type="button" id="hideContestBtn" class="btn btn-secondary btn-sm">Nascondi Contest</button>
               </div>
             `;
+            document.getElementById('adminChampStoryBtn')?.addEventListener('click', async () => {
+              if (!champ || !window.RetroAviaStoryCard) return;
+              const fm = (tourney.matches || []).find((m) => Number(m.round_number) === Number(tourney.total_rounds) && !m.is_bye);
+              const isA = fm && fm.entry_a_id === champ.id;
+              await window.RetroAviaStoryCard.downloadChampionStory({
+                editionLabel: contest.deadline_text || '',
+                champion: champ,
+                runnerUp: ru,
+                finalScore: fm ? (isA ? fm.score_a : fm.score_b) : null,
+                commPct: fm ? (isA ? fm.comm_pct_a : fm.comm_pct_b) : null,
+                juryScore: champ.jury_score,
+              });
+              setMsg(msgEl, 'Card Storia Campione 9:16 esportata!');
+            });
+            document.getElementById('undoChampBtn')?.addEventListener('click', async () => {
+              if (!confirm('Vuoi annullare la chiusura della Finale e riaprirla al voto?')) return;
+              const nextData = await adminAction('admin_undo_round');
+              applyAdminPayload(nextData);
+              setMsg(msgEl, 'Finale riaperta al voto!');
+            });
             document.getElementById('reopenEdBtn')?.addEventListener('click', async () => {
               if (!confirm('Vuoi archiviare questa Coppa e riaprire il modulo di Raccolta Idee per una nuova edizione?')) return;
               const nextData = await adminAction('admin_reset_tournament', { next_status: 'submissions' });
@@ -956,6 +1265,172 @@
           if (el) el.textContent = `${val}% Community · ${100 - val}% Giuria`;
         }
 
+        function renderWorkbenchAdmin(wb) {
+          if (!wb) return;
+          document.getElementById('wbActiveCheck').checked = wb.is_active !== false;
+          document.getElementById('wbTitleIt').value = wb.title_it || '';
+          document.getElementById('wbTitleEn').value = wb.title_en || '';
+          document.getElementById('wbCategory').value = wb.category || 'casio';
+          const pct = Number(wb.progress_pct ?? 75);
+          document.getElementById('wbProgress').value = String(pct);
+          document.getElementById('wbPctReadout').textContent = `${pct}%`;
+          document.getElementById('wbNoteIt').value = wb.status_note_it || '';
+          document.getElementById('wbNoteEn').value = wb.status_note_en || '';
+          document.getElementById('wbEtaIt').value = wb.eta_text_it || '';
+          document.getElementById('wbEtaEn').value = wb.eta_text_en || '';
+          updateWbPreview(safeImageUrl(wb.image_url));
+        }
+
+        function updateWbPreview(url) {
+          document.getElementById('wbImageUrl').value = url || '';
+          document.getElementById('wbRemoveImgBtn').hidden = !url;
+          const box = document.getElementById('wbThumbBox');
+          if (!box) return;
+          if (url) {
+            box.innerHTML = `<img src="${escapeHtml(url)}" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:0.55rem;" />`;
+          } else {
+            box.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>';
+          }
+        }
+
+        function renderHofAdmin(list) {
+          const box = document.getElementById('hofAdminList');
+          const countEl = document.getElementById('hofAdminCount');
+          const msgEl = document.getElementById('hofAdminMsg');
+          if (countEl) countEl.textContent = String(list.length);
+          if (!box) return;
+          if (!list.length) {
+            box.innerHTML = '<p style="color:var(--ink-muted); font-size:0.88rem;">Nessun campione archiviato finora. Si popolerà automaticamente al termine del primo torneo!</p>';
+            return;
+          }
+          box.innerHTML = '';
+          list.forEach((h) => {
+            const card = document.createElement('div');
+            card.className = 'admin-entry-card';
+            const cImg = safeImageUrl(h.concept_image_url);
+            const rImg = safeImageUrl(h.real_prototype_image_url);
+            card.innerHTML = `
+              <div style="display:flex; gap:0.5rem;">
+                ${cImg ? `<img src="${escapeHtml(cImg)}" alt="" class="admin-thumb" title="Concept" />` : ''}
+                ${rImg ? `<img src="${escapeHtml(rImg)}" alt="" class="admin-thumb" title="Prototipo Reale" />` : '<div class="admin-thumb" title="Prototipo reale non ancora caricato">WIP</div>'}
+              </div>
+              <div class="admin-entry-body">
+                <div class="admin-entry-head">
+                  <strong>${escapeHtml(h.theme_title)} — ${escapeHtml(h.nickname)}</strong>
+                  <span class="eco-pill">${h.final_score !== null ? `${Number(h.final_score).toFixed(1)}/100` : 'Campione'}</span>
+                </div>
+                <div class="admin-grid-2">
+                  <input type="text" class="contest-input hof-ed-input" value="${escapeHtml(h.edition_label || '')}" placeholder="Nome Edizione" />
+                  <div style="display:flex; gap:0.4rem; flex-wrap:wrap; align-items:center;">
+                    <input type="file" class="hof-real-file" accept="image/png,image/jpeg,image/webp,image/gif" hidden />
+                    <input type="hidden" class="hof-real-url" value="${escapeHtml(rImg)}" />
+                    <button type="button" class="btn btn-secondary btn-sm hof-upload-btn">Carica Prototipo Reale</button>
+                    <button type="button" class="btn btn-secondary btn-sm hof-rem-btn" ${rImg ? '' : 'hidden'}>Rimuovi Foto</button>
+                  </div>
+                </div>
+                <div style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-top:0.25rem;">
+                  <button type="button" class="btn btn-primary btn-sm hof-save-btn">Salva Edizione</button>
+                  <button type="button" class="btn btn-secondary btn-sm hof-del-btn">Elimina dall'Albo</button>
+                </div>
+              </div>
+            `;
+            const fInput = card.querySelector('.hof-real-file');
+            const upBtn = card.querySelector('.hof-upload-btn');
+            const remBtn = card.querySelector('.hof-rem-btn');
+            const urlInp = card.querySelector('.hof-real-url');
+
+            upBtn.addEventListener('click', () => fInput.click());
+            remBtn.addEventListener('click', () => {
+              urlInp.value = '';
+              remBtn.hidden = true;
+              setMsg(msgEl, 'Foto rimossa: clicca Salva Edizione per confermare.');
+            });
+            fInput.addEventListener('change', async () => {
+              const f = fInput.files?.[0];
+              if (!f) return;
+              upBtn.disabled = true;
+              setMsg(msgEl, 'Caricamento foto prototipo…');
+              try {
+                const url = await adminUploadImage(f, 'hof', 1200);
+                urlInp.value = url;
+                remBtn.hidden = false;
+                setMsg(msgEl, 'Foto caricata! Clicca Salva Edizione.');
+              } catch (err) {
+                setMsg(msgEl, err.message, true);
+              } finally {
+                upBtn.disabled = false;
+              }
+            });
+            card.querySelector('.hof-save-btn').addEventListener('click', async () => {
+              const nextData = await adminAction('admin_update_hof', {
+                hof_id: h.id,
+                edition_label: card.querySelector('.hof-ed-input').value.trim(),
+                real_prototype_image_url: urlInp.value.trim(),
+              });
+              applyAdminPayload(nextData);
+              setMsg(msgEl, 'Albo d’Oro aggiornato!');
+            });
+            card.querySelector('.hof-del-btn').addEventListener('click', async () => {
+              if (!confirm(`Eliminare "${h.theme_title}" dall'Albo d'Oro?`)) return;
+              const nextData = await adminAction('admin_delete_hof', { hof_id: h.id });
+              applyAdminPayload(nextData);
+              setMsg(msgEl, 'Voce eliminata dall’Albo d’Oro.');
+            });
+            box.appendChild(card);
+          });
+        }
+
+        function createReelRow(r) {
+          const list = document.getElementById('reelsAdminList');
+          const msg = document.getElementById('reelsMsg');
+          const row = document.createElement('div');
+          row.className = 'admin-opt-row';
+          const img = safeImageUrl(r.cover_url);
+          row.innerHTML = `
+            <div class="admin-opt-media">
+              <div class="admin-thumb reel-thumb">${img ? `<img src="${escapeHtml(img)}" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:0.55rem;" />` : ''}</div>
+              <input type="file" class="reel-file" accept="image/png,image/jpeg,image/webp,image/gif" hidden />
+              <input type="hidden" class="reel-cover" value="${escapeHtml(img)}" />
+              <button type="button" class="btn btn-secondary btn-sm reel-up-btn">Cover</button>
+            </div>
+            <input type="text" class="contest-input reel-tag" placeholder="Tag (es. Casio Mod)" value="${escapeHtml(r.tag_label || 'Casio Mod')}" />
+            <input type="text" class="contest-input reel-it" placeholder="Titolo IT" value="${escapeHtml(r.title_it || '')}" required />
+            <input type="text" class="contest-input reel-en" placeholder="Title EN" value="${escapeHtml(r.title_en || '')}" />
+            <input type="url" class="contest-input reel-url" placeholder="https://www.instagram.com/..." value="${escapeHtml(r.reel_url || 'https://www.instagram.com/retroavia_/reels/')}" />
+            <button type="button" class="btn btn-secondary btn-sm reel-del-btn">Rimuovi</button>
+          `;
+          const fInp = row.querySelector('.reel-file');
+          const uBtn = row.querySelector('.reel-up-btn');
+          uBtn.addEventListener('click', () => fInp.click());
+          fInp.addEventListener('change', async () => {
+            const f = fInp.files?.[0];
+            if (!f) return;
+            uBtn.disabled = true;
+            setMsg(msg, 'Caricamento cover Reel…');
+            try {
+              const url = await adminUploadImage(f, 'reels', 900);
+              row.querySelector('.reel-cover').value = url;
+              row.querySelector('.reel-thumb').innerHTML = `<img src="${escapeHtml(url)}" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:0.55rem;" />`;
+              setMsg(msg, 'Cover caricata! Clicca Salva Strip Reel.');
+            } catch (err) {
+              setMsg(msg, err.message, true);
+            } finally {
+              uBtn.disabled = false;
+            }
+          });
+          row.querySelector('.reel-del-btn').addEventListener('click', () => {
+            if (list.children.length > 1) row.remove();
+          });
+          return row;
+        }
+
+        function renderReelsAdmin(reels) {
+          const list = document.getElementById('reelsAdminList');
+          if (!list) return;
+          list.innerHTML = '';
+          (reels || []).forEach((r) => list.appendChild(createReelRow(r)));
+        }
+
         function applyAdminPayload(data) {
           currentState = data;
           document.getElementById('loginCard').hidden = true;
@@ -1001,10 +1476,14 @@
             document.getElementById('cRecIt').value = data.contest.recognition_it || '';
             document.getElementById('cRecEn').value = data.contest.recognition_en || '';
             document.getElementById('cDeadline').value = data.contest.deadline_text || '';
+            document.getElementById('cRoundEndsAt').value = toLocalInputValue(data.contest.round_ends_at);
           }
 
           renderTournamentControl(data);
           renderEntries(data.entries || []);
+          renderWorkbenchAdmin(data.workbench);
+          renderHofAdmin(data.hall_of_fame || []);
+          renderReelsAdmin(data.reels || []);
         }
 
         async function bootDashboard() {
@@ -1092,9 +1571,94 @@
               recognition_it: document.getElementById('cRecIt').value.trim(),
               recognition_en: document.getElementById('cRecEn').value.trim(),
               deadline_text: document.getElementById('cDeadline').value.trim(),
+              round_ends_at: fromLocalInputValue(document.getElementById('cRoundEndsAt').value),
             });
             applyAdminPayload(nextData);
             setMsg(msg, 'Impostazioni Sfida aggiornate live!');
+          } catch (err) {
+            setMsg(msg, err.message, true);
+          }
+        });
+
+        document.querySelectorAll('.cd-preset').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const hrs = Number(btn.getAttribute('data-hours') || 0);
+            const inp = document.getElementById('cRoundEndsAt');
+            if (!inp) return;
+            inp.value = hrs > 0 ? toLocalInputValue(new Date(Date.now() + hrs * 3600000).toISOString()) : '';
+          });
+        });
+
+        document.getElementById('wbProgress')?.addEventListener('input', (e) => {
+          document.getElementById('wbPctReadout').textContent = `${e.target.value}%`;
+        });
+        document.getElementById('wbUploadBtn')?.addEventListener('click', () => {
+          document.getElementById('wbFileInput')?.click();
+        });
+        document.getElementById('wbRemoveImgBtn')?.addEventListener('click', () => {
+          updateWbPreview('');
+        });
+        document.getElementById('wbFileInput')?.addEventListener('change', async (e) => {
+          const f = e.target.files?.[0];
+          if (!f) return;
+          const msg = document.getElementById('wbMsg');
+          setMsg(msg, 'Caricamento foto WIP…');
+          try {
+            const url = await adminUploadImage(f, 'workbench', 1000);
+            updateWbPreview(url);
+            setMsg(msg, 'Foto caricata! Clicca Salva Widget Banco.');
+          } catch (err) {
+            setMsg(msg, err.message, true);
+          } finally {
+            e.target.value = '';
+          }
+        });
+        document.getElementById('wbForm')?.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const msg = document.getElementById('wbMsg');
+          setMsg(msg, 'Salvataggio widget banco…');
+          try {
+            const nextData = await adminAction('admin_save_workbench', {
+              is_active: document.getElementById('wbActiveCheck').checked,
+              title_it: document.getElementById('wbTitleIt').value.trim(),
+              title_en: document.getElementById('wbTitleEn').value.trim(),
+              category: document.getElementById('wbCategory').value,
+              progress_pct: Number(document.getElementById('wbProgress').value),
+              status_note_it: document.getElementById('wbNoteIt').value.trim(),
+              status_note_en: document.getElementById('wbNoteEn').value.trim(),
+              eta_text_it: document.getElementById('wbEtaIt').value.trim(),
+              eta_text_en: document.getElementById('wbEtaEn').value.trim(),
+              image_url: document.getElementById('wbImageUrl').value.trim(),
+            });
+            applyAdminPayload(nextData);
+            setMsg(msg, 'Widget In Lavorazione salvato!');
+          } catch (err) {
+            setMsg(msg, err.message, true);
+          }
+        });
+
+        document.getElementById('addReelBtn')?.addEventListener('click', () => {
+          const list = document.getElementById('reelsAdminList');
+          if (list && list.children.length < 8) {
+            list.appendChild(createReelRow({ cover_url: './assets/gallery/casio-f91w-spiderman-watch.webp', tag_label: 'Casio Mod', title_it: '', title_en: '', reel_url: 'https://www.instagram.com/retroavia_/reels/' }));
+          }
+        });
+        document.getElementById('reelsForm')?.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const msg = document.getElementById('reelsMsg');
+          setMsg(msg, 'Salvataggio strip Reel…');
+          const rows = Array.from(document.querySelectorAll('#reelsAdminList .admin-opt-row'));
+          const reels = rows.map((r) => ({
+            cover_url: r.querySelector('.reel-cover').value.trim(),
+            tag_label: r.querySelector('.reel-tag').value.trim(),
+            title_it: r.querySelector('.reel-it').value.trim(),
+            title_en: r.querySelector('.reel-en').value.trim() || r.querySelector('.reel-it').value.trim(),
+            reel_url: r.querySelector('.reel-url').value.trim(),
+          })).filter((x) => x.title_it && x.cover_url);
+          try {
+            const nextData = await adminAction('admin_save_reels', { reels });
+            applyAdminPayload(nextData);
+            setMsg(msg, 'Strip Ultimi Reel aggiornata live!');
           } catch (err) {
             setMsg(msg, err.message, true);
           }

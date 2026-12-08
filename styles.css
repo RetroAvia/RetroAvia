@@ -3595,6 +3595,370 @@ main > .section:nth-of-type(n + 2) {
   box-shadow: 0 0 8px #f2bc52;
 }
 
+/* Invisible Anti-Spam Honeypot */
+.ra-hp-field {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Dark Chronicles Live Top-3 Strip (#gameCard) */
+.tdc-leaderboard-strip {
+  margin-top: 0.85rem;
+  padding: 0.72rem 0.82rem;
+  border-radius: 0.85rem;
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  background: rgba(8, 12, 18, 0.75);
+  display: grid;
+  gap: 0.42rem;
+}
+
+.tdc-lb-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: #7dd3fc;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.tdc-lb-list {
+  display: grid;
+  gap: 0.26rem;
+}
+
+.tdc-lb-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.76rem;
+}
+
+.tdc-lb-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-width: 0;
+}
+
+.tdc-lb-rank {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 800;
+  color: #f2bc52;
+}
+
+.tdc-lb-name {
+  font-weight: 600;
+  color: var(--ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tdc-lb-time {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: #bae6fd;
+  flex-shrink: 0;
+}
+
+/* Live Workbench Status Card (#workbenchCard) */
+.workbench-strip {
+  margin-top: 1.5rem;
+  padding: 1.15rem 1.25rem;
+  border-radius: var(--radius-lg);
+  border: 1px solid rgba(242, 188, 82, 0.36);
+  background:
+    radial-gradient(circle at top right, rgba(242, 188, 82, 0.09), transparent 55%),
+    var(--surface);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 236, 204, 0.16),
+    0 20px 44px -14px rgba(0, 0, 0, 0.88);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.15rem;
+}
+
+.workbench-media {
+  position: relative;
+  width: 5.5rem;
+  height: 5.5rem;
+  border-radius: 0.85rem;
+  overflow: hidden;
+  border: 1px solid rgba(242, 188, 82, 0.5);
+  background: #080606;
+  flex-shrink: 0;
+  cursor: zoom-in;
+}
+
+.workbench-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.workbench-body {
+  flex: 1 1 18rem;
+  min-width: 0;
+  display: grid;
+  gap: 0.45rem;
+}
+
+.workbench-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.workbench-title {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.workbench-desc {
+  font-size: 0.84rem;
+  color: var(--ink-muted);
+  line-height: 1.45;
+}
+
+.workbench-progress-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.15rem;
+}
+
+.workbench-progress-bar {
+  flex: 1;
+  height: 0.46rem;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.workbench-progress-fill {
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #d92d34, #f2bc52);
+  transition: width 0.45s var(--ease-fluid);
+}
+
+.workbench-pct {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+/* Countdown & Duel Header Actions */
+.tourney-countdown-pill {
+  border-color: rgba(217, 45, 52, 0.6);
+  background: rgba(217, 45, 52, 0.14);
+  color: #fecaca;
+}
+
+.tourney-duel-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+/* Hall of Fame (#hofSection) */
+.hof-section {
+  margin-top: 1.75rem;
+  padding: 1.35rem;
+  border-radius: var(--radius-lg);
+  border: 1px solid rgba(242, 188, 82, 0.28);
+  background: var(--surface);
+  display: grid;
+  gap: 1.1rem;
+}
+
+.hof-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.hof-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+@media (min-width: 760px) {
+  .hof-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.hof-card {
+  padding: 1rem;
+  border-radius: 1rem;
+  border: 1px solid rgba(242, 188, 82, 0.34);
+  background:
+    radial-gradient(circle at top left, rgba(242, 188, 82, 0.08), transparent 60%),
+    var(--surface-2);
+  display: grid;
+  gap: 0.7rem;
+}
+
+.hof-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem;
+}
+
+.hof-photos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr));
+  gap: 0.65rem;
+}
+
+.hof-photo-box {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border-radius: 0.72rem;
+  overflow: hidden;
+  border: 1px solid rgba(242, 188, 82, 0.35);
+  background: #080606;
+  cursor: zoom-in;
+}
+
+.hof-photo-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.hof-photo-tag {
+  position: absolute;
+  left: 0.45rem;
+  bottom: 0.45rem;
+  padding: 0.18rem 0.5rem;
+  border-radius: var(--radius-pill);
+  background: rgba(8, 6, 6, 0.82);
+  border: 1px solid rgba(242, 188, 82, 0.4);
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 700;
+  color: #fff6df;
+}
+
+/* Ultimi Reel 9:16 Strip (#reelsStripSection) */
+.reels-strip-wrap {
+  margin-top: 2.25rem;
+  display: grid;
+  gap: 1rem;
+}
+
+.reels-strip-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.reels-strip-title {
+  font-size: clamp(1.2rem, 2.2vw, 1.5rem);
+  font-weight: 800;
+  margin-top: 0.25rem;
+}
+
+.reels-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+}
+
+.reel-card {
+  position: relative;
+  display: block;
+  aspect-ratio: 9 / 16;
+  border-radius: 1rem;
+  overflow: hidden;
+  border: 1px solid rgba(242, 188, 82, 0.28);
+  background: #0d0a09;
+  transition: transform 0.28s var(--ease-fluid), border-color 0.25s ease;
+}
+
+.reel-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(242, 188, 82, 0.75);
+}
+
+.reel-cover {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.45s var(--ease-fluid);
+}
+
+.reel-card:hover .reel-cover {
+  transform: scale(1.05);
+}
+
+.reel-play-badge {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(8, 6, 6, 0.78);
+  border: 1px solid rgba(242, 188, 82, 0.55);
+  color: var(--accent);
+}
+
+.reel-overlay {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 2.4rem 0.85rem 0.85rem;
+  background: linear-gradient(180deg, transparent, rgba(8, 6, 6, 0.94));
+  display: grid;
+  gap: 0.32rem;
+}
+
+.reel-tag {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 700;
+  color: var(--accent);
+  text-transform: uppercase;
+}
+
+.reel-title {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: #fcf7f0;
+  line-height: 1.28;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .hub-live-dot,
   .champion-cup-svg {
@@ -3909,6 +4273,25 @@ main > .section:nth-of-type(n + 2) {
   .poll-thumb-zoom {
     opacity: 0.9;
     background: rgba(8, 6, 6, 0.36);
+  }
+
+  .reels-strip {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    gap: 0.85rem;
+    padding-bottom: 0.5rem;
+    scrollbar-width: none;
+  }
+
+  .reels-strip::-webkit-scrollbar {
+    display: none;
+  }
+
+  .reel-card {
+    flex: 0 0 58%;
+    scroll-snap-align: start;
   }
 
   .mobile-dock-item svg {
