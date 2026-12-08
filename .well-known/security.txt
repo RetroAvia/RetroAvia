@@ -1,0 +1,5 @@
+Contact: mailto:retroaviaofficial@gmail.com
+Expires: 2027-12-31T23:59:59.000Z
+Preferred-Languages: it, en
+Canonical: https://retroavia.github.io/RetroAvia/.well-known/security.txt
+Policy: https://retroavia.github.io/RetroAvia/note-legali.html

@@ -146,7 +146,7 @@
       line1Title: 'Orologi Casio Mod',
       line1Desc:
         'Quadranti personalizzati con grafiche iconiche sulle versioni classiche F-91W/A158W e sulle nuove varianti Matte e Crystal, con leggibilità LCD preservata e box coordinati.',
-      line1Spec1: '8 modelli Casio (39,90 € / 49,90 €)',
+      line1Spec1: '8 modelli Casio (F-91W · A158W · Matte · Crystal)',
       line1Spec2: 'Box Carta o 3D',
       line1Spec3: 'Cura hobbistica',
       line1Cta: 'Prova nel Sandbox Casio',
@@ -260,9 +260,9 @@
       faqQ2: 'Quanto tempo richiede una creazione nel tempo libero?',
       faqA2: 'Essendo una passione coltivata al di fuori degli impegni quotidiani, servono indicativamente circa 1 settimana per un quadrante Casio e 4–5 settimane per un restauro completo Game Boy.',
       faqQ3: 'Il Sandbox 2D online ha qualche costo o vincolo?',
-      faqA3: 'Assolutamente no: è uno strumento interattivo completamente gratuito e accessibile a tutti. Le immagini restano nel tuo browser e i totali mostrati sono solo stime indicative di componenti e materiali.',
+      faqA3: 'Assolutamente no: è uno strumento interattivo completamente gratuito e accessibile a tutti, senza carrello né pagamenti online. Le immagini restano nel tuo browser e i riepiloghi tecnici hanno solo scopo hobbistico e dimostrativo.',
       faqQ4: 'Posso restaurare o personalizzare un mio Game Boy?',
-      faqA4: 'Sì! Nel sandbox trovi l’opzione dedicata a chi possiede già una console base (stima ridotta di 50 € perché non serve procurare una console donatrice). Scrivimi in DM per parlarne insieme.',
+      faqA4: 'Sì! Nel Sandbox 2D puoi simulare una personalizzazione anche partendo da una console che possiedi già. Scrivimi in DM su Instagram per scambiare idee e dettagli tecnici tra appassionati.',
       faqQ5: 'Realizzi anche oggetti 3D o temi su ispirazione della community?',
       faqA5: 'Volentieri: se hai in mente una stampa 3D creativa, una custodia o un tema particolare per un Casio o una console retro, raccontami l’idea su Instagram @retroavia_ o via email.',
       contactEyebrow: 'Parliamone tra appassionati',
@@ -273,7 +273,13 @@
       footerEyebrow: 'Passione Custom Tech & Collezionismo',
       footerConfig: 'Sandbox 2D',
       footerGallery: 'Galleria',
-      footerNote: 'Progetto amatoriale e portfolio collezionistico personale dal 2023 — nessuna attività commerciale o vendita diretta su questo sito.',
+      footerNote: 'Progetto amatoriale e portfolio collezionistico privato senza Partita IVA dal 2023 — nessuna attività commerciale o vendita diretta su questo sito.',
+      footerTrademarkNote:
+        'Sito indipendente non affiliato a Casio, Nintendo, Pokémon o altri marchi citati, che appartengono ai rispettivi proprietari.',
+      footerLegalPrivacy: 'Privacy & Cookie',
+      footerLegalNotes: 'Note Legali & Marchi',
+      footerLegalRules: 'Regolamento Sfida',
+      footerLegalSecurity: 'Sicurezza',
       cmdTriggerLabel: 'Cerca',
       hubEyebrow: 'Interagisci col Laboratorio',
       hubTitle: 'Trova il tuo pezzo ideale o scegli il prossimo tema',
@@ -307,7 +313,16 @@
       contestRemoveImg: 'Rimuovi',
       contestNeedImg: 'Devi allegare un’immagine della tua grafica o idea prima di inviare.',
       contestUploading: 'Ottimizzazione e invio in corso…',
-      contestAgreeText: 'Confermo che l’idea è una proposta creativa gratuita senza alcun costo o vincolo commerciale.',
+      contestRuleLead:
+        'Dichiaro di avere 18+ anni (o autorizzazione dei genitori), di essere titolare dell’immagine caricata (concedendone l’uso gratuito non esclusivo per il torneo/@retroavia_) e accetto il',
+      contestLinkRules: 'Regolamento Sfida (Art. 6 D.P.R. 430/2001)',
+      contestRuleTail: '.',
+      contestPrivacyLead: 'Ho letto l’',
+      contestLinkPrivacy: 'Informativa Privacy & GDPR',
+      contestPrivacyTail: ' e acconsento al trattamento della proposta e dell’eventuale email facoltativa (sempre privata).',
+      contestPrivacyHint:
+        'L’email resta sempre privata. Puoi chiedere la modifica o la cancellazione della tua proposta in qualsiasi momento scrivendo a retroaviaofficial@gmail.com.',
+      contestNeedConsent: 'Accetta il Regolamento della Sfida e l’Informativa Privacy prima di inviare.',
       contestSubmitCta: 'Invia proposta alla Sfida Creativa',
       contestSentToast: 'Proposta inviata alla Sfida Creativa! In bocca al lupo!',
       contestToggleOpen: 'Partecipa alla Sfida (Apri modulo)',
@@ -409,7 +424,7 @@
       line1Title: 'Custom Casio Watches',
       line1Desc:
         'Custom dials featuring iconic artwork on classic F-91W/A158W and the new Matte & Crystal editions, with full LCD digit legibility preserved plus matching boxes.',
-      line1Spec1: '8 Casio models (€39.90 / €49.90)',
+      line1Spec1: '8 Casio models (F-91W · A158W · Matte · Crystal)',
       line1Spec2: 'Paper or 3D Box',
       line1Spec3: 'Hobbyist craft',
       line1Cta: 'Try Casio Sandbox',
@@ -523,9 +538,9 @@
       faqQ2: 'How long does a build take in your spare time?',
       faqA2: 'Because everything is crafted outside daily commitments, a custom Casio dial takes roughly 1 week while a full Game Boy restoration takes 4–5 weeks.',
       faqQ3: 'Does the 2D Sandbox cost anything or create obligations?',
-      faqA3: 'Never: the sandbox is completely free and open to everyone. Uploaded artwork stays inside your browser and any numbers shown are indicative parts estimates only.',
+      faqA3: 'Never: the sandbox is completely free and open to everyone, with no cart or online checkout. Uploaded artwork stays in your browser and technical summaries are purely hobbyist.',
       faqQ4: 'Can I restore or mod a Game Boy I already own?',
-      faqA4: 'Yes! The sandbox includes a mode for your own donor console (reducing the parts estimate by €50). Message me on Instagram to talk details.',
+      faqA4: 'Yes! In the 2D Sandbox you can simulate a custom build starting from a console you already own. Message me on Instagram to talk technical details among fellow collectors.',
       faqQ5: 'Do you also make custom 3D prints inspired by community ideas?',
       faqA5: 'Gladly! If you have a creative 3D stand, case, or custom retro theme in mind, message @retroavia_ on Instagram or drop an email.',
       contactEyebrow: 'Connect as collectors',
@@ -536,7 +551,13 @@
       footerEyebrow: 'Hobbyist Custom Tech & Collecting',
       footerConfig: '2D Sandbox',
       footerGallery: 'Gallery',
-      footerNote: 'Personal amateur & collector portfolio since 2023 — no commercial business activity or direct online store.',
+      footerNote: 'Personal amateur & collector portfolio (non-commercial, no VAT / Partita IVA) since 2023 — no direct online store.',
+      footerTrademarkNote:
+        'Independent fan project not affiliated with Casio, Nintendo, Pokémon or any mentioned trademarks, which belong to their respective owners.',
+      footerLegalPrivacy: 'Privacy & Cookies',
+      footerLegalNotes: 'Legal Notice & Trademarks',
+      footerLegalRules: 'Challenge Rules',
+      footerLegalSecurity: 'Security',
       cmdTriggerLabel: 'Search',
       hubEyebrow: 'Interactive Lab',
       hubTitle: 'Find your ideal build or vote the next theme',
@@ -570,7 +591,16 @@
       contestRemoveImg: 'Remove',
       contestNeedImg: 'Please attach an artwork or concept image before submitting.',
       contestUploading: 'Optimizing and uploading…',
-      contestAgreeText: 'I confirm this is a free creative submission with no cost or commercial obligation.',
+      contestRuleLead:
+        'I confirm I am 18+ (or have parental consent), own the rights to the uploaded artwork (granting free non-exclusive use for the tournament/@retroavia_), and accept the',
+      contestLinkRules: 'Challenge Rules (Art. 6 D.P.R. 430/2001)',
+      contestRuleTail: '.',
+      contestPrivacyLead: 'I have read the',
+      contestLinkPrivacy: 'Privacy & GDPR Notice',
+      contestPrivacyTail: ' and consent to processing my entry and optional private email.',
+      contestPrivacyHint:
+        'Your email stays strictly private. You may request editing or deletion of your entry anytime via retroaviaofficial@gmail.com.',
+      contestNeedConsent: 'Please accept the Challenge Rules and Privacy Notice before submitting.',
       contestSubmitCta: 'Submit Creative Entry',
       contestSentToast: 'Idea submitted to the Creative Challenge!',
       contestToggleOpen: 'Join the Challenge (Open form)',
@@ -1329,10 +1359,10 @@
     const items = [
       { title: isEn ? 'Jump: Creations & Gallery' : 'Vai a: Creazioni & Galleria', tag: 'Sezione', run: () => document.getElementById('gallery')?.scrollIntoView({ behavior: 'smooth' }) },
       { title: isEn ? 'Studio — Home Lab (All models)' : 'Studio — Home Lab (Tutti i modelli)', tag: 'Sandbox', run: () => openStudio(`${CONFIGURATOR_BASE}/`) },
-      { title: isEn ? 'Studio — Casio F-91W (Classic)' : 'Studio — Casio F-91W (Classico)', tag: '39,90 €', run: () => openStudio(`${CONFIGURATOR_BASE}/orologi/casio-f91w`) },
-      { title: isEn ? 'Studio — Casio F-91WB Matte' : 'Studio — Casio F-91WB Matte', tag: '49,90 €', run: () => openStudio(`${CONFIGURATOR_BASE}/orologi/casio-f91wb-1a`) },
-      { title: isEn ? 'Studio — Casio F-91WS Crystal' : 'Studio — Casio F-91WS Crystal', tag: '49,90 €', run: () => openStudio(`${CONFIGURATOR_BASE}/orologi/casio-f91ws-7`) },
-      { title: isEn ? 'Studio — Casio A158W' : 'Studio — Casio A158W', tag: '54,90 €', run: () => openStudio(`${CONFIGURATOR_BASE}/orologi/casio-a158w`) },
+      { title: isEn ? 'Studio — Casio F-91W (Classic)' : 'Studio — Casio F-91W (Classico)', tag: 'Sandbox 2D', run: () => openStudio(`${CONFIGURATOR_BASE}/orologi/casio-f91w`) },
+      { title: isEn ? 'Studio — Casio F-91WB Matte' : 'Studio — Casio F-91WB Matte', tag: 'Matte · 2D', run: () => openStudio(`${CONFIGURATOR_BASE}/orologi/casio-f91wb-1a`) },
+      { title: isEn ? 'Studio — Casio F-91WS Crystal' : 'Studio — Casio F-91WS Crystal', tag: 'Crystal · 2D', run: () => openStudio(`${CONFIGURATOR_BASE}/orologi/casio-f91ws-7`) },
+      { title: isEn ? 'Studio — Casio A158W' : 'Studio — Casio A158W', tag: 'Acciaio · 2D', run: () => openStudio(`${CONFIGURATOR_BASE}/orologi/casio-a158w`) },
       { title: isEn ? 'Studio — Game Boy Advance SP' : 'Studio — Game Boy Advance SP', tag: 'Console', run: () => openStudio(`${CONFIGURATOR_BASE}/console/gba-sp`) },
       { title: isEn ? 'Interactive — Quiz & Theme Vote' : 'Interattivo — Quiz & Voto Prossimo Tema', tag: 'Lab Hub', run: () => document.getElementById('lab-hub')?.scrollIntoView({ behavior: 'smooth' }) },
       { title: isEn ? 'Full Archive Gallery (76 projects)' : 'Galleria Archivio Completa (76 progetti)', tag: 'Galleria', run: () => openStudio('https://retroavia.github.io/Galleria/') },
@@ -1505,8 +1535,8 @@
           titleEn: 'Game Boy Advance SP — Custom Shell + IPS V3',
           descIt: 'Il re dei restauri dal banco: schermo IPS ad alta luminosità, scocca clear o a tema e possibilità di usare anche la tua console.',
           descEn: 'Workbench favorite: high-brightness IPS panel, translucent or themed shell, and optional donor-console mode.',
-          priceIt: 'Stima da 130 € (o -50 € con tua console)',
-          priceEn: 'Est. from €130 (-€50 with your unit)',
+          priceIt: 'GBA SP · Modalità IPS V3 / Console tua',
+          priceEn: 'GBA SP · IPS V3 / Own-Unit Mode',
           url: `${CONFIGURATOR_BASE}/console/gba-sp`,
         };
       }
@@ -1517,8 +1547,8 @@
         titleEn: 'Game Boy Color — Custom IPS Edition',
         descIt: 'Compatto, leggero e iconico con grafiche Pokémon/anime e schermo laminato ad alta resa cromatica.',
         descEn: 'Compact and iconic with vivid anime/Pokémon artwork and crisp laminated IPS screen.',
-        priceIt: 'Stima da 135 €',
-        priceEn: 'Est. from €135',
+        priceIt: 'GBC · Sandbox Shell & Display',
+        priceEn: 'GBC · Shell & Display Sandbox',
         url: `${CONFIGURATOR_BASE}/console/gba-color`,
       };
     }
@@ -1529,10 +1559,10 @@
         badgeEn: 'RETROAVIA PICK · 3D PRINTING',
         titleIt: 'Box & Custodie 3D Multicolore su Misura',
         titleEn: 'Tailor-Made Multicolor 3D Boxes & Cases',
-        descIt: 'Scopri tutti i 16+ modelli in stampa 3D nella Galleria oppure abbina subito un Box 3D (+10 €) al tuo Casio nel Sandbox.',
-        descEn: 'Browse all 16+ 3D-printed models in the Gallery or pair a 3D collector box (+€10) with a Casio in the Sandbox.',
-        priceIt: 'Box 3D +10 € nel Sandbox Casio',
-        priceEn: '3D Box +€10 in Casio Sandbox',
+        descIt: 'Scopri tutti i 16+ modelli in stampa 3D nella Galleria oppure abbina subito un Box 3D al tuo Casio nel Sandbox.',
+        descEn: 'Browse all 16+ 3D-printed models in the Gallery or pair a 3D collector box with a Casio in the Sandbox.',
+        priceIt: 'Stampa 3D · 16+ modelli in Galleria',
+        priceEn: '3D Print · 16+ Gallery models',
         url: 'https://retroavia.github.io/Galleria/',
       };
     }
@@ -1545,8 +1575,8 @@
         titleEn: 'Casio F-91WS-7 — Translucent Crystal',
         descIt: 'Cassa e cinturino traslucidi che esaltano i quadranti luminosi e le grafiche retro con effetto ghiaccio unico.',
         descEn: 'Translucent resin case & strap highlighting luminous custom dials with an unmistakable ice aesthetic.',
-        priceIt: '49,90 € stima base (Box 3D +10 €)',
-        priceEn: '€49.90 base est. (3D Box +€10)',
+        priceIt: 'F-91WS-7 · Sandbox + Box 3D',
+        priceEn: 'F-91WS-7 · Sandbox + 3D Box',
         url: `${CONFIGURATOR_BASE}/orologi/casio-f91ws-7`,
       };
     }
@@ -1559,8 +1589,8 @@
         titleEn: 'Casio A158WA-1 — Vintage Steel + 3D Box',
         descIt: 'Bracciale in acciaio inossidabile e quadrante personalizzato con leggibilità LCD intatta, perfetto abbinato a un Box 3D.',
         descEn: 'Stainless steel bracelet and custom dial with crisp LCD readability, ideal paired with a matching 3D Box.',
-        priceIt: '54,90 € stima base',
-        priceEn: '€54.90 base est.',
+        priceIt: 'A158WA-1 · Serie Acciaio 2D/3D',
+        priceEn: 'A158WA-1 · Steel Series 2D/3D',
         url: `${CONFIGURATOR_BASE}/orologi/casio-a158w`,
       };
     }
@@ -1573,8 +1603,8 @@
         titleEn: 'Casio F-91WB-1A — Minimal Matte Black',
         descIt: 'Look pulitissimo senza scritte esterne superflue: cornice ideale per esaltare grafiche scure come Doctor Doom o Batman.',
         descEn: 'Clean minimalist bezel that frames dark artwork like Doctor Doom or stealth themes cleanly.',
-        priceIt: '49,90 € stima base',
-        priceEn: '€49.90 base est.',
+        priceIt: 'F-91WB-1A · Sandbox Matte Black',
+        priceEn: 'F-91WB-1A · Matte Black Sandbox',
         url: `${CONFIGURATOR_BASE}/orologi/casio-f91wb-1a`,
       };
     }
@@ -1587,8 +1617,8 @@
         titleEn: 'Casio F-91W-1 — Classic Custom Edition',
         descIt: 'L’icona degli anni ’90: leggero, affidabile e pronto per testare qualsiasi immagine o scritta nel Sandbox 2D.',
         descEn: 'The 90s icon: lightweight, timeless, and ready to preview your artwork or custom caption in the 2D Sandbox.',
-        priceIt: '39,90 € stima base',
-        priceEn: '€39.90 base est.',
+        priceIt: 'F-91W-1 · Sandbox 2D Gratis',
+        priceEn: 'F-91W-1 · Free 2D Sandbox',
         url: `${CONFIGURATOR_BASE}/orologi/casio-f91w`,
       };
     }
@@ -1600,8 +1630,8 @@
       titleEn: 'Casio F-91WB-2A1 — Pop Matte Blue',
       descIt: 'Colore intenso dal fascino moderno, pensato per grafiche Pokémon, Spider-Man o One Piece dal contrasto spettacolare.',
       descEn: 'Bold matte blue finish tailored for Pokémon, Spider-Man, or One Piece dial builds.',
-      priceIt: '49,90 € stima base',
-      priceEn: '€49.90 base est.',
+      priceIt: 'F-91WB-2A1 · Sandbox Matte Pop',
+      priceEn: 'F-91WB-2A1 · Matte Pop Sandbox',
       url: `${CONFIGURATOR_BASE}/orologi/casio-f91wb-2a1`,
     };
   }
@@ -2762,6 +2792,15 @@
     const ideaDetails = document.getElementById('contestIdea')?.value.trim() || '';
 
     if (!nickname || !themeTitle || !ideaDetails) return;
+    const ruleOk = document.getElementById('contestRuleCheck')?.checked;
+    const privacyOk = document.getElementById('contestPrivacyCheck')?.checked;
+    if (!ruleOk || !privacyOk) {
+      if (feedback) {
+        feedback.textContent = I18N[currentLang].contestNeedConsent;
+        feedback.classList.add('is-error');
+      }
+      return;
+    }
     if (!pendingContestUpload?.blob) {
       if (feedback) {
         feedback.textContent = I18N[currentLang].contestNeedImg;

@@ -78,7 +78,7 @@
         rel="stylesheet"
       />
     </noscript>
-    <link rel="stylesheet" href="./styles.css?v=13" />
+    <link rel="stylesheet" href="./styles.css?v=14" />
   </head>
   <body>
     <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
@@ -333,7 +333,7 @@
                 Quadranti personalizzati con grafiche iconiche sulle versioni classiche F-91W/A158W e sulle nuove varianti Matte e Crystal, con leggibilità LCD preservata e box coordinati.
               </p>
               <ul class="line-specs">
-                <li data-i18n="line1Spec1">8 modelli Casio (39,90 € / 49,90 €)</li>
+                <li data-i18n="line1Spec1">8 modelli Casio (F-91W · A158W · Matte · Crystal)</li>
                 <li data-i18n="line1Spec2">Box Carta o 3D</li>
                 <li data-i18n="line1Spec3">Cura hobbistica</li>
               </ul>
@@ -875,10 +875,21 @@
                     </div>
                   </div>
 
-                  <label class="contest-check-row">
-                    <input type="checkbox" id="contestRuleCheck" required />
-                    <span data-i18n="contestAgreeText">Confermo che l’idea è una proposta creativa gratuita senza alcun costo o vincolo commerciale.</span>
-                  </label>
+                  <div class="contest-checks-stack">
+                    <label class="contest-check-row">
+                      <input type="checkbox" id="contestRuleCheck" required />
+                      <span>
+                        <span data-i18n="contestRuleLead">Dichiaro di avere 18+ anni (o autorizzazione dei genitori), di essere titolare dell’immagine caricata (concedendone l’uso gratuito non esclusivo per il torneo/@retroavia_) e accetto il</span>
+                        <a href="./note-legali.html#regolamento" target="_blank" rel="noopener noreferrer" class="contest-inline-link" data-i18n="contestLinkRules">Regolamento Sfida (Art. 6 D.P.R. 430/2001)</a><span data-i18n="contestRuleTail">.</span>
+                      </span>
+                    </label>
+                    <label class="contest-check-row">
+                      <input type="checkbox" id="contestPrivacyCheck" required />
+                      <span>
+                        <span data-i18n="contestPrivacyLead">Ho letto l’</span><a href="./privacy.html" target="_blank" rel="noopener noreferrer" class="contest-inline-link" data-i18n="contestLinkPrivacy">Informativa Privacy &amp; GDPR</a><span data-i18n="contestPrivacyTail"> e acconsento al trattamento della proposta e dell’eventuale email facoltativa (sempre privata).</span>
+                      </span>
+                    </label>
+                  </div>
 
                   <div class="contest-submit-row">
                     <button type="submit" class="btn btn-primary btn-sm" id="contestSubmitBtn">
@@ -887,6 +898,9 @@
                     </button>
                     <span class="contest-feedback" id="contestFeedback" role="status" aria-live="polite"></span>
                   </div>
+                  <p class="contest-privacy-hint" data-i18n="contestPrivacyHint">
+                    L’email resta sempre privata. Puoi chiedere la modifica o la cancellazione della tua proposta in qualsiasi momento scrivendo a retroaviaofficial@gmail.com.
+                  </p>
                 </form>
               </div>
             </div>
@@ -1297,7 +1311,7 @@
               </button>
               <div class="faq-panel" id="faq-p3">
                 <div class="faq-panel-inner">
-                  <p data-i18n="faqA3">Assolutamente no: è uno strumento interattivo completamente gratuito e accessibile a tutti. Le immagini restano nel tuo browser e i totali mostrati sono solo stime indicative di componenti e materiali.</p>
+                  <p data-i18n="faqA3">Assolutamente no: è uno strumento interattivo completamente gratuito e accessibile a tutti, senza carrello né pagamenti online. Le immagini restano nel tuo browser e i riepiloghi tecnici hanno solo scopo hobbistico e dimostrativo.</p>
                 </div>
               </div>
             </div>
@@ -1309,7 +1323,7 @@
               </button>
               <div class="faq-panel" id="faq-p4">
                 <div class="faq-panel-inner">
-                  <p data-i18n="faqA4">Sì! Nel sandbox trovi l’opzione dedicata a chi possiede già una console base (stima ridotta di 50 € perché non serve procurare una console donatrice). Scrivimi in DM per parlarne insieme.</p>
+                  <p data-i18n="faqA4">Sì! Nel Sandbox 2D puoi simulare una personalizzazione anche partendo da una console che possiedi già. Scrivimi in DM su Instagram per scambiare idee e dettagli tecnici tra appassionati.</p>
                 </div>
               </div>
             </div>
@@ -1422,7 +1436,18 @@
         </div>
 
         <div class="footer-bottom">
-          <p data-i18n="footerNote">Progetto amatoriale e portfolio collezionistico personale dal 2023 — nessuna attività commerciale o vendita diretta su questo sito.</p>
+          <div>
+            <p data-i18n="footerNote">Progetto amatoriale e portfolio collezionistico privato senza Partita IVA dal 2023 — nessuna attività commerciale o vendita diretta su questo sito.</p>
+            <p class="footer-trademark-note" data-i18n="footerTrademarkNote">
+              Sito indipendente non affiliato a Casio, Nintendo, Pokémon o altri marchi citati, che appartengono ai rispettivi proprietari.
+            </p>
+          </div>
+          <nav class="footer-legal-nav" aria-label="Documenti legali">
+            <a href="./privacy.html" data-i18n="footerLegalPrivacy">Privacy &amp; Cookie</a>
+            <a href="./note-legali.html" data-i18n="footerLegalNotes">Note Legali &amp; Marchi</a>
+            <a href="./note-legali.html#regolamento" data-i18n="footerLegalRules">Regolamento Sfida</a>
+            <a href="./.well-known/security.txt" data-i18n="footerLegalSecurity">Sicurezza</a>
+          </nav>
           <p>&copy; <span id="yearNow">2026</span> RetroAvia.</p>
         </div>
       </div>
@@ -1603,7 +1628,7 @@
     </button>
     <div class="toast glass-surface" id="toast" role="status" aria-live="polite"></div>
 
-    <script src="./story-card.js?v=13" defer></script>
-    <script src="./app.js?v=13" defer></script>
+    <script src="./story-card.js?v=14" defer></script>
+    <script src="./app.js?v=14" defer></script>
   </body>
 </html>
