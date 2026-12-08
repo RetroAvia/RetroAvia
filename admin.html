@@ -7,8 +7,8 @@
     <meta name="theme-color" content="#080606" />
     <title>RetroAvia Admin — Sondaggi, Immagini &amp; Torneo Community</title>
     <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
-    <link rel="stylesheet" href="./styles.css?v=11" />
-    <script src="./story-card.js?v=11" defer></script>
+    <link rel="stylesheet" href="./styles.css?v=12" />
+    <script src="./story-card.js?v=12" defer></script>
     <style>
       .admin-shell {
         width: min(100%, 66rem);
@@ -329,10 +329,19 @@
                 </select>
               </label>
               <label class="contest-field">
-                <span>Badge Scadenza / Edizione</span>
-                <input type="text" id="cDeadline" class="contest-input" />
+                <span>Categoria Edizione Contest (decisa da te)</span>
+                <select id="cCategory" class="contest-input">
+                  <option value="casio">Quadrante Casio</option>
+                  <option value="gameboy">Shell Game Boy</option>
+                  <option value="3d">Stampa 3D</option>
+                  <option value="other">Altro Concept</option>
+                </select>
               </label>
             </div>
+            <label class="contest-field" style="max-width: 28rem;">
+              <span>Badge Scadenza / Edizione</span>
+              <input type="text" id="cDeadline" class="contest-input" />
+            </label>
 
             <div class="admin-range-box">
               <div class="admin-range-head">
@@ -1466,6 +1475,9 @@
                 stSel.value = st;
               }
             }
+            document.getElementById('cCategory').value = data.contest.category || 'casio';
+            const mCatEl = document.getElementById('mCategory');
+            if (mCatEl) mCatEl.value = data.contest.category || 'casio';
             document.getElementById('cCommunityWeight').value = String(data.contest.community_weight ?? 50);
             syncWeightReadout();
             document.getElementById('cShowJuryLive').checked = data.contest.show_jury_live !== false;
@@ -1562,6 +1574,7 @@
           try {
             const nextData = await adminAction('admin_save_contest', {
               status: stSel.disabled ? (currentState?.contest?.status || 'tournament') : stSel.value,
+              category: document.getElementById('cCategory').value,
               community_weight: Number(document.getElementById('cCommunityWeight').value),
               show_jury_live: document.getElementById('cShowJuryLive').checked,
               title_it: document.getElementById('cTitleIt').value.trim(),

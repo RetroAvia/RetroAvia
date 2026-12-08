@@ -2246,11 +2246,17 @@
     const descEl = document.getElementById('contestDescEl');
     const recEl = document.getElementById('contestRecognitionEl');
     const deadlineEl = document.getElementById('contestDeadlineEl');
+    const catPill = document.getElementById('contestCategoryPill');
     const countBadge = document.getElementById('contestEntriesBadge');
 
     if (titleEl) titleEl.textContent = (isEn ? c.title_en : c.title_it) || c.title_it;
     if (descEl) descEl.textContent = (isEn ? c.description_en : c.description_it) || c.description_it;
     if (recEl) recEl.textContent = (isEn ? c.recognition_en : c.recognition_it) || c.recognition_it;
+    if (catPill) {
+      const cat = getCategoryMeta(c.category || 'casio');
+      catPill.hidden = false;
+      catPill.innerHTML = `${cat.svg}<span>${escapeHtml(cat.label)}</span>`;
+    }
 
     if (deadlineEl) {
       if (status === 'tournament' && hubState.tournament) {
@@ -2675,7 +2681,7 @@
     const instagram = document.getElementById('contestInstagram')?.value.trim() || '';
     const email = document.getElementById('contestEmail')?.value.trim() || '';
     const themeTitle = document.getElementById('contestThemeTitle')?.value.trim() || '';
-    const category = document.getElementById('contestCategory')?.value || 'casio';
+    const category = hubState.contest?.category || 'casio';
     const ideaDetails = document.getElementById('contestIdea')?.value.trim() || '';
 
     if (!nickname || !themeTitle || !ideaDetails) return;
