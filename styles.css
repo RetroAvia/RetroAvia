@@ -159,7 +159,7 @@ img {
 
 main > .section:nth-of-type(n + 2) {
   content-visibility: auto;
-  contain-intrinsic-size: 1px 640px;
+  contain-intrinsic-size: auto 600px;
 }
 
 @media (min-width: 768px) {
@@ -2287,6 +2287,12 @@ main > .section:nth-of-type(n + 2) {
   display: grid;
   grid-template-columns: 1fr;
   gap: 1.25rem;
+  align-items: stretch;
+}
+
+.workbench-card,
+.contest-card {
+  margin-top: 1.5rem;
 }
 
 @media (min-width: 880px) {
@@ -2615,6 +2621,26 @@ main > .section:nth-of-type(n + 2) {
   align-items: center;
   justify-content: space-between;
   gap: 0.6rem;
+}
+
+.support-icon--kofi {
+  color: #ff6b6b;
+  background: rgba(255, 94, 91, 0.14);
+  border: 1px solid rgba(255, 94, 91, 0.34);
+}
+
+.support-kofi-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.55rem;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #fff6f6;
+  background: linear-gradient(135deg, #ff5e5b, #d92d34);
+  border: 1px solid rgba(255, 130, 130, 0.45);
 }
 
 .poll-total {
@@ -3867,9 +3893,95 @@ main > .section:nth-of-type(n + 2) {
 
 /* Ultimi Reel 9:16 Strip (#reelsStripSection) */
 .reels-strip-wrap {
-  margin-top: 2.25rem;
+  margin-top: 2.5rem;
+  padding-top: 2rem;
+  border-top: 1px solid rgba(255, 236, 204, 0.08);
   display: grid;
   gap: 1rem;
+}
+
+/* Ecosystem Custom Graphic Banners (#sandboxCard, #shops eBay, Wallapop) */
+.eco-banner {
+  position: relative;
+  aspect-ratio: 21 / 9;
+  border-radius: 0.9rem;
+  overflow: hidden;
+  margin: -0.35rem 0 0.95rem;
+  border: 1px solid rgba(255, 236, 204, 0.14);
+  background: #0d0a09;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.eco-banner-art {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  transition: transform 0.4s var(--ease-fluid);
+}
+
+.eco-card:hover .eco-banner-art {
+  transform: scale(1.025);
+}
+
+.eco-banner-badge {
+  position: absolute;
+  top: 0.6rem;
+  right: 0.6rem;
+  padding: 0.24rem 0.58rem;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #fff6df;
+  background: rgba(8, 6, 6, 0.78);
+  border: 1px solid rgba(242, 188, 82, 0.45);
+  backdrop-filter: blur(8px);
+}
+
+.eco-banner-badge--sandbox {
+  border-color: rgba(34, 211, 238, 0.5);
+  color: #a5f3fc;
+}
+
+.eco-banner-badge--ebay {
+  border-color: rgba(245, 175, 2, 0.52);
+  color: #fde68a;
+}
+
+.eco-banner-badge--wallapop {
+  border-color: rgba(19, 193, 172, 0.55);
+  color: #99f6e4;
+}
+
+.eco-specs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.85rem;
+}
+
+.eco-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.22rem 0.58rem;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+  background: rgba(255, 236, 204, 0.05);
+  border: 1px solid rgba(255, 236, 204, 0.12);
+}
+
+.eco-card--ebay:hover {
+  border-color: rgba(245, 175, 2, 0.58);
+}
+
+.eco-card--wallapop:hover {
+  border-color: rgba(19, 193, 172, 0.62);
 }
 
 .reels-strip-head {
@@ -4215,6 +4327,23 @@ main > .section:nth-of-type(n + 2) {
 
   .gallery-more .btn {
     justify-content: center;
+  }
+
+  /* Lightweight GPU compositing & softer shadows on mobile */
+  .eco-card,
+  .hub-card,
+  .gallery-card,
+  .support-card,
+  .contest-card,
+  .workbench-card {
+    box-shadow:
+      inset 0 1px 0 rgba(255, 236, 204, 0.12),
+      0 10px 24px -10px rgba(0, 0, 0, 0.78);
+  }
+
+  .eco-banner-badge {
+    backdrop-filter: none;
+    background: rgba(8, 6, 6, 0.9);
   }
 
   /* Sticky 5-button Bottom Quick Dock + bottom safe clearance */

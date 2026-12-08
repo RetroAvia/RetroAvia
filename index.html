@@ -56,13 +56,29 @@
       }
     </script>
 
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://jmtqixgtuavpjwkurakt.supabase.co https://*.instagram.com https://*.fbcdn.net; connect-src 'self' https://jmtqixgtuavpjwkurakt.supabase.co https://thedarkchronicles.vercel.app; frame-src https://configuratore-five.vercel.app https://retroavia.github.io https://retroavia-galleria.vercel.app; object-src 'none'; base-uri 'self'; form-action 'self';"
+    />
+    <link rel="dns-prefetch" href="https://jmtqixgtuavpjwkurakt.supabase.co" />
+    <link rel="preconnect" href="https://jmtqixgtuavpjwkurakt.supabase.co" crossorigin />
+    <link rel="preload" as="image" href="./assets/gallery/casio-f91w-spiderman-watch.webp" fetchpriority="high" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
+      id="gfStyles"
       href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
       rel="stylesheet"
+      media="print"
     />
-    <link rel="stylesheet" href="./styles.css?v=12" />
+    <noscript>
+      <link
+        href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+        rel="stylesheet"
+      />
+    </noscript>
+    <link rel="stylesheet" href="./styles.css?v=13" />
   </head>
   <body>
     <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
@@ -80,6 +96,7 @@
           <div class="nav-desktop">
             <a href="#creations" data-i18n="navCreations">Creazioni</a>
             <a href="#tools" data-i18n="navEcosystem">Sandbox &amp; Archivi</a>
+            <a href="#lab-hub" data-i18n="navCommunity">Community</a>
             <a href="#gallery" data-i18n="navGallery">Galleria</a>
             <a href="#faq" data-i18n="navFaq">FAQ</a>
             <a href="#contact" data-i18n="navContact">Contatti</a>
@@ -141,6 +158,7 @@
     <div class="mobile-drawer glass-surface" id="mobileDrawer" aria-hidden="true">
       <a href="#creations" data-i18n="navCreations">Creazioni</a>
       <a href="#tools" data-i18n="navEcosystem">Sandbox &amp; Archivi</a>
+      <a href="#lab-hub" data-i18n="navCommunity">Community</a>
       <a href="#gallery" data-i18n="navGallery">Galleria</a>
       <a href="#faq" data-i18n="navFaq">FAQ</a>
       <a href="#contact" data-i18n="navContact">Contatti</a>
@@ -417,6 +435,53 @@
           <div class="ecosystem-grid">
             <div class="eco-card eco-card--featured reveal" id="sandboxCard" data-tilt>
               <div>
+                <div class="eco-banner eco-banner--sandbox">
+                  <svg class="eco-banner-art" viewBox="0 0 840 360" role="img" aria-label="Anteprima grafica RetroAvia Lab Sandbox 2D e 3D per quadranti Casio e console">
+                    <defs>
+                      <linearGradient id="sbBg" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#0d131a"/>
+                        <stop offset="55%" stop-color="#141114"/>
+                        <stop offset="100%" stop-color="#1c140d"/>
+                      </linearGradient>
+                      <pattern id="sbGrid" width="28" height="28" patternUnits="userSpaceOnUse">
+                        <path d="M 28 0 L 0 0 0 28" fill="none" stroke="rgba(242,188,82,0.09)" stroke-width="1"/>
+                      </pattern>
+                      <linearGradient id="sbDial" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.24"/>
+                        <stop offset="100%" stop-color="#f2bc52" stop-opacity="0.22"/>
+                      </linearGradient>
+                    </defs>
+                    <rect width="840" height="360" fill="url(#sbBg)"/>
+                    <rect width="840" height="360" fill="url(#sbGrid)"/>
+                    <circle cx="240" cy="180" r="145" fill="rgba(242,188,82,0.07)"/>
+                    <circle cx="620" cy="175" r="120" fill="rgba(34,211,238,0.08)"/>
+                    <!-- Left: Stylized Watch Case + Dial Blueprint -->
+                    <rect x="112" y="64" width="220" height="232" rx="34" fill="#181311" stroke="rgba(242,188,82,0.55)" stroke-width="2.5"/>
+                    <rect x="132" y="84" width="180" height="192" rx="22" fill="#0b0909" stroke="rgba(255,236,204,0.18)" stroke-width="1.5"/>
+                    <rect x="148" y="102" width="148" height="96" rx="10" fill="url(#sbDial)" stroke="#22d3ee" stroke-width="1.5"/>
+                    <text x="222" y="160" text-anchor="middle" fill="#fcf7f0" font-family="monospace" font-size="30" font-weight="700" letter-spacing="2">10:58</text>
+                    <text x="164" y="122" fill="#f2bc52" font-family="monospace" font-size="11" font-weight="700">F-91W · LIVE</text>
+                    <rect x="148" y="212" width="148" height="38" rx="8" fill="rgba(217,45,52,0.2)" stroke="rgba(217,45,52,0.55)" stroke-width="1.2"/>
+                    <text x="222" y="236" text-anchor="middle" fill="#f2bc52" font-family="sans-serif" font-size="12" font-weight="700" letter-spacing="1.5">RETROAVIA LAB</text>
+                    <!-- Right: Layer & Slider Controls UI -->
+                    <rect x="380" y="72" width="356" height="216" rx="18" fill="rgba(24,19,17,0.9)" stroke="rgba(242,188,82,0.28)" stroke-width="1.5"/>
+                    <rect x="406" y="100" width="128" height="10" rx="5" fill="#f2bc52"/>
+                    <rect x="406" y="124" width="304" height="6" rx="3" fill="rgba(255,255,255,0.12)"/>
+                    <rect x="406" y="124" width="212" height="6" rx="3" fill="#22d3ee"/>
+                    <circle cx="618" cy="127" r="9" fill="#fcf7f0" stroke="#22d3ee" stroke-width="3"/>
+                    <rect x="406" y="158" width="304" height="6" rx="3" fill="rgba(255,255,255,0.12)"/>
+                    <rect x="406" y="158" width="166" height="6" rx="3" fill="#f2bc52"/>
+                    <circle cx="572" cy="161" r="9" fill="#fcf7f0" stroke="#f2bc52" stroke-width="3"/>
+                    <rect x="406" y="192" width="90" height="44" rx="10" fill="rgba(242,188,82,0.14)" stroke="rgba(242,188,82,0.4)"/>
+                    <text x="451" y="219" text-anchor="middle" fill="#f2bc52" font-family="monospace" font-size="13" font-weight="700">2D PNG</text>
+                    <rect x="512" y="192" width="90" height="44" rx="10" fill="rgba(34,211,238,0.14)" stroke="rgba(34,211,238,0.4)"/>
+                    <text x="557" y="219" text-anchor="middle" fill="#22d3ee" font-family="monospace" font-size="13" font-weight="700">3D VIEW</text>
+                    <rect x="618" y="192" width="92" height="44" rx="10" fill="rgba(217,45,52,0.22)" stroke="rgba(217,45,52,0.55)"/>
+                    <text x="664" y="219" text-anchor="middle" fill="#fcf7f0" font-family="monospace" font-size="13" font-weight="700">EXPORT</text>
+                    <text x="406" y="264" fill="#c7b8a8" font-family="monospace" font-size="11" letter-spacing="1.2">CUSTOM DIAL · FILTRI · LAYER LIVE</text>
+                  </svg>
+                  <span class="eco-banner-badge eco-banner-badge--sandbox" data-i18n="ecoSandboxBadge">SANDBOX 2D / 3D · GRATIS</span>
+                </div>
                 <div class="eco-head">
                   <div class="eco-icon" aria-hidden="true">
                     <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
@@ -434,6 +499,12 @@
                 <p class="eco-desc" data-i18n="ecoLabDesc">
                   Carica una tua immagine o prova un preset demo, aggiungi testo personalizzato, regola filtri, ispessisci l’ispezione 3D, vedi una stima indicativa dei componenti ed esporta il render.
                 </p>
+                <div class="eco-specs">
+                  <span class="eco-chip" data-i18n="ecoLabFeat1">Preview 2D / 3D</span>
+                  <span class="eco-chip" data-i18n="ecoLabFeat2">Casio &amp; Console</span>
+                  <span class="eco-chip" data-i18n="ecoLabFeat3">Upload &amp; Testo</span>
+                  <span class="eco-chip" data-i18n="ecoLabFeat4">Export Render</span>
+                </div>
               </div>
               <a href="https://configuratore-five.vercel.app/" data-studio-url="https://configuratore-five.vercel.app/" target="_blank" rel="noopener noreferrer" class="eco-link">
                 <span data-i18n="ecoLabCta">Apri il Sandbox 2D</span>
@@ -490,8 +561,42 @@
               </a>
             </div>
 
-            <div class="eco-card reveal" id="shops" data-tilt>
+            <div class="eco-card eco-card--ebay reveal" id="shops" data-tilt>
               <div>
+                <div class="eco-banner eco-banner--ebay">
+                  <svg class="eco-banner-art" viewBox="0 0 840 360" role="img" aria-label="Profilo collezionista privato eBay RetroAvia con badge 100% feedback positivi">
+                    <defs>
+                      <linearGradient id="ebBg" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#191012"/>
+                        <stop offset="55%" stop-color="#141118"/>
+                        <stop offset="100%" stop-color="#1d160c"/>
+                      </linearGradient>
+                    </defs>
+                    <rect width="840" height="360" fill="url(#ebBg)"/>
+                    <!-- eBay four-color accent bar -->
+                    <rect x="64" y="64" width="160" height="10" rx="5" fill="#e53238"/>
+                    <rect x="234" y="64" width="160" height="10" rx="5" fill="#0064d2"/>
+                    <rect x="404" y="64" width="160" height="10" rx="5" fill="#f5af02"/>
+                    <rect x="574" y="64" width="160" height="10" rx="5" fill="#86b817"/>
+                    <!-- Wordmark Card -->
+                    <rect x="64" y="96" width="380" height="200" rx="22" fill="rgba(24,19,17,0.92)" stroke="rgba(255,236,204,0.16)" stroke-width="1.5"/>
+                    <text x="102" y="176" font-family="sans-serif" font-size="68" font-weight="800" letter-spacing="-2">
+                      <tspan fill="#e53238">e</tspan><tspan fill="#3b82f6">b</tspan><tspan fill="#f5af02">a</tspan><tspan fill="#86b817">y</tspan>
+                    </text>
+                    <text x="104" y="216" fill="#fcf7f0" font-family="monospace" font-size="16" font-weight="700" letter-spacing="1.5">@RETROAVIA</text>
+                    <rect x="104" y="236" width="218" height="32" rx="16" fill="rgba(134,184,23,0.16)" stroke="rgba(134,184,23,0.5)" stroke-width="1.2"/>
+                    <text x="213" y="257" text-anchor="middle" fill="#bef264" font-family="monospace" font-size="13" font-weight="700">100% FEEDBACK POSITIVI</text>
+                    <!-- Collector Parcel Card -->
+                    <rect x="472" y="96" width="262" height="200" rx="22" fill="rgba(25,20,16,0.92)" stroke="rgba(245,175,2,0.34)" stroke-width="1.5"/>
+                    <rect x="536" y="130" width="134" height="86" rx="14" fill="#231a14" stroke="#f2bc52" stroke-width="2"/>
+                    <path d="M536 164 H670 M603 130 V216" stroke="rgba(242,188,82,0.45)" stroke-width="2"/>
+                    <circle cx="662" cy="138" r="18" fill="#181311" stroke="#86b817" stroke-width="2.5"/>
+                    <path d="m654 138 6 6 11-12" fill="none" stroke="#86b817" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+                    <text x="603" y="248" text-anchor="middle" fill="#fcf7f0" font-family="sans-serif" font-size="14" font-weight="700">Spedizione Tracciata</text>
+                    <text x="603" y="270" text-anchor="middle" fill="#c7b8a8" font-family="monospace" font-size="12">ITALIA &amp; UNIONE EUROPEA</text>
+                  </svg>
+                  <span class="eco-banner-badge eco-banner-badge--ebay" data-i18n="ecoEbayBadge">eBay · 100% FEEDBACK</span>
+                </div>
                 <div class="eco-head">
                   <div class="eco-icon" aria-hidden="true">
                     <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
@@ -506,6 +611,11 @@
                 <p class="eco-desc" data-i18n="ecoEbayDesc">
                   Cessione occasionale tra privati di alcuni orologi e prototipi 3D dalla collezione personale, con spedizione tracciata tra appassionati in Italia e UE.
                 </p>
+                <div class="eco-specs">
+                  <span class="eco-chip" data-i18n="ecoEbayFeat1">100% Positivi</span>
+                  <span class="eco-chip" data-i18n="ecoEbayFeat2">Pezzi Unici</span>
+                  <span class="eco-chip" data-i18n="ecoEbayFeat3">Corriere IT / UE</span>
+                </div>
               </div>
               <a href="https://www.ebay.it/usr/retroavia" target="_blank" rel="noopener noreferrer" class="eco-link">
                 <span data-i18n="ecoEbayCta">Vedi profilo eBay</span>
@@ -516,8 +626,36 @@
               </a>
             </div>
 
-            <div class="eco-card reveal" data-tilt>
+            <div class="eco-card eco-card--wallapop reveal" data-tilt>
               <div>
+                <div class="eco-banner eco-banner--wallapop">
+                  <svg class="eco-banner-art" viewBox="0 0 840 360" role="img" aria-label="Bacheca privata Wallapop RetroAvia con valutazione 4.9 stelle e oltre 100 scambi">
+                    <defs>
+                      <linearGradient id="wlBg" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#071d1b"/>
+                        <stop offset="55%" stop-color="#0c1718"/>
+                        <stop offset="100%" stop-color="#171412"/>
+                      </linearGradient>
+                    </defs>
+                    <rect width="840" height="360" fill="url(#wlBg)"/>
+                    <circle cx="210" cy="180" r="145" fill="rgba(19,193,172,0.12)"/>
+                    <!-- Left: Wallapop Stylized Emblem & Wordmark -->
+                    <rect x="64" y="72" width="404" height="216" rx="24" fill="rgba(11,26,25,0.9)" stroke="rgba(19,193,172,0.45)" stroke-width="1.8"/>
+                    <circle cx="136" cy="154" r="36" fill="#13c1ac"/>
+                    <path d="M117 139 L126 171 L136 146 L146 171 L155 139" fill="none" stroke="#06211e" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <text x="192" y="166" fill="#13c1ac" font-family="sans-serif" font-size="42" font-weight="800" letter-spacing="-1">wallapop</text>
+                    <text x="194" y="196" fill="#fcf7f0" font-family="monospace" font-size="14" font-weight="700">PROFILO COLLEZIONISTA</text>
+                    <rect x="100" y="220" width="328" height="40" rx="12" fill="rgba(19,193,172,0.14)" stroke="rgba(19,193,172,0.38)" stroke-width="1.2"/>
+                    <text x="264" y="245" text-anchor="middle" fill="#6ee7d8" font-family="monospace" font-size="14" font-weight="700">100+ SCAMBI &amp; CESSIONI PRIVATE</text>
+                    <!-- Right: Rating Card -->
+                    <rect x="496" y="72" width="280" height="216" rx="24" fill="rgba(24,19,17,0.92)" stroke="rgba(242,188,82,0.36)" stroke-width="1.5"/>
+                    <text x="636" y="156" text-anchor="middle" fill="#f2bc52" font-family="sans-serif" font-size="60" font-weight="800">4,9★</text>
+                    <text x="636" y="194" text-anchor="middle" fill="#fcf7f0" font-family="sans-serif" font-size="15" font-weight="700">Media Recensioni</text>
+                    <rect x="546" y="216" width="180" height="36" rx="18" fill="rgba(242,188,82,0.12)" stroke="rgba(242,188,82,0.4)" stroke-width="1.2"/>
+                    <text x="636" y="239" text-anchor="middle" fill="#f2bc52" font-family="monospace" font-size="12" font-weight="700">CHAT DIRETTA · UE</text>
+                  </svg>
+                  <span class="eco-banner-badge eco-banner-badge--wallapop" data-i18n="ecoWallapopBadge">WALLAPOP · 4,9★</span>
+                </div>
                 <div class="eco-head">
                   <div class="eco-icon" aria-hidden="true">
                     <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
@@ -530,6 +668,11 @@
                 <p class="eco-desc" data-i18n="ecoWallapopDesc">
                   Annunci tra privati e collezionisti con oltre 100 scambi/cessioni occasionali concluse positivamente: Casio mod, custodie 3D e console della mia raccolta.
                 </p>
+                <div class="eco-specs">
+                  <span class="eco-chip" data-i18n="ecoWallapopFeat1">4,9★ Media</span>
+                  <span class="eco-chip" data-i18n="ecoWallapopFeat2">100+ Scambi</span>
+                  <span class="eco-chip" data-i18n="ecoWallapopFeat3">Tra Privati</span>
+                </div>
               </div>
               <a href="https://it.wallapop.com/user/retroa-445893284" target="_blank" rel="noopener noreferrer" class="eco-link">
                 <span data-i18n="ecoWallapopCta">Apri annunci Wallapop</span>
@@ -1007,21 +1150,6 @@
             </button>
           </div>
 
-          <!-- Ultimi Reel 9:16 Strip -->
-          <div class="reels-strip-wrap reveal" id="reelsStripSection">
-            <div class="reels-strip-head">
-              <div>
-                <p class="eyebrow" data-i18n="reelsEyebrow">Dal Profilo @retroavia_</p>
-                <h3 class="reels-strip-title" data-i18n="reelsTitle">Ultimi Reel dal Banco</h3>
-              </div>
-              <a href="https://www.instagram.com/retroavia_/reels/" target="_blank" rel="noopener noreferrer" class="eco-link">
-                <span data-i18n="reelsAllCta">Tutti i Reel</span>
-                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
-              </a>
-            </div>
-            <div class="reels-strip" id="reelsStrip"></div>
-          </div>
-
           <div class="gallery-more reveal">
             <button type="button" class="btn btn-secondary gallery-expand-mobile" id="galleryExpandMobileBtn">
               <span data-i18n="galleryExpandMobile">Mostra altre 6 foto</span>
@@ -1036,6 +1164,21 @@
                 <path d="m12 5 7 7-7 7" />
               </svg>
             </a>
+          </div>
+
+          <!-- Ultimi Reel 9:16 Strip -->
+          <div class="reels-strip-wrap reveal" id="reelsStripSection">
+            <div class="reels-strip-head">
+              <div>
+                <p class="eyebrow" data-i18n="reelsEyebrow">Dal Profilo @retroavia_</p>
+                <h3 class="reels-strip-title" data-i18n="reelsTitle">Ultimi Reel dal Banco</h3>
+              </div>
+              <a href="https://www.instagram.com/retroavia_/reels/" target="_blank" rel="noopener noreferrer" class="eco-link">
+                <span data-i18n="reelsAllCta">Tutti i Reel</span>
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+              </a>
+            </div>
+            <div class="reels-strip" id="reelsStrip"></div>
           </div>
         </div>
       </section>
@@ -1217,7 +1360,7 @@
           <div class="support-card reveal" data-tilt>
             <div class="support-info">
               <div class="support-badge-row">
-                <div class="support-icon" aria-hidden="true">
+                <div class="support-icon support-icon--kofi" aria-hidden="true">
                   <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M10 2v2" />
                     <path d="M14 2v2" />
@@ -1225,6 +1368,7 @@
                     <path d="M6 2v2" />
                   </svg>
                 </div>
+                <span class="support-kofi-tag">KO-FI</span>
                 <span class="eco-pill" data-i18n="supportBadge">Supporto Volontario · Progetto Hobbistico</span>
               </div>
               <h3 class="support-title" data-i18n="supportTitle">Ti è piaciuto il Sandbox gratuito o il gioco?</h3>
@@ -1419,7 +1563,7 @@
             <div class="studio-spinner" aria-hidden="true"></div>
             <span data-i18n="studioLoading">Caricamento RetroAvia Studio…</span>
           </div>
-          <iframe id="studioFrame" class="studio-frame" title="RetroAvia Studio Workspace" allow="clipboard-write"></iframe>
+          <iframe id="studioFrame" class="studio-frame" title="RetroAvia Studio Workspace" allow="clipboard-write" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-downloads"></iframe>
         </div>
       </div>
     </div>
@@ -1459,7 +1603,7 @@
     </button>
     <div class="toast glass-surface" id="toast" role="status" aria-live="polite"></div>
 
-    <script src="./story-card.js?v=12" defer></script>
-    <script src="./app.js?v=12" defer></script>
+    <script src="./story-card.js?v=13" defer></script>
+    <script src="./app.js?v=13" defer></script>
   </body>
 </html>

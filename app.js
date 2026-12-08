@@ -1,6 +1,11 @@
 (() => {
   'use strict';
 
+  const gfStyles = document.getElementById('gfStyles');
+  if (gfStyles && gfStyles.media !== 'all') {
+    gfStyles.media = 'all';
+  }
+
   const CONFIGURATOR_BASE = 'https://configuratore-five.vercel.app';
   const EMAIL = 'retroaviaofficial@gmail.com';
   const SUPPORT_URL = 'https://ko-fi.com/retroavia';
@@ -111,6 +116,7 @@
       skipToContent: 'Vai al contenuto principale',
       navCreations: 'Creazioni',
       navEcosystem: 'Sandbox & Archivi',
+      navCommunity: 'Community',
       navGallery: 'Galleria',
       navFaq: 'FAQ',
       navContact: 'Contatti',
@@ -194,6 +200,19 @@
       ecoWallapopDesc:
         'Annunci tra privati e collezionisti con oltre 100 scambi e cessioni occasionali concluse positivamente: Casio mod, custodie 3D e console della mia raccolta.',
       ecoWallapopCta: 'Apri annunci Wallapop',
+      ecoSandboxBadge: 'SANDBOX 2D / 3D · GRATIS',
+      ecoLabFeat1: 'Preview 2D / 3D',
+      ecoLabFeat2: 'Casio & Console',
+      ecoLabFeat3: 'Upload & Testo',
+      ecoLabFeat4: 'Export Render',
+      ecoEbayBadge: 'eBay · 100% FEEDBACK',
+      ecoEbayFeat1: '100% Positivi',
+      ecoEbayFeat2: 'Pezzi Unici',
+      ecoEbayFeat3: 'Corriere IT / UE',
+      ecoWallapopBadge: 'WALLAPOP · 4,9★',
+      ecoWallapopFeat1: '4,9★ Media',
+      ecoWallapopFeat2: '100+ Scambi',
+      ecoWallapopFeat3: 'Tra Privati',
       galleryEyebrow: 'Archivio del banco',
       galleryTitle: 'Creazioni reali, foto senza filtri',
       filterAll: 'Tutti',
@@ -360,6 +379,7 @@
       skipToContent: 'Skip to main content',
       navCreations: 'Creations',
       navEcosystem: 'Sandbox & Archives',
+      navCommunity: 'Community',
       navGallery: 'Gallery',
       navFaq: 'FAQ',
       navContact: 'Contact',
@@ -443,6 +463,19 @@
       ecoWallapopDesc:
         'Private collector swaps and listings backed by 100+ positive community exchanges: custom Casios, 3D cases, stands, and modded handhelds.',
       ecoWallapopCta: 'Open Wallapop listings',
+      ecoSandboxBadge: '2D / 3D SANDBOX · FREE',
+      ecoLabFeat1: '2D / 3D Preview',
+      ecoLabFeat2: 'Casio & Consoles',
+      ecoLabFeat3: 'Upload & Text',
+      ecoLabFeat4: 'Export Render',
+      ecoEbayBadge: 'eBay · 100% FEEDBACK',
+      ecoEbayFeat1: '100% Positive',
+      ecoEbayFeat2: 'One-Off Pieces',
+      ecoEbayFeat3: 'Tracked IT / EU',
+      ecoWallapopBadge: 'WALLAPOP · 4.9★',
+      ecoWallapopFeat1: '4.9★ Rating',
+      ecoWallapopFeat2: '100+ Trades',
+      ecoWallapopFeat3: 'Private Collector',
       galleryEyebrow: 'Workbench archive',
       galleryTitle: 'Real builds, unfiltered photography',
       filterAll: 'All',
@@ -722,7 +755,9 @@
     resizeCanvas();
     window.addEventListener('resize', resizeCanvas, { passive: true });
 
-    const sparkCount = window.innerWidth < 768 ? 14 : 30;
+    const isMobileViewport = window.innerWidth < 768;
+    const sparkCount = isMobileViewport ? 10 : 24;
+    let particleFrameSkip = 0;
     for (let i = 0; i < sparkCount; i++) {
       sparks.push({
         x: Math.random() * cw,
@@ -775,6 +810,13 @@
     function drawParticles() {
       heroRafId = 0;
       if (!heroVisible || document.hidden) return;
+      if (isMobileViewport) {
+        particleFrameSkip = (particleFrameSkip + 1) & 1;
+        if (particleFrameSkip === 1) {
+          heroRafId = requestAnimationFrame(drawParticles);
+          return;
+        }
+      }
       if (ctx) paintHeroFrame();
       heroRafId = requestAnimationFrame(drawParticles);
     }
@@ -2526,22 +2568,55 @@
     }
   }
 
+  const HUB_CACHE_KEY = 'retroavia_hub_cache_v1';
+  const HUB_CACHE_TTL_MS = 5 * 60 * 1000;
+
+  function applyHubPayload(data) {
+    if (!data || typeof data !== 'object') return;
+    if (data.poll) hubState.poll = data.poll;
+    hubState.contest = data.contest || null;
+    hubState.tournament = data.tournament || null;
+    if (Array.isArray(data.hall_of_fame)) hubState.hall_of_fame = data.hall_of_fame;
+    if (data.workbench) hubState.workbench = data.workbench;
+    if (Array.isArray(data.reels) && data.reels.length) hubState.reels = data.reels;
+    renderWorkbench();
+    renderPoll();
+    renderContest();
+    renderHallOfFame();
+    renderReelsStrip();
+  }
+
   async function loadHubState() {
     try {
-      const data = await rpcCall('retroavia_get_state', { p_voter_id: voterId });
-      if (data.poll) hubState.poll = data.poll;
-      hubState.contest = data.contest || null;
-      hubState.tournament = data.tournament || null;
-      if (Array.isArray(data.hall_of_fame)) hubState.hall_of_fame = data.hall_of_fame;
-      if (data.workbench) hubState.workbench = data.workbench;
-      if (Array.isArray(data.reels) && data.reels.length) hubState.reels = data.reels;
-      renderWorkbench();
-      renderPoll();
-      renderContest();
-      renderHallOfFame();
-      renderReelsStrip();
+      const rawCache = sessionStorage.getItem(HUB_CACHE_KEY);
+      if (rawCache) {
+        const parsed = JSON.parse(rawCache);
+        if (
+          parsed &&
+          parsed.voterId === voterId &&
+          Date.now() - Number(parsed.ts || 0) < HUB_CACHE_TTL_MS &&
+          parsed.data
+        ) {
+          applyHubPayload(parsed.data);
+        }
+      }
     } catch {
-      /* keep graceful defaults when offline */
+      /* ignore corrupt or blocked sessionStorage */
+    }
+
+    try {
+      const data = await rpcCall('retroavia_get_state', { p_voter_id: voterId });
+      applyHubPayload(data);
+      try {
+        sessionStorage.setItem(
+          HUB_CACHE_KEY,
+          JSON.stringify({ ts: Date.now(), voterId, data }),
+        );
+      } catch {
+        /* ignore quota errors */
+      }
+    } catch {
+      /* keep cached or graceful defaults when offline */
     }
   }
 
@@ -2561,6 +2636,7 @@
       });
       if (data.poll) {
         hubState.poll = data.poll;
+        try { sessionStorage.removeItem(HUB_CACHE_KEY); } catch {}
         unlockPassport('hub');
         showToast(I18N[currentLang].pollVotedToast);
       }
@@ -2582,6 +2658,7 @@
       });
       if (data.contest) hubState.contest = data.contest;
       if (data.tournament) hubState.tournament = data.tournament;
+      try { sessionStorage.removeItem(HUB_CACHE_KEY); } catch {}
       unlockPassport('hub');
       showToast(I18N[currentLang].tourneyVotedToast);
     } catch (err) {

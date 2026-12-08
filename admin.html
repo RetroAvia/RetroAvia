@@ -4,11 +4,16 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="robots" content="noindex, nofollow" />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://jmtqixgtuavpjwkurakt.supabase.co; connect-src 'self' https://jmtqixgtuavpjwkurakt.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self';"
+    />
     <meta name="theme-color" content="#080606" />
     <title>RetroAvia Admin — Sondaggi, Immagini &amp; Torneo Community</title>
     <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
-    <link rel="stylesheet" href="./styles.css?v=12" />
-    <script src="./story-card.js?v=12" defer></script>
+    <link rel="stylesheet" href="./styles.css?v=13" />
+    <script src="./story-card.js?v=13" defer></script>
     <style>
       .admin-shell {
         width: min(100%, 66rem);
@@ -221,6 +226,48 @@
         border-top: 1px solid rgba(255, 255, 255, 0.08);
         margin: 0.35rem 0;
       }
+      .admin-card {
+        scroll-margin-top: 4.75rem;
+      }
+      .admin-quick-nav {
+        position: sticky;
+        top: 0.75rem;
+        z-index: 30;
+        display: flex;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        gap: 0.45rem;
+        padding: 0.55rem 0.65rem;
+        margin-bottom: 1.25rem;
+        border-radius: var(--radius-pill);
+        border: 1px solid rgba(242, 188, 82, 0.25);
+        background: rgba(16, 12, 11, 0.92);
+        backdrop-filter: blur(10px);
+        scrollbar-width: none;
+      }
+      .admin-quick-nav::-webkit-scrollbar {
+        display: none;
+      }
+      .admin-quick-pill {
+        flex: 0 0 auto;
+        padding: 0.36rem 0.78rem;
+        border-radius: var(--radius-pill);
+        border: 1px solid rgba(255, 236, 204, 0.14);
+        background: rgba(255, 236, 204, 0.05);
+        color: var(--ink-muted);
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        font-weight: 600;
+        text-decoration: none;
+        white-space: nowrap;
+        transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+      }
+      .admin-quick-pill:hover,
+      .admin-quick-pill:focus-visible {
+        color: #fff6df;
+        border-color: rgba(242, 188, 82, 0.52);
+        background: rgba(242, 188, 82, 0.14);
+      }
     </style>
   </head>
   <body>
@@ -257,8 +304,19 @@
 
       <!-- Dashboard -->
       <div id="dashboard" hidden>
+        <nav class="admin-quick-nav" aria-label="Navigazione sezioni admin">
+          <a href="#pollAdminCard" class="admin-quick-pill">Sondaggio</a>
+          <a href="#contestAdminCard" class="admin-quick-pill">Sfida &amp; Regole</a>
+          <a href="#tournamentAdminCard" class="admin-quick-pill">Regia Torneo</a>
+          <a href="#entriesAdminCard" class="admin-quick-pill">Proposte</a>
+          <a href="#workbenchAdminCard" class="admin-quick-pill">Banco Live</a>
+          <a href="#hofAdminCard" class="admin-quick-pill">Albo d'Oro</a>
+          <a href="#reelsAdminCard" class="admin-quick-pill">Reel 9:16</a>
+          <a href="#securityAdminCard" class="admin-quick-pill">PIN</a>
+        </nav>
+
         <!-- Poll Manager -->
-        <section class="admin-card">
+        <section class="admin-card" id="pollAdminCard">
           <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; margin-bottom: 1rem;">
             <div>
               <p class="eyebrow">Sondaggio Live Community</p>
@@ -310,7 +368,7 @@
         </section>
 
         <!-- Contest Settings & Mixed Scoring -->
-        <section class="admin-card">
+        <section class="admin-card" id="contestAdminCard">
           <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; margin-bottom: 1rem;">
             <div>
               <p class="eyebrow">Sfida Creativa &amp; Regole Torneo (Art. 6 lett. a D.P.R. 430/2001)</p>
@@ -422,7 +480,7 @@
         </section>
 
         <!-- Contest Submissions & Manual Contenders -->
-        <section class="admin-card">
+        <section class="admin-card" id="entriesAdminCard">
           <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; margin-bottom: 1rem;">
             <div>
               <p class="eyebrow">Proposte &amp; Partecipanti</p>
@@ -580,7 +638,7 @@
         </section>
 
         <!-- Security PIN -->
-        <section class="admin-card">
+        <section class="admin-card" id="securityAdminCard">
           <p class="eyebrow">Sicurezza</p>
           <h2 style="font-size: 1.2rem; font-weight: 800; margin-bottom: 0.85rem;">Cambia PIN Admin</h2>
           <form id="pinChangeForm" style="display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center;">
@@ -654,7 +712,7 @@
             }),
           });
           const data = await res.json().catch(() => ({}));
-          if (!res.ok) throw new Error(data.message || data.error || 'Errore richiesta');
+          if (!res.ok || data?.ok === false) throw new Error(data?.message || data?.error || 'Errore richiesta');
           if (Array.isArray(data.delete_paths) && data.delete_paths.length) {
             cleanupDeletedPaths(data.delete_paths);
           }
