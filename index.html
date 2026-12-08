@@ -62,7 +62,7 @@
       href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="./styles.css?v=9" />
+    <link rel="stylesheet" href="./styles.css?v=10" />
   </head>
   <body>
     <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
@@ -546,7 +546,13 @@
       <section class="section" id="lab-hub">
         <div class="container">
           <div class="section-head reveal">
-            <p class="eyebrow" data-i18n="hubEyebrow">Interagisci col Laboratorio</p>
+            <div class="hub-eyebrow-row">
+              <p class="eyebrow" data-i18n="hubEyebrow">Interagisci col Laboratorio</p>
+              <span class="hub-live-beacon" id="hubTournamentBeacon" hidden>
+                <span class="hub-live-dot" aria-hidden="true"></span>
+                <span data-i18n="tourneyLivePill">TORNEO LIVE</span>
+              </span>
+            </div>
             <h2 class="section-title" data-i18n="hubTitle">Trova il tuo pezzo ideale o scegli il prossimo tema</h2>
             <p class="section-subtitle" data-i18n="hubSubtitle">
               Rispondi a 3 domande lampo per lanciare il modello giusto nel Sandbox 2D oppure vota la prossima grafica Casio che vedrai nascere al banco.
@@ -623,7 +629,7 @@
             </div>
           </div>
 
-          <!-- Legal Creative Challenge Card (controllable ON/OFF live from admin.html) -->
+          <!-- Legal Creative Challenge / Live Tournament / Champion Showcase Card (controllable live from admin.html) -->
           <div class="hub-card contest-card reveal" id="contestCard" hidden data-tilt>
             <div class="hub-card-head">
               <div class="contest-head-left">
@@ -645,9 +651,9 @@
             </div>
 
             <div>
-              <h3 class="hub-title" id="contestTitleEl">Sfida Creativa della Community — Proponi il prossimo Casio</h3>
+              <h3 class="hub-title" id="contestTitleEl">Sfida Creativa della Community — Casio, Game Boy &amp; Stampa 3D</h3>
               <p class="hub-desc" id="contestDescEl">
-                Descrivi o crea nel Sandbox 2D la tua idea di quadrante più originale. Nessun acquisto richiesto e nessuna estrazione a sorte: il concept selezionato per merito creativo diventa un prototipo reale al banco.
+                Carica la grafica del tuo quadrante Casio, una shell Game Boy, un oggetto 3D o un concept originale. Le proposte approvate si sfideranno in un torneo ad eliminazione diretta tra voti della community e valutazione del laboratorio.
               </p>
             </div>
 
@@ -658,55 +664,207 @@
               </p>
             </div>
 
-            <button type="button" class="btn btn-secondary btn-sm contest-toggle-btn" id="contestToggleBtn" aria-expanded="false" aria-controls="contestCollapsible">
-              <span>Partecipa alla Sfida (Apri modulo)</span>
-              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-            </button>
+            <!-- Phase 1: Submissions Form -->
+            <div id="contestSubmissionsView">
+              <button type="button" class="btn btn-secondary btn-sm contest-toggle-btn" id="contestToggleBtn" aria-expanded="false" aria-controls="contestCollapsible">
+                <span>Partecipa alla Sfida (Apri modulo)</span>
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
 
-            <div class="contest-collapsible" id="contestCollapsible">
-              <form class="contest-form" id="contestForm">
-              <div class="contest-grid-fields">
-                <label class="contest-field">
-                  <span data-i18n="contestLblNick">Il tuo nome o nickname *</span>
-                  <input type="text" id="contestNickname" class="contest-input" required maxlength="80" placeholder="Es. Marco / PixelCollector" />
-                </label>
-                <label class="contest-field">
-                  <span data-i18n="contestLblIg">Profilo Instagram (per taggarti)</span>
-                  <input type="text" id="contestInstagram" class="contest-input" maxlength="80" placeholder="@tuoprofilo" />
-                </label>
-                <label class="contest-field">
-                  <span data-i18n="contestLblTheme">Titolo della tua idea Casio *</span>
-                  <input type="text" id="contestThemeTitle" class="contest-input" required maxlength="140" placeholder="Es. Casio F-91WS Crystal Cyber Gundam" />
-                </label>
-                <label class="contest-field">
-                  <span data-i18n="contestLblEmail">Email (facoltativa, solo contatto esito)</span>
-                  <input type="email" id="contestEmail" class="contest-input" maxlength="120" placeholder="nome@email.it" />
-                </label>
+              <div class="contest-collapsible" id="contestCollapsible">
+                <form class="contest-form" id="contestForm">
+                  <div class="contest-grid-fields">
+                    <label class="contest-field">
+                      <span data-i18n="contestLblNick">Il tuo nome o nickname *</span>
+                      <input type="text" id="contestNickname" class="contest-input" required maxlength="80" placeholder="Es. Marco / PixelCollector" />
+                    </label>
+                    <label class="contest-field">
+                      <span data-i18n="contestLblIg">Profilo Instagram (per taggarti)</span>
+                      <input type="text" id="contestInstagram" class="contest-input" maxlength="80" placeholder="@tuoprofilo" />
+                    </label>
+                    <label class="contest-field">
+                      <span data-i18n="contestLblTheme">Titolo della tua idea *</span>
+                      <input type="text" id="contestThemeTitle" class="contest-input" required maxlength="140" placeholder="Es. Casio F-91WS Cyber Gundam / Shell Gengar 3D" />
+                    </label>
+                    <label class="contest-field">
+                      <span data-i18n="contestLblCategory">Categoria creazione *</span>
+                      <select id="contestCategory" class="contest-input" required>
+                        <option value="casio" data-i18n="catCasio">Quadrante Casio</option>
+                        <option value="gameboy" data-i18n="catGameboy">Shell Game Boy</option>
+                        <option value="3d" data-i18n="cat3d">Stampa 3D</option>
+                        <option value="other" data-i18n="catOther">Altro Concept</option>
+                      </select>
+                    </label>
+                  </div>
+
+                  <label class="contest-field">
+                    <span data-i18n="contestLblEmail">Email (facoltativa, solo contatto esito)</span>
+                    <input type="email" id="contestEmail" class="contest-input" maxlength="120" placeholder="nome@email.it" />
+                  </label>
+
+                  <label class="contest-field">
+                    <span data-i18n="contestLblIdea">Descrivi la tua idea o grafica *</span>
+                    <textarea id="contestIdea" class="contest-textarea" rows="3" required maxlength="1500" placeholder="Colori, modello Casio o console consigliato, dettagli del quadrante/scocca o mood del Reel..."></textarea>
+                  </label>
+
+                  <div class="contest-field">
+                    <span data-i18n="contestLblImage">Immagine grafica o concept * (obbligatoria · PNG, JPG, WebP)</span>
+                    <input type="file" id="contestImageInput" accept="image/png,image/jpeg,image/webp,image/gif" hidden />
+                    <div class="contest-upload-zone" id="contestUploadZone" role="button" tabindex="0" aria-label="Carica immagine grafica o concept">
+                      <div class="contest-upload-empty" id="contestUploadEmpty">
+                        <div class="contest-upload-icon" aria-hidden="true">
+                          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                            <polyline points="17 8 12 3 7 8" />
+                            <line x1="12" x2="12" y1="3" y2="15" />
+                          </svg>
+                        </div>
+                        <strong data-i18n="contestUploadTitle">Trascina qui la tua grafica o tocca per caricarla</strong>
+                        <span class="contest-upload-sub" data-i18n="contestUploadSub">Ottimizzazione automatica nel browser · Quadranti, render 3D, bozze o foto</span>
+                      </div>
+                      <div class="contest-upload-preview" id="contestUploadPreview" hidden>
+                        <img id="contestPreviewImg" src="" alt="Anteprima grafica caricata" class="contest-upload-thumb" />
+                        <div class="contest-upload-info">
+                          <strong id="contestUploadName">Immagine pronta</strong>
+                          <span id="contestUploadMeta" class="contest-upload-meta"></span>
+                          <div class="contest-upload-actions">
+                            <button type="button" class="btn btn-secondary btn-sm" id="contestChangeImgBtn" data-i18n="contestChangeImg">Cambia immagine</button>
+                            <button type="button" class="btn btn-secondary btn-sm" id="contestRemoveImgBtn" data-i18n="contestRemoveImg">Rimuovi</button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <label class="contest-check-row">
+                    <input type="checkbox" id="contestRuleCheck" required />
+                    <span data-i18n="contestAgreeText">Confermo che l’idea è una proposta creativa gratuita senza alcun costo o vincolo commerciale.</span>
+                  </label>
+
+                  <div class="contest-submit-row">
+                    <button type="submit" class="btn btn-primary btn-sm" id="contestSubmitBtn">
+                      <span data-i18n="contestSubmitCta">Invia proposta alla Sfida Creativa</span>
+                      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+                    </button>
+                    <span class="contest-feedback" id="contestFeedback" role="status" aria-live="polite"></span>
+                  </div>
+                </form>
               </div>
+            </div>
 
-              <label class="contest-field">
-                <span data-i18n="contestLblIdea">Descrivi la tua idea o grafica *</span>
-                <textarea id="contestIdea" class="contest-textarea" rows="3" required maxlength="1500" placeholder="Colori, modello Casio consigliato, dettagli del quadrante o mood del Reel..."></textarea>
-              </label>
+            <!-- Phase 2: Live Knockout Tournament -->
+            <div id="contestTournamentView" class="tourney-view" hidden>
+              <div class="tourney-stepper" id="tourneyStepper" aria-label="Avanzamento Torneo"></div>
 
-              <label class="contest-field">
-                <span data-i18n="contestLblLink">Link condiviso dal Sandbox 2D (facoltativo)</span>
-                <input type="url" id="contestSandboxLink" class="contest-input" maxlength="400" placeholder="https://configuratore-five.vercel.app/..." />
-              </label>
-
-              <label class="contest-check-row">
-                <input type="checkbox" id="contestRuleCheck" required />
-                <span data-i18n="contestAgreeText">Confermo che l’idea è una proposta creativa gratuita senza alcun costo o vincolo commerciale.</span>
-              </label>
-
-              <div class="contest-submit-row">
-                <button type="submit" class="btn btn-primary btn-sm" id="contestSubmitBtn">
-                  <span data-i18n="contestSubmitCta">Invia proposta alla Sfida Creativa</span>
-                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+              <div class="tourney-info-bar">
+                <div class="tourney-meta-pills">
+                  <span class="eco-pill" id="tourneyFormulaPill">50% Community · 50% Giuria</span>
+                  <span class="eco-pill" id="tourneyVotesPill">0 voti nel torneo</span>
+                </div>
+                <button type="button" class="btn btn-secondary btn-sm" id="tourneyShareBtn">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/></svg>
+                  <span data-i18n="tourneyShareCta">Condividi Torneo</span>
                 </button>
-                <span class="contest-feedback" id="contestFeedback" role="status" aria-live="polite"></span>
               </div>
-              </form>
+
+              <div class="tourney-tabs" role="tablist" aria-label="Vista Torneo">
+                <button type="button" class="tourney-tab is-active" data-tourney-tab="duels" role="tab" aria-selected="true" data-i18n="tourneyTabDuels">Sfide Live</button>
+                <button type="button" class="tourney-tab" data-tourney-tab="bracket" role="tab" aria-selected="false" data-i18n="tourneyTabBracket">Tabellone Completo</button>
+              </div>
+
+              <div id="tourneyDuelsPanel" class="tourney-duels-panel">
+                <div id="tourneyDuelsGrid" class="tourney-duels-grid"></div>
+                <div id="tourneyByeStrip" class="tourney-bye-strip" hidden></div>
+              </div>
+
+              <div id="tourneyBracketPanel" class="tourney-bracket-panel" hidden>
+                <div id="tourneyBracketTree" class="bracket-scroll"></div>
+              </div>
+            </div>
+
+            <!-- Phase 3: Champion Showcase + RetroAvia Golden Cup -->
+            <div id="contestChampionView" class="champion-view" hidden>
+              <div class="champion-stage">
+                <div class="champion-spotlight" aria-hidden="true"></div>
+
+                <div class="champion-cup-wrap">
+                  <span class="champion-kicker" data-i18n="champKicker">Vincitore Ufficiale · RetroAvia Cup</span>
+                  <svg class="champion-cup-svg" viewBox="0 0 220 210" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Coppa RetroAvia">
+                    <defs>
+                      <linearGradient id="cupGoldMain" x1="30" y1="16" x2="190" y2="165" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#fff4c8" />
+                        <stop offset="28%" stop-color="#f2bc52" />
+                        <stop offset="68%" stop-color="#c9851e" />
+                        <stop offset="100%" stop-color="#7b4b08" />
+                      </linearGradient>
+                      <linearGradient id="cupGoldRim" x1="56" y1="22" x2="164" y2="38" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#fff9df" />
+                        <stop offset="50%" stop-color="#f2bc52" />
+                        <stop offset="100%" stop-color="#b47314" />
+                      </linearGradient>
+                      <linearGradient id="cupCrimson" x1="90" y1="54" x2="130" y2="108" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#f25c54" />
+                        <stop offset="55%" stop-color="#d92d34" />
+                        <stop offset="100%" stop-color="#7f1217" />
+                      </linearGradient>
+                      <linearGradient id="cupPlaque" x1="54" y1="166" x2="166" y2="196" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#261c17" />
+                        <stop offset="50%" stop-color="#140f0d" />
+                        <stop offset="100%" stop-color="#2b2019" />
+                      </linearGradient>
+                    </defs>
+                    <!-- Left & Right Winged Handles -->
+                    <path d="M58 42 C24 40 20 82 44 96 C54 102 64 98 70 88" stroke="url(#cupGoldMain)" stroke-width="8.5" stroke-linecap="round" />
+                    <path d="M162 42 C196 40 200 82 176 96 C166 102 156 98 150 88" stroke="url(#cupGoldMain)" stroke-width="8.5" stroke-linecap="round" />
+                    <path d="M40 50 L24 44 L34 62 L20 64 L36 76" stroke="#fff1c1" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.8" />
+                    <path d="M180 50 L196 44 L186 62 L200 64 L184 76" stroke="#fff1c1" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.8" />
+                    <!-- Cup Chalice -->
+                    <path d="M58 30 H162 L152 84 C147 112 130 128 110 130 C90 128 73 112 68 84 L58 30 Z" fill="url(#cupGoldMain)" stroke="#fff2c6" stroke-width="1.8" />
+                    <ellipse cx="110" cy="30" rx="52" ry="9" fill="url(#cupGoldRim)" stroke="#fff6d4" stroke-width="1.6" />
+                    <ellipse cx="110" cy="30" rx="42" ry="5.5" fill="#4b2c06" opacity="0.72" />
+                    <!-- Specular vertical highlight -->
+                    <path d="M74 42 C76 74 84 102 96 116" stroke="#fff9df" stroke-width="3.5" stroke-linecap="round" opacity="0.48" />
+                    <!-- Crimson Enamel RetroAvia Crest -->
+                    <polygon points="110,50 132,63 128,91 110,103 92,91 88,63" fill="url(#cupCrimson)" stroke="#fff2c6" stroke-width="2" />
+                    <!-- Pixel / Wing Emblem inside Crest -->
+                    <path d="M98 76 L110 64 L122 76 L110 88 Z" fill="#f2bc52" />
+                    <rect x="106.5" y="72.5" width="7" height="7" rx="1" fill="#080606" />
+                    <!-- Stem & Collar -->
+                    <rect x="97" y="128" width="26" height="9" rx="4" fill="url(#cupGoldMain)" stroke="#fff1c1" stroke-width="1.2" />
+                    <path d="M101 137 H119 L126 154 H94 L101 137 Z" fill="url(#cupGoldMain)" />
+                    <!-- Tiered Pedestal Base -->
+                    <rect x="74" y="153" width="72" height="10" rx="3" fill="url(#cupGoldMain)" stroke="#fff1c1" stroke-width="1.2" />
+                    <rect x="52" y="163" width="116" height="32" rx="6" fill="url(#cupPlaque)" stroke="url(#cupGoldMain)" stroke-width="2.2" />
+                    <rect x="64" y="169" width="92" height="20" rx="3" fill="#0d0a09" stroke="#f2bc52" stroke-width="1" stroke-opacity="0.65" />
+                    <text x="110" y="182.5" text-anchor="middle" fill="#f2bc52" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" letter-spacing="1.4">RETROAVIA CUP</text>
+                    <!-- Sparkles -->
+                    <path d="M40 22 L42.5 28.5 L49 31 L42.5 33.5 L40 40 L37.5 33.5 L31 31 L37.5 28.5 Z" fill="#fff4c8" opacity="0.9" />
+                    <path d="M180 18 L182 23 L187 25 L182 27 L180 32 L178 27 L173 25 L178 23 Z" fill="#f2bc52" opacity="0.85" />
+                  </svg>
+                </div>
+
+                <div class="champion-pedestal" id="championPedestal"></div>
+
+                <div class="champion-actions">
+                  <button type="button" class="btn btn-primary btn-sm" id="championConfettiBtn">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></svg>
+                    <span data-i18n="champCelebrate">Festeggia</span>
+                  </button>
+                  <button type="button" class="btn btn-secondary btn-sm" id="championShareBtn">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/></svg>
+                    <span data-i18n="champShare">Condividi Vincitore</span>
+                  </button>
+                  <button type="button" class="btn btn-secondary btn-sm" id="championBracketToggleBtn" aria-expanded="false">
+                    <span data-i18n="champReviewBracket">Rivedi il Tabellone</span>
+                  </button>
+                </div>
+
+                <div id="championBracketWrap" class="champion-bracket-wrap" hidden>
+                  <div id="championBracketTree" class="bracket-scroll"></div>
+                </div>
+              </div>
+
+              <div class="runnerup-card" id="runnerUpCard" hidden></div>
             </div>
           </div>
         </div>
@@ -1253,6 +1411,7 @@
         <span data-i18n="dockGame">Gioco</span>
       </a>
       <a href="#lab-hub" data-dock-target="lab-hub" class="mobile-dock-item">
+        <span class="dock-live-dot" id="dockTournamentDot" hidden aria-hidden="true"></span>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
         <span data-i18n="dockVote">Vota</span>
       </a>
@@ -1272,6 +1431,6 @@
     </button>
     <div class="toast glass-surface" id="toast" role="status" aria-live="polite"></div>
 
-    <script src="./app.js?v=9" defer></script>
+    <script src="./app.js?v=10" defer></script>
   </body>
 </html>

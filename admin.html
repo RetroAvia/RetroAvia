@@ -5,12 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="robots" content="noindex, nofollow" />
     <meta name="theme-color" content="#080606" />
-    <title>RetroAvia Admin — Gestione Sondaggi &amp; Sfida Creativa</title>
+    <title>RetroAvia Admin — Sondaggi, Immagini &amp; Torneo Community</title>
     <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
-    <link rel="stylesheet" href="./styles.css?v=8" />
+    <link rel="stylesheet" href="./styles.css?v=10" />
     <style>
       .admin-shell {
-        width: min(100%, 62rem);
+        width: min(100%, 66rem);
         margin-inline: auto;
         padding: 2rem 1.25rem 4rem;
       }
@@ -46,23 +46,64 @@
       }
       .admin-opt-row {
         display: grid;
-        grid-template-columns: 9rem 1fr 1fr auto auto;
+        grid-template-columns: auto 8rem 1fr 1fr auto auto;
         gap: 0.55rem;
         align-items: center;
+        padding: 0.55rem;
+        border-radius: 0.85rem;
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        background: rgba(255, 255, 255, 0.02);
       }
-      @media (max-width: 760px) {
+      @media (max-width: 820px) {
         .admin-opt-row {
           grid-template-columns: 1fr;
-          padding: 0.75rem;
-          border-radius: 0.85rem;
-          background: rgba(255, 255, 255, 0.03);
+          padding: 0.8rem;
         }
+      }
+      .admin-opt-media {
+        display: flex;
+        align-items: center;
+        gap: 0.45rem;
+      }
+      .admin-thumb {
+        width: 3rem;
+        height: 3rem;
+        border-radius: 0.6rem;
+        border: 1px solid rgba(242, 188, 82, 0.35);
+        background: #080606;
+        object-fit: cover;
+        flex-shrink: 0;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--ink-muted);
       }
       .admin-entry-card {
         padding: 1rem;
         border-radius: 0.95rem;
         border: 1px solid var(--border-soft);
         background: var(--surface-2);
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.95rem;
+        align-items: flex-start;
+      }
+      .admin-entry-thumb {
+        width: 5.25rem;
+        height: 5.25rem;
+        border-radius: 0.75rem;
+        border: 1px solid rgba(242, 188, 82, 0.35);
+        background: #080606;
+        object-fit: cover;
+        flex-shrink: 0;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--ink-muted);
+      }
+      .admin-entry-body {
+        flex: 1 1 18rem;
+        min-width: 0;
         display: grid;
         gap: 0.45rem;
       }
@@ -73,21 +114,98 @@
         justify-content: space-between;
         gap: 0.5rem;
       }
+      .admin-entry-controls {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.65rem;
+        margin-top: 0.25rem;
+      }
+      .admin-jury-inline {
+        display: inline-flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.45rem;
+        font-size: 0.78rem;
+        color: var(--ink-muted);
+      }
+      .admin-jury-input {
+        width: 4.5rem;
+        padding: 0.35rem 0.55rem;
+        border-radius: 0.6rem;
+        border: 1px solid var(--border);
+        background: #0e0b0a;
+        color: var(--ink);
+        font-family: var(--font-mono);
+        font-size: 0.82rem;
+      }
       .admin-switch {
         display: inline-flex;
         align-items: center;
-        gap: 0.6rem;
-        padding: 0.55rem 0.9rem;
+        gap: 0.55rem;
+        padding: 0.48rem 0.85rem;
         border-radius: var(--radius-pill);
         border: 1px solid var(--border);
         background: var(--surface-2);
         font-weight: 700;
-        font-size: 0.86rem;
+        font-size: 0.82rem;
       }
       .admin-switch input {
-        width: 1.1rem;
-        height: 1.1rem;
+        width: 1rem;
+        height: 1rem;
         accent-color: var(--success);
+      }
+      .admin-range-box {
+        padding: 0.9rem 1rem;
+        border-radius: 0.9rem;
+        border: 1px solid var(--border);
+        background: var(--surface-2);
+        display: grid;
+        gap: 0.45rem;
+      }
+      .admin-range-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+        font-size: 0.84rem;
+        font-weight: 700;
+      }
+      .admin-range-box input[type="range"] {
+        width: 100%;
+        accent-color: var(--accent);
+      }
+      .admin-match-card {
+        padding: 1rem;
+        border-radius: 1rem;
+        border: 1px solid rgba(242, 188, 82, 0.3);
+        background: rgba(12, 9, 8, 0.85);
+        display: grid;
+        gap: 0.75rem;
+      }
+      .admin-match-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 0.75rem;
+      }
+      @media (min-width: 720px) {
+        .admin-match-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+      .admin-match-side {
+        padding: 0.8rem;
+        border-radius: 0.85rem;
+        border: 1px solid var(--border);
+        background: var(--surface-2);
+        display: grid;
+        gap: 0.5rem;
+      }
+      .admin-match-side.is-leading {
+        border-color: rgba(242, 188, 82, 0.8);
+        box-shadow: 0 0 18px -6px rgba(242, 188, 82, 0.4);
       }
       .admin-msg {
         font-size: 0.84rem;
@@ -96,6 +214,11 @@
       }
       .admin-msg.is-err {
         color: #f87171;
+      }
+      .admin-divider {
+        border: 0;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+        margin: 0.35rem 0;
       }
     </style>
   </head>
@@ -117,7 +240,7 @@
         <p class="eyebrow">Area Riservata Proprietario</p>
         <h1 class="section-title" style="font-size: 1.65rem;">Accedi al pannello di controllo</h1>
         <p class="section-subtitle" style="margin-bottom: 1.1rem;">
-          Modifica dal vivo le opzioni del sondaggio Casio, azzera o consulta i voti reali degli utenti, attiva/disattiva la Sfida Creativa e leggi tutte le idee inviate.
+          Carica le anteprime foto nei sondaggi, gestisci le proposte con immagini della community, assegna i voti Giuria e orchestra il Torneo RetroAvia fino alla Coppa.
         </p>
         <form id="loginForm" class="admin-grid" style="max-width: 24rem;">
           <label class="contest-field">
@@ -138,7 +261,7 @@
           <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; margin-bottom: 1rem;">
             <div>
               <p class="eyebrow">Sondaggio Live Community</p>
-              <h2 style="font-size: 1.35rem; font-weight: 800;">Personalizza temi &amp; controlla i voti reali</h2>
+              <h2 style="font-size: 1.35rem; font-weight: 800;">Temi, Foto Anteprima &amp; Voti Reali</h2>
             </div>
             <span class="eco-pill" id="adminTotalVotes">0 voti reali</span>
           </div>
@@ -166,8 +289,8 @@
             </div>
 
             <div>
-              <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.5rem;">
-                <span style="font-size: 0.84rem; font-weight: 700;">Opzioni del Sondaggio (ID · Testo IT · Testo EN · Voti)</span>
+              <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.5rem;">
+                <span style="font-size: 0.84rem; font-weight: 700;">Opzioni del Sondaggio (Foto · ID · Testo IT · Testo EN · Voti)</span>
                 <button type="button" id="addOptBtn" class="btn btn-secondary btn-sm">+ Aggiungi tema</button>
               </div>
               <div id="optionsContainer" class="admin-grid"></div>
@@ -185,20 +308,43 @@
           </form>
         </section>
 
-        <!-- Contest Manager -->
+        <!-- Contest Settings & Mixed Scoring -->
         <section class="admin-card">
           <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; margin-bottom: 1rem;">
             <div>
-              <p class="eyebrow">Sfida Creativa (Art. 6 lett. a D.P.R. 430/2001)</p>
-              <h2 style="font-size: 1.35rem; font-weight: 800;">Decidi tu quando aprire o chiudere il Contest</h2>
+              <p class="eyebrow">Sfida Creativa &amp; Regole Torneo (Art. 6 lett. a D.P.R. 430/2001)</p>
+              <h2 style="font-size: 1.35rem; font-weight: 800;">Impostazioni Edizione &amp; Formula Punteggio</h2>
             </div>
-            <label class="admin-switch">
-              <input type="checkbox" id="contestActiveCheck" />
-              <span>Contest Attivo sul sito</span>
-            </label>
+            <span class="eco-pill" id="contestStatusPill">Stato: Raccolta Idee</span>
           </div>
 
           <form id="contestAdminForm" class="admin-grid">
+            <div class="admin-grid-2">
+              <label class="contest-field">
+                <span>Visibilità / Fase Sfida</span>
+                <select id="contestStatusSelect" class="contest-input">
+                  <option value="submissions">Attivo — Raccolta Idee (Form con Upload)</option>
+                  <option value="hidden">Nascosto dal sito pubblico</option>
+                </select>
+              </label>
+              <label class="contest-field">
+                <span>Badge Scadenza / Edizione</span>
+                <input type="text" id="cDeadline" class="contest-input" />
+              </label>
+            </div>
+
+            <div class="admin-range-box">
+              <div class="admin-range-head">
+                <span>Peso Punteggio Misto: Community vs Giuria RetroAvia</span>
+                <span class="eco-pill" id="weightReadout">50% Community · 50% Giuria</span>
+              </div>
+              <input type="range" id="cCommunityWeight" min="0" max="100" step="5" value="50" />
+              <label class="contest-check-row" style="margin-top: 0.2rem;">
+                <input type="checkbox" id="cShowJuryLive" checked />
+                <span>Mostra i punteggi della Giuria in diretta durante i duelli (se disattivato, li riveli al termine del round)</span>
+              </label>
+            </div>
+
             <div class="admin-grid-2">
               <label class="contest-field">
                 <span>Titolo Sfida (IT)</span>
@@ -232,11 +378,6 @@
               </label>
             </div>
 
-            <label class="contest-field" style="max-width: 28rem;">
-              <span>Badge Scadenza / Edizione</span>
-              <input type="text" id="cDeadline" class="contest-input" />
-            </label>
-
             <div style="display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;">
               <button type="submit" class="btn btn-primary btn-sm">Salva Impostazioni Sfida</button>
               <span id="contestAdminMsg" class="admin-msg"></span>
@@ -244,15 +385,75 @@
           </form>
         </section>
 
-        <!-- Contest Submissions -->
+        <!-- Dedicated Tournament Control Center -->
+        <section class="admin-card" id="tournamentAdminCard">
+          <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; margin-bottom: 1rem;">
+            <div>
+              <p class="eyebrow">Regia Torneo &amp; Coppa RetroAvia</p>
+              <h2 style="font-size: 1.35rem; font-weight: 800;" id="tourneyAdminHeading">Avvia o gestisci il tabellone ad eliminazione</h2>
+            </div>
+            <span class="eco-pill" id="tourneyAdminMeta">0 proposte approvate</span>
+          </div>
+          <div id="tourneyAdminBody" class="admin-grid"></div>
+          <span id="tourneyAdminMsg" class="admin-msg" style="display:block; margin-top:0.65rem;"></span>
+        </section>
+
+        <!-- Contest Submissions & Manual Contenders -->
         <section class="admin-card">
           <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; margin-bottom: 1rem;">
             <div>
-              <p class="eyebrow">Proposte Ricevute</p>
-              <h2 style="font-size: 1.35rem; font-weight: 800;">Idee inviate dalla community (<span id="entriesCountSpan">0</span>)</h2>
+              <p class="eyebrow">Proposte &amp; Partecipanti</p>
+              <h2 style="font-size: 1.35rem; font-weight: 800;">Idee della community &amp; Giuria (<span id="entriesCountSpan">0</span>)</h2>
             </div>
-            <button type="button" id="clearEntriesBtn" class="btn btn-secondary btn-sm">Svuota archivio proposte</button>
+            <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+              <button type="button" id="toggleAddEntryBtn" class="btn btn-primary btn-sm">+ Aggiungi Partecipante Manuale</button>
+              <button type="button" id="clearEntriesBtn" class="btn btn-secondary btn-sm">Svuota archivio</button>
+            </div>
           </div>
+
+          <form id="manualEntryForm" class="admin-grid" style="padding: 1rem; border-radius: 0.95rem; border: 1px solid rgba(242, 188, 82, 0.35); background: var(--surface-2); margin-bottom: 1.15rem;" hidden>
+            <strong style="font-size: 0.92rem; color: var(--accent);">Aggiungi manualmente un oggetto o idea (Casio, Shell Game Boy, Stampa 3D)</strong>
+            <div class="admin-grid-2">
+              <label class="contest-field">
+                <span>Titolo oggetto / idea *</span>
+                <input type="text" id="mTitle" class="contest-input" required placeholder="Es. Shell GBA SP Mega Rayquaza" />
+              </label>
+              <label class="contest-field">
+                <span>Categoria *</span>
+                <select id="mCategory" class="contest-input">
+                  <option value="casio">Quadrante Casio</option>
+                  <option value="gameboy">Shell Game Boy</option>
+                  <option value="3d">Stampa 3D</option>
+                  <option value="other">Altro Concept</option>
+                </select>
+              </label>
+              <label class="contest-field">
+                <span>Autore / Nickname</span>
+                <input type="text" id="mNickname" class="contest-input" placeholder="RetroAvia Lab" />
+              </label>
+              <label class="contest-field">
+                <span>Instagram (opzionale)</span>
+                <input type="text" id="mInstagram" class="contest-input" placeholder="@retroavia_" />
+              </label>
+              <label class="contest-field">
+                <span>Voto Giuria iniziale (0–10)</span>
+                <input type="number" id="mJuryScore" class="contest-input" min="0" max="10" step="0.5" value="8.0" />
+              </label>
+              <label class="contest-field">
+                <span>Carica Immagine *</span>
+                <input type="file" id="mImageFile" class="contest-input" accept="image/png,image/jpeg,image/webp,image/gif" required />
+              </label>
+            </div>
+            <label class="contest-field">
+              <span>Descrizione breve</span>
+              <textarea id="mIdeaDetails" class="contest-textarea" rows="2" placeholder="Dettagli tecnici o stile della mod..."></textarea>
+            </label>
+            <div style="display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;">
+              <button type="submit" id="mSubmitBtn" class="btn btn-primary btn-sm">Carica e Aggiungi Partecipante</button>
+              <span id="mMsg" class="admin-msg"></span>
+            </div>
+          </form>
+
           <div id="entriesList" class="admin-grid"></div>
         </section>
 
@@ -272,22 +473,26 @@
     <script>
       (() => {
         'use strict';
-        const API_URL = 'https://jmtqixgtuavpjwkurakt.supabase.co/functions/v1/retroavia-hub';
+        const SUPABASE_URL = 'https://jmtqixgtuavpjwkurakt.supabase.co';
+        const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImptdHFpeGd0dWF2cGp3a3VyYWt0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODM4OTUzMDIsImV4cCI6MjA5OTQ3MTMwMn0.4r1vL__rkvkp5f1VlD83Sdfsy9YewyO7D4T2XeIbyhM';
+
         let adminPin = sessionStorage.getItem('retroavia_admin_pin') || '';
         let currentState = null;
 
-        async function apiPost(body) {
-          const res = await fetch(API_URL, {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-              'X-Admin-Pin': adminPin,
-            },
-            body: JSON.stringify(body),
-          });
-          const data = await res.json();
-          if (!res.ok) throw new Error(data.error || 'Errore richiesta');
-          return data;
+        function escapeHtml(str) {
+          return String(str ?? '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+        }
+
+        function safeImageUrl(url) {
+          if (typeof url !== 'string') return '';
+          const s = url.trim();
+          if (s.startsWith('https://') || s.startsWith('./assets/')) return s;
+          return '';
         }
 
         function setMsg(el, text, isErr = false) {
@@ -296,26 +501,381 @@
           el.classList.toggle('is-err', isErr);
         }
 
+        async function adminAction(action, payload = {}) {
+          const res = await fetch(`${SUPABASE_URL}/rest/v1/rpc/retroavia_admin_action`, {
+            method: 'POST',
+            headers: {
+              apikey: SUPABASE_ANON_KEY,
+              Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
+              'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+              p_pin: adminPin,
+              p_action: action,
+              p_payload: payload,
+            }),
+          });
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok) throw new Error(data.message || data.error || 'Errore richiesta');
+          return data;
+        }
+
+        async function compressImageToBlob(file, maxDim = 1200, quality = 0.85) {
+          if (!file || !file.type || !file.type.startsWith('image/')) {
+            throw new Error('Seleziona un file immagine valido.');
+          }
+          const url = URL.createObjectURL(file);
+          try {
+            const img = await new Promise((resolve, reject) => {
+              const el = new Image();
+              el.onload = () => resolve(el);
+              el.onerror = () => reject(new Error('Impossibile decodificare immagine.'));
+              el.src = url;
+            });
+            let w = img.naturalWidth || img.width;
+            let h = img.naturalHeight || img.height;
+            if (w > maxDim || h > maxDim) {
+              const r = Math.min(maxDim / w, maxDim / h);
+              w = Math.max(1, Math.round(w * r));
+              h = Math.max(1, Math.round(h * r));
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = w;
+            canvas.height = h;
+            canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+
+            const toBlob = (m, q) => new Promise((resolve) => canvas.toBlob(resolve, m, q));
+            let blob = await toBlob('image/webp', quality);
+            let ext = 'webp';
+            if (!blob || blob.type !== 'image/webp') {
+              blob = await toBlob('image/jpeg', quality);
+              ext = 'jpg';
+            }
+            if (!blob) throw new Error('Compressione immagine fallita.');
+            return { blob, ext };
+          } finally {
+            URL.revokeObjectURL(url);
+          }
+        }
+
+        async function adminUploadImage(file, folder, maxDim) {
+          const { token } = await adminAction('admin_request_upload_token', { folder });
+          const { blob, ext } = await compressImageToBlob(file, maxDim, 0.85);
+          const objectPath = `${folder}/${token}_${Date.now()}.${ext}`;
+          const res = await fetch(`${SUPABASE_URL}/storage/v1/object/retroavia-media/${objectPath}`, {
+            method: 'POST',
+            headers: {
+              apikey: SUPABASE_ANON_KEY,
+              Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
+              'Content-Type': blob.type || 'image/webp',
+              'x-upsert': 'false',
+            },
+            body: blob,
+          });
+          if (!res.ok) {
+            const errData = await res.json().catch(() => ({}));
+            throw new Error(errData.message || errData.error || 'Upload Storage fallito.');
+          }
+          return `${SUPABASE_URL}/storage/v1/object/public/retroavia-media/${objectPath}`;
+        }
+
+        function getRoundLabel(roundNum, totalRounds) {
+          const rem = Math.max(0, totalRounds - roundNum);
+          if (rem === 0) return 'Gran Finale';
+          if (rem === 1) return 'Semifinali';
+          if (rem === 2) return 'Quarti di Finale';
+          if (rem === 3) return 'Ottavi';
+          return `Round ${roundNum}`;
+        }
+
+        function getCategoryLabel(cat) {
+          switch (cat) {
+            case 'gameboy': return 'Shell Game Boy';
+            case '3d': return 'Stampa 3D';
+            case 'other': return 'Altro Concept';
+            default: return 'Quadrante Casio';
+          }
+        }
+
+        function updatePollRowPreview(row, imgUrl) {
+          const thumbBox = row.querySelector('.admin-thumb');
+          const urlInput = row.querySelector('.opt-img');
+          const removePhotoBtn = row.querySelector('.remove-photo');
+          if (urlInput) urlInput.value = imgUrl;
+          if (removePhotoBtn) removePhotoBtn.hidden = !imgUrl;
+          if (!thumbBox) return;
+          if (imgUrl) {
+            thumbBox.innerHTML = `<img src="${escapeHtml(imgUrl)}" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:0.55rem;" />`;
+          } else {
+            thumbBox.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>';
+          }
+        }
+
+        function createOptionRow(opt, votes) {
+          const box = document.getElementById('optionsContainer');
+          const row = document.createElement('div');
+          row.className = 'admin-opt-row';
+          const imgUrl = safeImageUrl(opt.image_url);
+          row.innerHTML = `
+            <div class="admin-opt-media">
+              <div class="admin-thumb"></div>
+              <input type="file" class="opt-file" accept="image/png,image/jpeg,image/webp,image/gif" hidden />
+              <input type="hidden" class="opt-img" value="${escapeHtml(imgUrl)}" />
+              <button type="button" class="btn btn-secondary btn-sm upload-photo">Foto</button>
+              <button type="button" class="btn btn-secondary btn-sm remove-photo" hidden>X</button>
+            </div>
+            <input type="text" class="contest-input opt-id" placeholder="id" value="${escapeHtml(opt.id || '')}" />
+            <input type="text" class="contest-input opt-it" placeholder="Titolo IT" value="${escapeHtml(opt.label_it || '')}" required />
+            <input type="text" class="contest-input opt-en" placeholder="Titolo EN" value="${escapeHtml(opt.label_en || '')}" />
+            <span class="eco-pill">${votes} voti</span>
+            <button type="button" class="btn btn-secondary btn-sm remove-opt">Rimuovi</button>
+          `;
+          updatePollRowPreview(row, imgUrl);
+
+          const fileInput = row.querySelector('.opt-file');
+          const upBtn = row.querySelector('.upload-photo');
+          const remPhotoBtn = row.querySelector('.remove-photo');
+          const pollMsg = document.getElementById('pollMsg');
+
+          upBtn.addEventListener('click', () => fileInput.click());
+          remPhotoBtn.addEventListener('click', () => updatePollRowPreview(row, ''));
+          fileInput.addEventListener('change', async () => {
+            const f = fileInput.files?.[0];
+            if (!f) return;
+            upBtn.disabled = true;
+            setMsg(pollMsg, 'Caricamento foto sondaggio…');
+            try {
+              const url = await adminUploadImage(f, 'polls', 600);
+              updatePollRowPreview(row, url);
+              setMsg(pollMsg, 'Foto caricata! Ricorda di cliccare Salva Sondaggio Live.');
+            } catch (err) {
+              setMsg(pollMsg, err.message, true);
+            } finally {
+              upBtn.disabled = false;
+              fileInput.value = '';
+            }
+          });
+
+          row.querySelector('.remove-opt').addEventListener('click', () => {
+            if (box.children.length > 2) row.remove();
+          });
+          return row;
+        }
+
         function renderOptions(options, counts) {
           const box = document.getElementById('optionsContainer');
           if (!box) return;
           box.innerHTML = '';
-          options.forEach((opt, idx) => {
-            const row = document.createElement('div');
-            row.className = 'admin-opt-row';
+          options.forEach((opt) => {
             const votes = Number((counts && counts[opt.id]) || 0);
-            row.innerHTML = `
-              <input type="text" class="contest-input opt-id" placeholder="id" value="${opt.id || ''}" />
-              <input type="text" class="contest-input opt-it" placeholder="Titolo IT" value="${opt.label_it || ''}" required />
-              <input type="text" class="contest-input opt-en" placeholder="Titolo EN" value="${opt.label_en || ''}" />
-              <span class="eco-pill">${votes} voti</span>
-              <button type="button" class="btn btn-secondary btn-sm remove-opt">Rimuovi</button>
-            `;
-            row.querySelector('.remove-opt').addEventListener('click', () => {
-              if (box.children.length > 2) row.remove();
-            });
-            box.appendChild(row);
+            box.appendChild(createOptionRow(opt, votes));
           });
+        }
+
+        function renderTournamentControl(data) {
+          const contest = data.contest || {};
+          const tourney = data.tournament;
+          const body = document.getElementById('tourneyAdminBody');
+          const heading = document.getElementById('tourneyAdminHeading');
+          const meta = document.getElementById('tourneyAdminMeta');
+          const msgEl = document.getElementById('tourneyAdminMsg');
+          if (!body) return;
+
+          const status = contest.status || 'submissions';
+          const approvedCount = Number(contest.approved_entries_count || 0);
+          if (meta) meta.textContent = `${approvedCount} proposte approvate`;
+
+          if (status === 'submissions' || status === 'hidden') {
+            if (heading) heading.textContent = 'Pronto per trasformare le idee in un Torneo';
+            const rounds = approvedCount >= 2 ? Math.ceil(Math.log2(Math.min(32, approvedCount))) : 0;
+            const bracketSize = rounds > 0 ? Math.pow(2, rounds) : 0;
+            const byes = bracketSize - Math.min(32, approvedCount);
+            body.innerHTML = `
+              <p style="font-size:0.88rem; color:var(--ink-muted); line-height:1.5;">
+                Quando chiudi le iscrizioni, tutte le proposte spuntate come <strong>Ammesse al Torneo</strong> vengono ordinate in base al voto Giuria iniziale e inserite automaticamente nel tabellone ad eliminazione diretta.
+                ${approvedCount >= 2 ? `<br><strong style="color:var(--accent);">Anteprima tabellone:</strong> ${approvedCount} partecipanti · ${rounds} round (${getRoundLabel(1, rounds)} → Gran Finale)${byes > 0 ? ` · ${byes} BYE per le teste di serie.` : '.'}` : '<br><strong style="color:#f87171;">Servono almeno 2 proposte approvate per avviare il torneo.</strong>'}
+              </p>
+              <div style="display:flex; flex-wrap:wrap; gap:0.65rem; align-items:center;">
+                <button type="button" id="startTourneyBtn" class="btn btn-primary btn-sm" ${approvedCount < 2 ? 'disabled' : ''}>
+                  Chiudi Iscrizioni &amp; Avvia Torneo
+                </button>
+              </div>
+            `;
+            document.getElementById('startTourneyBtn')?.addEventListener('click', async () => {
+              if (!confirm(`Vuoi chiudere le iscrizioni e avviare il torneo con ${approvedCount} proposte?`)) return;
+              setMsg(msgEl, 'Generazione tabellone in corso…');
+              try {
+                const nextData = await adminAction('admin_start_tournament', {
+                  community_weight: Number(document.getElementById('cCommunityWeight').value),
+                  show_jury_live: document.getElementById('cShowJuryLive').checked,
+                });
+                applyAdminPayload(nextData);
+                setMsg(msgEl, 'Torneo avviato live sul sito!');
+              } catch (err) {
+                setMsg(msgEl, err.message, true);
+              }
+            });
+            return;
+          }
+
+          if (status === 'tournament' && tourney) {
+            const curR = Number(tourney.current_round || 1);
+            const totR = Number(tourney.total_rounds || 1);
+            const roundName = getRoundLabel(curR, totR);
+            const commW = Number(tourney.community_weight ?? 50);
+            const juryW = 100 - commW;
+            if (heading) heading.textContent = `Torneo Live · ${roundName} (${curR}/${totR})`;
+            if (meta) meta.textContent = `${tourney.total_votes || 0} voti nel torneo · ${commW}% Comm / ${juryW}% Giuria`;
+
+            const matches = (tourney.matches || []).filter((m) => Number(m.round_number) === curR);
+            const isFinal = matches.filter((m) => !m.is_bye).length === 1 && curR >= totR;
+
+            const matchesHtml = matches.map((m, idx) => {
+              if (m.is_bye && m.entry_a) {
+                return `
+                  <div class="admin-match-card">
+                    <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem;">
+                      <strong style="font-size:0.86rem; color:var(--accent);">BYE Automatico — Passa al turno successivo</strong>
+                      <span class="eco-pill">Testa di serie</span>
+                    </div>
+                    <div style="font-size:0.88rem; font-weight:700;">${escapeHtml(m.entry_a.theme_title)} (${escapeHtml(m.entry_a.nickname)})</div>
+                  </div>
+                `;
+              }
+              if (!m.entry_a || !m.entry_b) return '';
+              const sa = Number(m.score_a ?? 50);
+              const sb = Number(m.score_b ?? 50);
+              const aLeads = sa >= sb;
+
+              const sideHtml = (entry, votes, commPct, score, leads) => `
+                <div class="admin-match-side${leads ? ' is-leading' : ''}">
+                  <div style="display:flex; gap:0.6rem; align-items:center;">
+                    ${safeImageUrl(entry.image_url) ? `<img src="${escapeHtml(safeImageUrl(entry.image_url))}" alt="" class="admin-thumb" />` : ''}
+                    <div style="min-width:0;">
+                      <div style="font-weight:800; font-size:0.88rem;">${escapeHtml(entry.theme_title)}</div>
+                      <div style="font-size:0.75rem; color:var(--ink-muted);">${escapeHtml(entry.nickname)} ${entry.instagram ? `(${escapeHtml(entry.instagram)})` : ''}</div>
+                    </div>
+                  </div>
+                  <div style="display:flex; flex-wrap:wrap; gap:0.4rem;">
+                    <span class="eco-pill">${votes} voti (${commPct}%)</span>
+                    <span class="eco-pill" style="border-color:rgba(242,188,82,0.5);">Totale Misto: ${score.toFixed(1)}/100</span>
+                  </div>
+                  <div class="admin-jury-inline">
+                    <span>Giuria (0–10):</span>
+                    <input type="number" class="admin-jury-input match-jury-val" data-entry-id="${escapeHtml(entry.id)}" min="0" max="10" step="0.5" value="${Number(entry.jury_score ?? 7).toFixed(1)}" />
+                    <button type="button" class="btn btn-secondary btn-sm save-match-jury" data-entry-id="${escapeHtml(entry.id)}">Aggiorna</button>
+                  </div>
+                </div>
+              `;
+
+              return `
+                <div class="admin-match-card">
+                  <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+                    <strong style="font-size:0.86rem; color:var(--accent);">${escapeHtml(roundName)} · Sfida ${idx + 1}</strong>
+                    <span class="eco-pill">In vantaggio: ${escapeHtml(aLeads ? m.entry_a.theme_title : m.entry_b.theme_title)}</span>
+                  </div>
+                  <div class="admin-match-grid">
+                    ${sideHtml(m.entry_a, m.votes_a, m.comm_pct_a, sa, aLeads)}
+                    ${sideHtml(m.entry_b, m.votes_b, m.comm_pct_b, sb, !aLeads)}
+                  </div>
+                </div>
+              `;
+            }).join('');
+
+            body.innerHTML = `
+              ${matchesHtml}
+              <div style="display:flex; flex-wrap:wrap; gap:0.65rem; align-items:center; margin-top:0.25rem;">
+                <button type="button" id="advanceRoundBtn" class="btn btn-primary btn-sm">
+                  ${isFinal ? 'Calcola &amp; Incorona il Campione sotto la Coppa!' : 'Calcola &amp; Avanza al Prossimo Round'}
+                </button>
+                <button type="button" id="resetTourneyBtn" class="btn btn-secondary btn-sm">Reimposta / Annulla Torneo</button>
+              </div>
+            `;
+
+            body.querySelectorAll('.save-match-jury').forEach((btn) => {
+              btn.addEventListener('click', async () => {
+                const entryId = btn.getAttribute('data-entry-id');
+                const input = body.querySelector(`.match-jury-val[data-entry-id="${entryId}"]`);
+                if (!entryId || !input) return;
+                btn.disabled = true;
+                setMsg(msgEl, 'Aggiornamento voto giuria…');
+                try {
+                  const nextData = await adminAction('admin_update_entry', {
+                    entry_id: entryId,
+                    jury_score: Number(input.value),
+                  });
+                  applyAdminPayload(nextData);
+                  setMsg(msgEl, 'Punteggio Giuria e anteprima calcolo aggiornati!');
+                } catch (err) {
+                  setMsg(msgEl, err.message, true);
+                } finally {
+                  btn.disabled = false;
+                }
+              });
+            });
+
+            document.getElementById('advanceRoundBtn')?.addEventListener('click', async () => {
+              const promptTxt = isFinal
+                ? 'Confermi il calcolo finale e l’incoronazione del Campione sotto la Coppa RetroAvia?'
+                : `Confermi la chiusura di ${roundName} e il passaggio automatico dei vincitori al round successivo?`;
+              if (!confirm(promptTxt)) return;
+              setMsg(msgEl, 'Calcolo punteggi e avanzamento round…');
+              try {
+                const nextData = await adminAction('admin_advance_round');
+                applyAdminPayload(nextData);
+                setMsg(msgEl, isFinal ? 'Campione incoronato e mostrato sotto la Coppa!' : 'Round avanzato automaticamente!');
+              } catch (err) {
+                setMsg(msgEl, err.message, true);
+              }
+            });
+
+            document.getElementById('resetTourneyBtn')?.addEventListener('click', async () => {
+              if (!confirm('Vuoi annullare il torneo corrente e tornare alla Raccolta Idee? I voti del torneo verranno azzerati.')) return;
+              setMsg(msgEl, 'Ripristino in corso…');
+              try {
+                const nextData = await adminAction('admin_reset_tournament', { next_status: 'submissions' });
+                applyAdminPayload(nextData);
+                setMsg(msgEl, 'Torneo reimpostato su Raccolta Idee.');
+              } catch (err) {
+                setMsg(msgEl, err.message, true);
+              }
+            });
+            return;
+          }
+
+          if (status === 'completed' && tourney) {
+            if (heading) heading.textContent = 'Torneo Concluso — Campione sotto la Coppa RetroAvia';
+            const champ = tourney.champion;
+            const ru = tourney.runner_up;
+            body.innerHTML = `
+              <div class="admin-match-card">
+                <strong style="color:var(--accent);">1° Classificato (Coppa RetroAvia):</strong>
+                <div style="display:flex; align-items:center; gap:0.75rem;">
+                  ${champ && safeImageUrl(champ.image_url) ? `<img src="${escapeHtml(safeImageUrl(champ.image_url))}" alt="" class="admin-thumb" />` : ''}
+                  <div>
+                    <div style="font-weight:800;">${champ ? escapeHtml(champ.theme_title) : '—'}</div>
+                    <div style="font-size:0.8rem; color:var(--ink-muted);">${champ ? escapeHtml(champ.nickname) : ''}</div>
+                  </div>
+                </div>
+                ${ru ? `<div style="font-size:0.82rem; color:var(--ink-muted);"><strong>2° Classificato:</strong> ${escapeHtml(ru.theme_title)} (${escapeHtml(ru.nickname)})</div>` : ''}
+              </div>
+              <div style="display:flex; flex-wrap:wrap; gap:0.65rem;">
+                <button type="button" id="reopenEdBtn" class="btn btn-primary btn-sm">Apri Nuova Edizione (Torna a Raccolta Idee)</button>
+                <button type="button" id="hideContestBtn" class="btn btn-secondary btn-sm">Nascondi Contest</button>
+              </div>
+            `;
+            document.getElementById('reopenEdBtn')?.addEventListener('click', async () => {
+              if (!confirm('Vuoi archiviare questa Coppa e riaprire il modulo di Raccolta Idee per una nuova edizione?')) return;
+              const nextData = await adminAction('admin_reset_tournament', { next_status: 'submissions' });
+              applyAdminPayload(nextData);
+              setMsg(msgEl, 'Nuova edizione aperta in Raccolta Idee!');
+            });
+            document.getElementById('hideContestBtn')?.addEventListener('click', async () => {
+              const nextData = await adminAction('admin_reset_tournament', { next_status: 'hidden' });
+              applyAdminPayload(nextData);
+              setMsg(msgEl, 'Contest nascosto dal sito.');
+            });
+          }
         }
 
         function renderEntries(entries) {
@@ -332,32 +892,71 @@
             const card = document.createElement('div');
             card.className = 'admin-entry-card';
             const when = item.created_at ? new Date(item.created_at).toLocaleString('it-IT') : '';
+            const imgUrl = safeImageUrl(item.image_url);
+            const metaParts = [item.instagram, item.email].filter(Boolean);
+
             card.innerHTML = `
-              <div class="admin-entry-head">
-                <strong></strong>
-                <span style="font-family: var(--font-mono); font-size: 0.74rem; color: var(--accent);"></span>
-              </div>
-              <p class="entry-idea" style="font-size: 0.88rem; color: var(--ink-muted);"></p>
-              <div style="display: flex; flex-wrap: wrap; gap: 0.65rem; align-items: center; justify-content: space-between; font-size: 0.78rem;">
-                <span class="entry-meta"></span>
-                <button type="button" class="btn btn-secondary btn-sm del-entry">Elimina</button>
+              ${imgUrl
+                ? `<a href="${escapeHtml(imgUrl)}" target="_blank" rel="noopener noreferrer" title="Apri immagine originale"><img src="${escapeHtml(imgUrl)}" alt="" class="admin-entry-thumb" /></a>`
+                : `<div class="admin-entry-thumb" title="Nessuna immagine"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg></div>`
+              }
+              <div class="admin-entry-body">
+                <div class="admin-entry-head">
+                  <div>
+                    <span class="eco-pill" style="margin-right:0.4rem;">${escapeHtml(getCategoryLabel(item.category))}</span>
+                    <strong class="entry-title"></strong>
+                  </div>
+                  <span class="entry-when" style="font-family: var(--font-mono); font-size: 0.74rem; color: var(--accent);"></span>
+                </div>
+                <p class="entry-idea" style="font-size: 0.86rem; color: var(--ink-muted);"></p>
+                <div class="entry-meta" style="font-size: 0.76rem; color: var(--ink-muted);"></div>
+                <div class="admin-entry-controls">
+                  <div class="admin-jury-inline">
+                    <label style="display:inline-flex; align-items:center; gap:0.35rem; cursor:pointer;">
+                      <input type="checkbox" class="entry-approved-chk" ${item.is_approved !== false ? 'checked' : ''} />
+                      <span>Ammesso al Torneo</span>
+                    </label>
+                    <span>· Giuria:</span>
+                    <input type="number" class="admin-jury-input entry-jury-val" min="0" max="10" step="0.5" value="${Number(item.jury_score ?? 7).toFixed(1)}" />
+                    <button type="button" class="btn btn-secondary btn-sm save-entry-btn">Salva</button>
+                  </div>
+                  <button type="button" class="btn btn-secondary btn-sm del-entry">Elimina</button>
+                </div>
               </div>
             `;
-            card.querySelector('strong').textContent = `${item.theme_title} — di ${item.nickname}`;
-            card.querySelector('span').textContent = when;
+            card.querySelector('.entry-title').textContent = `${item.theme_title} — di ${item.nickname}`;
+            card.querySelector('.entry-when').textContent = when;
             card.querySelector('.entry-idea').textContent = item.idea_details;
-            const metaParts = [item.instagram, item.email, item.sandbox_link].filter(Boolean);
             card.querySelector('.entry-meta').textContent = metaParts.join(' · ') || 'Nessun contatto aggiuntivo';
-            card.querySelector('.del-entry').addEventListener('click', async () => {
-              await apiPost({ action: 'admin_delete_entry', entry_id: item.id });
-              await bootDashboard();
+
+            card.querySelector('.save-entry-btn').addEventListener('click', async () => {
+              const juryVal = Number(card.querySelector('.entry-jury-val').value);
+              const approvedVal = card.querySelector('.entry-approved-chk').checked;
+              const nextData = await adminAction('admin_update_entry', {
+                entry_id: item.id,
+                jury_score: juryVal,
+                is_approved: approvedVal,
+              });
+              applyAdminPayload(nextData);
             });
+
+            card.querySelector('.del-entry').addEventListener('click', async () => {
+              if (!confirm(`Eliminare "${item.theme_title}"?`)) return;
+              const nextData = await adminAction('admin_delete_entry', { entry_id: item.id });
+              applyAdminPayload(nextData);
+            });
+
             list.appendChild(card);
           });
         }
 
-        async function bootDashboard() {
-          const data = await apiPost({ action: 'admin_login' });
+        function syncWeightReadout() {
+          const val = Number(document.getElementById('cCommunityWeight')?.value ?? 50);
+          const el = document.getElementById('weightReadout');
+          if (el) el.textContent = `${val}% Community · ${100 - val}% Giuria`;
+        }
+
+        function applyAdminPayload(data) {
           currentState = data;
           document.getElementById('loginCard').hidden = true;
           document.getElementById('dashboard').hidden = false;
@@ -371,8 +970,30 @@
             document.getElementById('adminTotalVotes').textContent = `${data.poll.total_votes || 0} voti reali`;
             renderOptions(data.poll.options || [], data.poll.counts || {});
           }
+
           if (data.contest) {
-            document.getElementById('contestActiveCheck').checked = Boolean(data.contest.is_active);
+            const st = data.contest.status || (data.contest.is_active ? 'submissions' : 'hidden');
+            const stPill = document.getElementById('contestStatusPill');
+            const stSel = document.getElementById('contestStatusSelect');
+            const statusLabels = {
+              hidden: 'Stato: Nascosto',
+              submissions: 'Stato: Raccolta Idee',
+              tournament: `Stato: Torneo Live (${data.contest.current_round}/${data.contest.total_rounds})`,
+              completed: 'Stato: Concluso (Coppa)',
+            };
+            if (stPill) stPill.textContent = statusLabels[st] || st;
+            if (stSel) {
+              if (st === 'tournament' || st === 'completed') {
+                stSel.value = 'submissions';
+                stSel.disabled = true;
+              } else {
+                stSel.disabled = false;
+                stSel.value = st;
+              }
+            }
+            document.getElementById('cCommunityWeight').value = String(data.contest.community_weight ?? 50);
+            syncWeightReadout();
+            document.getElementById('cShowJuryLive').checked = data.contest.show_jury_live !== false;
             document.getElementById('cTitleIt').value = data.contest.title_it || '';
             document.getElementById('cTitleEn').value = data.contest.title_en || '';
             document.getElementById('cDescIt').value = data.contest.description_it || '';
@@ -381,8 +1002,17 @@
             document.getElementById('cRecEn').value = data.contest.recognition_en || '';
             document.getElementById('cDeadline').value = data.contest.deadline_text || '';
           }
+
+          renderTournamentControl(data);
           renderEntries(data.entries || []);
         }
+
+        async function bootDashboard() {
+          const data = await adminAction('admin_login');
+          applyAdminPayload(data);
+        }
+
+        document.getElementById('cCommunityWeight')?.addEventListener('input', syncWeightReadout);
 
         document.getElementById('loginForm').addEventListener('submit', async (e) => {
           e.preventDefault();
@@ -408,19 +1038,13 @@
 
         document.getElementById('addOptBtn').addEventListener('click', () => {
           const box = document.getElementById('optionsContainer');
-          const row = document.createElement('div');
-          row.className = 'admin-opt-row';
-          row.innerHTML = `
-            <input type="text" class="contest-input opt-id" placeholder="es. batman" value="tema_${box.children.length + 1}" />
-            <input type="text" class="contest-input opt-it" placeholder="Nuovo Tema (IT)" required />
-            <input type="text" class="contest-input opt-en" placeholder="New Theme (EN)" />
-            <span class="eco-pill">0 voti</span>
-            <button type="button" class="btn btn-secondary btn-sm remove-opt">Rimuovi</button>
-          `;
-          row.querySelector('.remove-opt').addEventListener('click', () => {
-            if (box.children.length > 2) row.remove();
-          });
-          box.appendChild(row);
+          const newOpt = {
+            id: `tema_${box.children.length + 1}`,
+            label_it: '',
+            label_en: '',
+            image_url: '',
+          };
+          box.appendChild(createOptionRow(newOpt, 0));
         });
 
         document.getElementById('pollForm').addEventListener('submit', async (e) => {
@@ -432,10 +1056,10 @@
             id: r.querySelector('.opt-id').value.trim() || `opt_${i + 1}`,
             label_it: r.querySelector('.opt-it').value.trim(),
             label_en: r.querySelector('.opt-en').value.trim() || r.querySelector('.opt-it').value.trim(),
+            image_url: r.querySelector('.opt-img').value.trim(),
           }));
           try {
-            await apiPost({
-              action: 'admin_save_poll',
+            const nextData = await adminAction('admin_save_poll', {
               title_it: document.getElementById('pollTitleIt').value.trim(),
               title_en: document.getElementById('pollTitleEn').value.trim(),
               subtitle_it: document.getElementById('pollSubIt').value.trim(),
@@ -444,7 +1068,7 @@
               reset_votes: document.getElementById('resetVotesCheck').checked,
             });
             document.getElementById('resetVotesCheck').checked = false;
-            await bootDashboard();
+            applyAdminPayload(nextData);
             setMsg(msg, 'Sondaggio salvato e aggiornato live!');
           } catch (err) {
             setMsg(msg, err.message, true);
@@ -455,10 +1079,12 @@
           e.preventDefault();
           const msg = document.getElementById('contestAdminMsg');
           setMsg(msg, 'Salvataggio…');
+          const stSel = document.getElementById('contestStatusSelect');
           try {
-            await apiPost({
-              action: 'admin_save_contest',
-              is_active: document.getElementById('contestActiveCheck').checked,
+            const nextData = await adminAction('admin_save_contest', {
+              status: stSel.disabled ? (currentState?.contest?.status || 'tournament') : stSel.value,
+              community_weight: Number(document.getElementById('cCommunityWeight').value),
+              show_jury_live: document.getElementById('cShowJuryLive').checked,
               title_it: document.getElementById('cTitleIt').value.trim(),
               title_en: document.getElementById('cTitleEn').value.trim(),
               description_it: document.getElementById('cDescIt').value.trim(),
@@ -467,17 +1093,56 @@
               recognition_en: document.getElementById('cRecEn').value.trim(),
               deadline_text: document.getElementById('cDeadline').value.trim(),
             });
-            await bootDashboard();
+            applyAdminPayload(nextData);
             setMsg(msg, 'Impostazioni Sfida aggiornate live!');
           } catch (err) {
             setMsg(msg, err.message, true);
           }
         });
 
+        document.getElementById('toggleAddEntryBtn')?.addEventListener('click', () => {
+          const f = document.getElementById('manualEntryForm');
+          if (f) f.hidden = !f.hidden;
+        });
+
+        document.getElementById('manualEntryForm')?.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const btn = document.getElementById('mSubmitBtn');
+          const msg = document.getElementById('mMsg');
+          const file = document.getElementById('mImageFile').files?.[0];
+          if (!file) {
+            setMsg(msg, 'Seleziona una foto per il partecipante.', true);
+            return;
+          }
+          btn.disabled = true;
+          setMsg(msg, 'Caricamento immagine e salvataggio…');
+          try {
+            const imageUrl = await adminUploadImage(file, 'contest', 1200);
+            const nextData = await adminAction('admin_add_entry', {
+              theme_title: document.getElementById('mTitle').value.trim(),
+              category: document.getElementById('mCategory').value,
+              nickname: document.getElementById('mNickname').value.trim() || 'RetroAvia Lab',
+              instagram: document.getElementById('mInstagram').value.trim(),
+              jury_score: Number(document.getElementById('mJuryScore').value),
+              idea_details: document.getElementById('mIdeaDetails').value.trim(),
+              image_url: imageUrl,
+              is_approved: true,
+            });
+            e.target.reset();
+            document.getElementById('mJuryScore').value = '8.0';
+            applyAdminPayload(nextData);
+            setMsg(msg, 'Partecipante aggiunto al tabellone!');
+          } catch (err) {
+            setMsg(msg, err.message, true);
+          } finally {
+            btn.disabled = false;
+          }
+        });
+
         document.getElementById('clearEntriesBtn').addEventListener('click', async () => {
-          if (!confirm('Vuoi eliminare tutte le proposte salvate?')) return;
-          await apiPost({ action: 'admin_clear_entries' });
-          await bootDashboard();
+          if (!confirm('Vuoi eliminare tutte le proposte e azzerare eventuali tornei salvati?')) return;
+          const nextData = await adminAction('admin_clear_entries');
+          applyAdminPayload(nextData);
         });
 
         document.getElementById('pinChangeForm').addEventListener('submit', async (e) => {
@@ -485,7 +1150,7 @@
           const msg = document.getElementById('pinMsg');
           const nextPin = document.getElementById('newPinInput').value.trim();
           try {
-            await apiPost({ action: 'admin_change_pin', new_pin: nextPin });
+            await adminAction('admin_change_pin', { new_pin: nextPin });
             adminPin = nextPin;
             sessionStorage.setItem('retroavia_admin_pin', adminPin);
             document.getElementById('newPinInput').value = '';
