@@ -10,37 +10,273 @@
       content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://jmtqixgtuavpjwkurakt.supabase.co; connect-src 'self' https://jmtqixgtuavpjwkurakt.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self';"
     />
     <meta name="theme-color" content="#080606" />
-    <title>RetroAvia Admin — Sondaggi, Immagini &amp; Torneo Community</title>
+    <title>RetroAvia Admin — Control Center</title>
     <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
     <link rel="stylesheet" href="./styles.css?v=13" />
     <script src="./story-card.js?v=13" defer></script>
     <style>
       .admin-shell {
-        width: min(100%, 66rem);
+        width: min(100%, 70rem);
         margin-inline: auto;
-        padding: 2rem 1.25rem 4rem;
+        padding: 1.5rem 1.15rem 4.5rem;
       }
       .admin-topbar {
         display: flex;
         flex-wrap: wrap;
         align-items: center;
         justify-content: space-between;
-        gap: 1rem;
-        margin-bottom: 1.75rem;
+        gap: 0.9rem;
+        padding: 0.85rem 1.15rem;
+        margin-bottom: 1.35rem;
+        border-radius: var(--radius-lg);
+        border: 1px solid var(--border);
+        background: rgba(24, 19, 17, 0.9);
+        box-shadow: 0 16px 36px -14px rgba(0, 0, 0, 0.85);
       }
+      .admin-topbar-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      /* Login Screen */
+      .admin-login-wrap {
+        max-width: 27rem;
+        margin: 3.25rem auto;
+        padding: 2rem;
+        border-radius: var(--radius-lg);
+        border: 1px solid rgba(242, 188, 82, 0.3);
+        background:
+          radial-gradient(circle at top right, rgba(242, 188, 82, 0.08), transparent 55%),
+          var(--surface);
+        box-shadow: 0 28px 60px -16px rgba(0, 0, 0, 0.94);
+        display: grid;
+        gap: 1rem;
+      }
+      .admin-lock-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        width: fit-content;
+        padding: 0.3rem 0.72rem;
+        border-radius: var(--radius-pill);
+        border: 1px solid rgba(242, 188, 82, 0.35);
+        background: rgba(242, 188, 82, 0.1);
+        color: var(--accent);
+        font-family: var(--font-mono);
+        font-size: 0.7rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+      }
+      .admin-pin-row {
+        display: flex;
+        gap: 0.45rem;
+        align-items: stretch;
+      }
+      .admin-pin-row .contest-input {
+        flex: 1 1 auto;
+      }
+
+      /* Overview KPIs */
+      .admin-kpi-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 0.85rem;
+        margin-bottom: 1.15rem;
+      }
+      @media (max-width: 820px) {
+        .admin-kpi-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+      .admin-kpi-card {
+        padding: 0.95rem 1.05rem;
+        border-radius: 1rem;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        display: grid;
+        gap: 0.25rem;
+      }
+      .admin-kpi-label {
+        font-family: var(--font-mono);
+        font-size: 0.68rem;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--ink-muted);
+      }
+      .admin-kpi-value {
+        display: flex;
+        align-items: center;
+        gap: 0.45rem;
+        font-family: var(--font-display);
+        font-size: 1.28rem;
+        font-weight: 800;
+        color: var(--ink);
+      }
+      .admin-kpi-sub {
+        font-size: 0.75rem;
+        color: var(--ink-muted);
+      }
+      .status-dot {
+        width: 0.58rem;
+        height: 0.58rem;
+        border-radius: 50%;
+        flex-shrink: 0;
+        background: var(--ink-muted);
+      }
+      .status-dot.is-sub { background: #34d399; box-shadow: 0 0 10px #34d399; }
+      .status-dot.is-live { background: #f2bc52; box-shadow: 0 0 12px #f2bc52; }
+      .status-dot.is-done { background: #d92d34; box-shadow: 0 0 10px #d92d34; }
+
+      /* Tab Bar */
+      .admin-tabs {
+        display: flex;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        gap: 0.45rem;
+        padding: 0.45rem;
+        margin-bottom: 1.35rem;
+        border-radius: 1rem;
+        border: 1px solid rgba(255, 236, 204, 0.14);
+        background: rgba(16, 12, 11, 0.92);
+        scrollbar-width: none;
+      }
+      .admin-tabs::-webkit-scrollbar {
+        display: none;
+      }
+      .admin-tab-btn {
+        flex: 0 0 auto;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        padding: 0.58rem 0.95rem;
+        border-radius: 0.72rem;
+        border: 1px solid transparent;
+        background: transparent;
+        color: var(--ink-muted);
+        font-size: 0.84rem;
+        font-weight: 700;
+        white-space: nowrap;
+        cursor: pointer;
+        transition: color 0.18s ease, background-color 0.18s ease, border-color 0.18s ease;
+      }
+      .admin-tab-btn:hover {
+        color: var(--ink);
+        background: rgba(255, 236, 204, 0.05);
+      }
+      .admin-tab-btn.is-active {
+        color: #fff6df;
+        border-color: rgba(242, 188, 82, 0.45);
+        background: linear-gradient(135deg, rgba(217, 45, 52, 0.22), rgba(242, 188, 82, 0.2));
+        box-shadow: 0 6px 16px -8px rgba(242, 188, 82, 0.45);
+      }
+      .admin-tab-badge {
+        padding: 0.1rem 0.42rem;
+        border-radius: var(--radius-pill);
+        background: rgba(255, 255, 255, 0.08);
+        font-family: var(--font-mono);
+        font-size: 0.68rem;
+        font-weight: 700;
+        color: var(--accent);
+      }
+
+      /* 3-Step Workflow Stepper */
+      .admin-stepper {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 0.65rem;
+        margin-bottom: 1.25rem;
+      }
+      @media (max-width: 680px) {
+        .admin-stepper {
+          grid-template-columns: 1fr;
+        }
+      }
+      .admin-step {
+        display: flex;
+        align-items: center;
+        gap: 0.65rem;
+        padding: 0.72rem 0.9rem;
+        border-radius: 0.9rem;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        opacity: 0.55;
+      }
+      .admin-step.is-active {
+        opacity: 1;
+        border-color: rgba(242, 188, 82, 0.6);
+        background: linear-gradient(135deg, rgba(242, 188, 82, 0.08), rgba(24, 19, 17, 0.95));
+      }
+      .admin-step.is-done {
+        opacity: 0.88;
+        border-color: rgba(52, 211, 153, 0.35);
+      }
+      .admin-step-num {
+        width: 1.75rem;
+        height: 1.75rem;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        flex-shrink: 0;
+        font-family: var(--font-mono);
+        font-size: 0.76rem;
+        font-weight: 800;
+        background: rgba(255, 255, 255, 0.06);
+        color: var(--ink-muted);
+      }
+      .admin-step.is-active .admin-step-num {
+        background: linear-gradient(90deg, #d92d34, #f2bc52);
+        color: #fffaf2;
+      }
+      .admin-step.is-done .admin-step-num {
+        background: rgba(52, 211, 153, 0.18);
+        color: #6ee7b7;
+      }
+      .admin-step-title {
+        font-size: 0.82rem;
+        font-weight: 700;
+        color: var(--ink);
+      }
+      .admin-step-desc {
+        font-size: 0.72rem;
+        color: var(--ink-muted);
+      }
+
+      /* Main Cards & Subsections */
       .admin-card {
         padding: 1.5rem;
         border-radius: var(--radius-lg);
         border: 1px solid var(--border);
         background: var(--surface);
         box-shadow: 0 20px 44px -14px rgba(0, 0, 0, 0.9);
-        margin-bottom: 1.5rem;
+        margin-bottom: 1.35rem;
+      }
+      .admin-card-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        margin-bottom: 1.1rem;
+        padding-bottom: 0.85rem;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      }
+      .admin-card-head h2 {
+        font-size: 1.28rem;
+        font-weight: 800;
       }
       .admin-grid {
         display: grid;
-        gap: 0.9rem;
+        gap: 0.95rem;
       }
       .admin-grid-2 {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 0.9rem;
+      }
+      .admin-grid-3 {
         display: grid;
         grid-template-columns: 1fr;
         gap: 0.9rem;
@@ -49,32 +285,152 @@
         .admin-grid-2 {
           grid-template-columns: repeat(2, 1fr);
         }
+        .admin-grid-3 {
+          grid-template-columns: repeat(3, 1fr);
+        }
       }
-      .admin-opt-row {
+      .admin-subbox {
+        padding: 1rem 1.05rem;
+        border-radius: 0.95rem;
+        border: 1px solid rgba(255, 236, 204, 0.1);
+        background: rgba(12, 9, 8, 0.55);
         display: grid;
-        grid-template-columns: auto 8rem 1fr 1fr auto auto;
-        gap: 0.55rem;
+        gap: 0.7rem;
+      }
+      .admin-subbox-head {
+        display: flex;
+        flex-wrap: wrap;
         align-items: center;
-        padding: 0.55rem;
+        justify-content: space-between;
+        gap: 0.5rem;
+        font-size: 0.85rem;
+        font-weight: 700;
+      }
+
+      /* Custom Styled Range Slider (fixes white native bar) */
+      .admin-range {
+        -webkit-appearance: none;
+        appearance: none;
+        width: 100%;
+        height: 0.55rem;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 236, 204, 0.16);
+        background: linear-gradient(
+          90deg,
+          #f2bc52 0%,
+          #d92d34 var(--range-pct, 50%),
+          #1d1715 var(--range-pct, 50%),
+          #1d1715 100%
+        );
+        outline: none;
+        cursor: pointer;
+        margin: 0.25rem 0;
+      }
+      .admin-range::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        appearance: none;
+        width: 1.25rem;
+        height: 1.25rem;
+        border-radius: 50%;
+        background: #fff6df;
+        border: 3px solid #f2bc52;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.75);
+        cursor: grab;
+        transition: transform 0.15s ease;
+      }
+      .admin-range::-webkit-slider-thumb:hover {
+        transform: scale(1.12);
+      }
+      .admin-range::-moz-range-thumb {
+        width: 1.25rem;
+        height: 1.25rem;
+        border-radius: 50%;
+        background: #fff6df;
+        border: 3px solid #f2bc52;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.75);
+        cursor: grab;
+      }
+
+      /* Collapsible English & Details */
+      .admin-collapse {
+        padding: 0.75rem 0.95rem;
         border-radius: 0.85rem;
-        border: 1px solid rgba(255, 255, 255, 0.06);
+        border: 1px dashed rgba(242, 188, 82, 0.28);
         background: rgba(255, 255, 255, 0.02);
       }
-      @media (max-width: 820px) {
-        .admin-opt-row {
+      .admin-collapse summary {
+        cursor: pointer;
+        font-size: 0.82rem;
+        font-weight: 700;
+        color: var(--accent);
+        list-style: none;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .admin-collapse[open] summary {
+        margin-bottom: 0.85rem;
+      }
+
+      /* Danger & Filter Controls */
+      .btn-danger-ghost {
+        border: 1px solid rgba(248, 113, 113, 0.35);
+        background: rgba(217, 45, 52, 0.1);
+        color: #fca5a5;
+      }
+      .btn-danger-ghost:hover {
+        border-color: rgba(248, 113, 113, 0.7);
+        background: rgba(217, 45, 52, 0.24);
+        color: #fff;
+      }
+      .admin-filter-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.4rem;
+      }
+      .admin-filter-pill {
+        padding: 0.32rem 0.72rem;
+        border-radius: var(--radius-pill);
+        border: 1px solid rgba(255, 236, 204, 0.14);
+        background: rgba(255, 255, 255, 0.03);
+        color: var(--ink-muted);
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .admin-filter-pill.is-active {
+        color: #fff6df;
+        border-color: rgba(242, 188, 82, 0.55);
+        background: rgba(242, 188, 82, 0.16);
+      }
+
+      /* Poll Option Cards */
+      .admin-poll-card {
+        display: grid;
+        grid-template-columns: auto 1fr auto;
+        gap: 0.85rem;
+        align-items: center;
+        padding: 0.85rem;
+        border-radius: 0.95rem;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        background: rgba(12, 9, 8, 0.65);
+      }
+      @media (max-width: 720px) {
+        .admin-poll-card {
           grid-template-columns: 1fr;
-          padding: 0.8rem;
         }
       }
       .admin-opt-media {
         display: flex;
         align-items: center;
-        gap: 0.45rem;
+        gap: 0.5rem;
       }
       .admin-thumb {
-        width: 3rem;
-        height: 3rem;
-        border-radius: 0.6rem;
+        width: 3.4rem;
+        height: 3.4rem;
+        border-radius: 0.65rem;
         border: 1px solid rgba(242, 188, 82, 0.35);
         background: #080606;
         object-fit: cover;
@@ -84,14 +440,55 @@
         justify-content: center;
         color: var(--ink-muted);
       }
+      .admin-thumb-reel {
+        width: 3.3rem;
+        height: 5.7rem;
+        border-radius: 0.65rem;
+        border: 1px solid rgba(242, 188, 82, 0.35);
+        background: #080606;
+        object-fit: cover;
+        flex-shrink: 0;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--ink-muted);
+      }
+      .admin-poll-fields {
+        display: grid;
+        gap: 0.5rem;
+        min-width: 0;
+      }
+      .admin-vote-bar-track {
+        height: 0.35rem;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.07);
+        overflow: hidden;
+      }
+      .admin-vote-bar-fill {
+        height: 100%;
+        border-radius: 999px;
+        background: linear-gradient(90deg, #d92d34, #f2bc52);
+      }
+
+      /* Entries Grid */
+      .admin-entries-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 0.85rem;
+      }
+      @media (min-width: 820px) {
+        .admin-entries-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
       .admin-entry-card {
-        padding: 1rem;
+        padding: 0.95rem;
         border-radius: 0.95rem;
         border: 1px solid var(--border-soft);
         background: var(--surface-2);
         display: flex;
         flex-wrap: wrap;
-        gap: 0.95rem;
+        gap: 0.85rem;
         align-items: flex-start;
       }
       .admin-entry-thumb {
@@ -108,7 +505,7 @@
         color: var(--ink-muted);
       }
       .admin-entry-body {
-        flex: 1 1 18rem;
+        flex: 1 1 13rem;
         min-width: 0;
         display: grid;
         gap: 0.45rem;
@@ -118,70 +515,52 @@
         flex-wrap: wrap;
         align-items: center;
         justify-content: space-between;
-        gap: 0.5rem;
+        gap: 0.45rem;
       }
       .admin-entry-controls {
         display: flex;
         flex-wrap: wrap;
         align-items: center;
         justify-content: space-between;
-        gap: 0.65rem;
+        gap: 0.55rem;
         margin-top: 0.25rem;
+        padding-top: 0.5rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.06);
       }
       .admin-jury-inline {
         display: inline-flex;
         flex-wrap: wrap;
         align-items: center;
-        gap: 0.45rem;
+        gap: 0.42rem;
         font-size: 0.78rem;
         color: var(--ink-muted);
       }
       .admin-jury-input {
-        width: 4.5rem;
-        padding: 0.35rem 0.55rem;
-        border-radius: 0.6rem;
+        width: 4.3rem;
+        padding: 0.32rem 0.5rem;
+        border-radius: 0.55rem;
         border: 1px solid var(--border);
         background: #0e0b0a;
         color: var(--ink);
         font-family: var(--font-mono);
-        font-size: 0.82rem;
+        font-size: 0.8rem;
       }
       .admin-switch {
         display: inline-flex;
         align-items: center;
         gap: 0.55rem;
-        padding: 0.48rem 0.85rem;
+        padding: 0.5rem 0.85rem;
         border-radius: var(--radius-pill);
         border: 1px solid var(--border);
         background: var(--surface-2);
         font-weight: 700;
         font-size: 0.82rem;
+        cursor: pointer;
       }
       .admin-switch input {
         width: 1rem;
         height: 1rem;
-        accent-color: var(--success);
-      }
-      .admin-range-box {
-        padding: 0.9rem 1rem;
-        border-radius: 0.9rem;
-        border: 1px solid var(--border);
-        background: var(--surface-2);
-        display: grid;
-        gap: 0.45rem;
-      }
-      .admin-range-head {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        justify-content: space-between;
-        gap: 0.5rem;
-        font-size: 0.84rem;
-        font-weight: 700;
-      }
-      .admin-range-box input[type="range"] {
-        width: 100%;
-        accent-color: var(--accent);
+        accent-color: #f2bc52;
       }
       .admin-match-card {
         padding: 1rem;
@@ -213,10 +592,35 @@
         border-color: rgba(242, 188, 82, 0.8);
         box-shadow: 0 0 18px -6px rgba(242, 188, 82, 0.4);
       }
+      .admin-reels-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 0.85rem;
+      }
+      @media (min-width: 820px) {
+        .admin-reels-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+      .admin-reel-card {
+        display: flex;
+        gap: 0.85rem;
+        align-items: flex-start;
+        padding: 0.85rem;
+        border-radius: 0.95rem;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        background: rgba(12, 9, 8, 0.65);
+      }
+      .admin-danger-check {
+        padding: 0.65rem 0.85rem;
+        border-radius: 0.8rem;
+        border: 1px solid rgba(248, 113, 113, 0.25);
+        background: rgba(217, 45, 52, 0.08);
+      }
       .admin-msg {
         font-size: 0.84rem;
         font-weight: 600;
-        color: var(--success);
+        color: #4ade80;
       }
       .admin-msg.is-err {
         color: #f87171;
@@ -226,429 +630,559 @@
         border-top: 1px solid rgba(255, 255, 255, 0.08);
         margin: 0.35rem 0;
       }
-      .admin-card {
-        scroll-margin-top: 4.75rem;
-      }
-      .admin-quick-nav {
-        position: sticky;
-        top: 0.75rem;
-        z-index: 30;
-        display: flex;
-        flex-wrap: nowrap;
-        overflow-x: auto;
-        gap: 0.45rem;
-        padding: 0.55rem 0.65rem;
-        margin-bottom: 1.25rem;
-        border-radius: var(--radius-pill);
-        border: 1px solid rgba(242, 188, 82, 0.25);
-        background: rgba(16, 12, 11, 0.92);
-        backdrop-filter: blur(10px);
-        scrollbar-width: none;
-      }
-      .admin-quick-nav::-webkit-scrollbar {
-        display: none;
-      }
-      .admin-quick-pill {
-        flex: 0 0 auto;
-        padding: 0.36rem 0.78rem;
-        border-radius: var(--radius-pill);
-        border: 1px solid rgba(255, 236, 204, 0.14);
-        background: rgba(255, 236, 204, 0.05);
-        color: var(--ink-muted);
-        font-family: var(--font-mono);
-        font-size: 0.72rem;
-        font-weight: 600;
-        text-decoration: none;
-        white-space: nowrap;
-        transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
-      }
-      .admin-quick-pill:hover,
-      .admin-quick-pill:focus-visible {
+      .admin-toast {
+        position: fixed;
+        right: 1.1rem;
+        bottom: 1.1rem;
+        z-index: 60;
+        max-width: min(92vw, 24rem);
+        padding: 0.72rem 1rem;
+        border-radius: 0.85rem;
+        border: 1px solid rgba(242, 188, 82, 0.45);
+        background: rgba(16, 12, 11, 0.96);
         color: #fff6df;
-        border-color: rgba(242, 188, 82, 0.52);
-        background: rgba(242, 188, 82, 0.14);
+        font-size: 0.84rem;
+        font-weight: 600;
+        box-shadow: 0 18px 40px -10px rgba(0, 0, 0, 0.92);
+        opacity: 0;
+        transform: translateY(10px);
+        pointer-events: none;
+        transition: opacity 0.22s ease, transform 0.22s ease;
+      }
+      .admin-toast.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      .admin-toast.is-err {
+        border-color: rgba(248, 113, 113, 0.65);
+        color: #fecaca;
       }
     </style>
   </head>
   <body>
     <div class="admin-shell">
-      <div class="admin-topbar">
+      <header class="admin-topbar">
         <a href="./index.html" class="brand-link">
-          <img src="./assets/logo-128.webp" alt="RetroAvia" width="36" height="36" class="brand-logo" />
+          <img src="./assets/logo-128.webp" alt="RetroAvia" width="34" height="34" class="brand-logo" />
           <span>Retro<span class="brand-accent">Avia</span> Admin</span>
         </a>
-        <div style="display: flex; gap: 0.55rem; flex-wrap: wrap;">
-          <a href="./index.html" class="btn btn-secondary btn-sm">Vai al sito pubblico</a>
-          <button type="button" id="logoutBtn" class="btn btn-secondary btn-sm" hidden>Esci</button>
+        <div class="admin-topbar-actions">
+          <button type="button" id="refreshAdminBtn" class="btn btn-secondary btn-sm" hidden>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
+            <span>Aggiorna</span>
+          </button>
+          <a href="./index.html" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
+            <span>Vedi Sito</span>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+          </a>
+          <button type="button" id="logoutBtn" class="btn btn-danger-ghost btn-sm" hidden>Esci</button>
         </div>
-      </div>
+      </header>
 
-      <!-- Login Card -->
-      <section class="admin-card" id="loginCard">
-        <p class="eyebrow">Area Riservata Proprietario</p>
-        <h1 class="section-title" style="font-size: 1.65rem;">Accedi al pannello di controllo</h1>
-        <p class="section-subtitle" style="margin-bottom: 1.1rem;">
-          Carica le anteprime foto nei sondaggi, gestisci le proposte con immagini della community, assegna i voti Giuria e orchestra il Torneo RetroAvia fino alla Coppa.
-        </p>
-        <form id="loginForm" class="admin-grid" style="max-width: 24rem;">
+      <!-- Centered Login Card -->
+      <section class="admin-login-wrap" id="loginCard">
+        <span class="admin-lock-badge">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          Area Riservata
+        </span>
+        <div>
+          <h1 style="font-size: 1.55rem; font-weight: 800;">Control Center RetroAvia</h1>
+          <p style="font-size: 0.86rem; color: var(--ink-muted); margin-top: 0.35rem; line-height: 1.5;">
+            Gestisci in un unico pannello il Torneo ad eliminazione, le proposte della community, i sondaggi con foto e il banco live.
+          </p>
+        </div>
+        <form id="loginForm" class="admin-grid">
           <label class="contest-field">
             <span>PIN Admin</span>
-            <input type="password" id="pinInput" class="contest-input" required placeholder="Inserisci PIN" autocomplete="current-password" />
+            <div class="admin-pin-row">
+              <input type="password" id="pinInput" class="contest-input" required placeholder="Inserisci il PIN" autocomplete="current-password" />
+              <button type="button" id="togglePinBtn" class="btn btn-secondary btn-sm" aria-label="Mostra o nascondi PIN">Mostra</button>
+            </div>
           </label>
           <div style="display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;">
             <button type="submit" class="btn btn-primary btn-sm">Sblocca Pannello</button>
             <span id="loginMsg" class="admin-msg is-err"></span>
           </div>
+          <p style="font-size: 0.74rem; color: var(--ink-muted);">
+            Protezione attiva: blocco automatico di 15 minuti dopo 5 tentativi errati.
+          </p>
         </form>
       </section>
 
       <!-- Dashboard -->
       <div id="dashboard" hidden>
-        <nav class="admin-quick-nav" aria-label="Navigazione sezioni admin">
-          <a href="#pollAdminCard" class="admin-quick-pill">Sondaggio</a>
-          <a href="#contestAdminCard" class="admin-quick-pill">Sfida &amp; Regole</a>
-          <a href="#tournamentAdminCard" class="admin-quick-pill">Regia Torneo</a>
-          <a href="#entriesAdminCard" class="admin-quick-pill">Proposte</a>
-          <a href="#workbenchAdminCard" class="admin-quick-pill">Banco Live</a>
-          <a href="#hofAdminCard" class="admin-quick-pill">Albo d'Oro</a>
-          <a href="#reelsAdminCard" class="admin-quick-pill">Reel 9:16</a>
-          <a href="#securityAdminCard" class="admin-quick-pill">PIN</a>
+        <!-- KPI Summary Strip -->
+        <div class="admin-kpi-grid" id="adminOverviewStrip">
+          <div class="admin-kpi-card">
+            <span class="admin-kpi-label">Stato Sfida</span>
+            <div class="admin-kpi-value">
+              <span class="status-dot" id="kpiStatusDot" aria-hidden="true"></span>
+              <span id="kpiStatus">—</span>
+            </div>
+            <span class="admin-kpi-sub" id="kpiCategorySub">Categoria: —</span>
+          </div>
+          <div class="admin-kpi-card">
+            <span class="admin-kpi-label">Partecipanti</span>
+            <div class="admin-kpi-value" id="kpiEntries">0</div>
+            <span class="admin-kpi-sub" id="kpiEntriesSub">0 totali in archivio</span>
+          </div>
+          <div class="admin-kpi-card">
+            <span class="admin-kpi-label">Voti Torneo</span>
+            <div class="admin-kpi-value" id="kpiTourneyVotes">0</div>
+            <span class="admin-kpi-sub" id="kpiWeightSub">50% Comm / 50% Giuria</span>
+          </div>
+          <div class="admin-kpi-card">
+            <span class="admin-kpi-label">Voti Sondaggio</span>
+            <div class="admin-kpi-value" id="kpiPollVotes">0</div>
+            <span class="admin-kpi-sub">Sondaggio live community</span>
+          </div>
+        </div>
+
+        <!-- Tab Navigation -->
+        <nav class="admin-tabs" role="tablist" aria-label="Sezioni pannello admin">
+          <button type="button" class="admin-tab-btn is-active" role="tab" aria-selected="true" data-tab="tournament">
+            <span>Torneo &amp; Proposte</span>
+            <span class="admin-tab-badge" id="tabBadgeEntries">0</span>
+          </button>
+          <button type="button" class="admin-tab-btn" role="tab" aria-selected="false" data-tab="settings">
+            <span>Impostazioni Sfida</span>
+          </button>
+          <button type="button" class="admin-tab-btn" role="tab" aria-selected="false" data-tab="poll">
+            <span>Sondaggio Live</span>
+            <span class="admin-tab-badge" id="tabBadgePoll">0</span>
+          </button>
+          <button type="button" class="admin-tab-btn" role="tab" aria-selected="false" data-tab="media">
+            <span>Banco Live &amp; Reel</span>
+          </button>
+          <button type="button" class="admin-tab-btn" role="tab" aria-selected="false" data-tab="archive">
+            <span>Albo d'Oro &amp; PIN</span>
+            <span class="admin-tab-badge" id="tabBadgeHof">0</span>
+          </button>
         </nav>
 
-        <!-- Poll Manager -->
-        <section class="admin-card" id="pollAdminCard">
-          <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; margin-bottom: 1rem;">
-            <div>
-              <p class="eyebrow">Sondaggio Live Community</p>
-              <h2 style="font-size: 1.35rem; font-weight: 800;">Temi, Foto Anteprima &amp; Voti Reali</h2>
+        <!-- TAB 1: TORNEO & PROPOSTE -->
+        <div class="admin-tab-panel" data-panel="tournament">
+          <div class="admin-stepper" id="adminWorkflowStepper">
+            <div class="admin-step" data-step="submissions">
+              <span class="admin-step-num">1</span>
+              <div>
+                <div class="admin-step-title">Raccolta &amp; Giuria</div>
+                <div class="admin-step-desc">Approva idee e assegna i voti</div>
+              </div>
             </div>
-            <span class="eco-pill" id="adminTotalVotes">0 voti reali</span>
+            <div class="admin-step" data-step="tournament">
+              <span class="admin-step-num">2</span>
+              <div>
+                <div class="admin-step-title">Torneo &amp; Voti Live</div>
+                <div class="admin-step-desc">Avanza i round fino alla Finale</div>
+              </div>
+            </div>
+            <div class="admin-step" data-step="completed">
+              <span class="admin-step-num">3</span>
+              <div>
+                <div class="admin-step-title">Coppa &amp; Campione</div>
+                <div class="admin-step-desc">Storia IG e nuova edizione</div>
+              </div>
+            </div>
           </div>
 
-          <form id="pollForm" class="admin-grid">
-            <div class="admin-grid-2">
-              <label class="contest-field">
-                <span>Titolo Sondaggio (IT)</span>
-                <input type="text" id="pollTitleIt" class="contest-input" required />
-              </label>
-              <label class="contest-field">
-                <span>Poll Title (EN)</span>
-                <input type="text" id="pollTitleEn" class="contest-input" required />
-              </label>
-            </div>
-            <div class="admin-grid-2">
-              <label class="contest-field">
-                <span>Descrizione (IT)</span>
-                <input type="text" id="pollSubIt" class="contest-input" />
-              </label>
-              <label class="contest-field">
-                <span>Description (EN)</span>
-                <input type="text" id="pollSubEn" class="contest-input" />
-              </label>
-            </div>
-
-            <div>
-              <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.5rem;">
-                <span style="font-size: 0.84rem; font-weight: 700;">Opzioni del Sondaggio (Foto · ID · Testo IT · Testo EN · Voti)</span>
-                <button type="button" id="addOptBtn" class="btn btn-secondary btn-sm">+ Aggiungi tema</button>
+          <section class="admin-card" id="tournamentAdminCard">
+            <div class="admin-card-head">
+              <div>
+                <p class="eyebrow">Regia Torneo &amp; Coppa RetroAvia</p>
+                <h2 id="tourneyAdminHeading">Avvia o gestisci il tabellone ad eliminazione</h2>
               </div>
-              <div id="optionsContainer" class="admin-grid"></div>
+              <span class="eco-pill" id="tourneyAdminMeta">0 proposte approvate</span>
             </div>
+            <div id="tourneyAdminBody" class="admin-grid"></div>
+            <span id="tourneyAdminMsg" class="admin-msg" style="display:block; margin-top:0.75rem;"></span>
+          </section>
 
-            <label class="contest-check-row">
-              <input type="checkbox" id="resetVotesCheck" />
-              <span>Azzera tutti i voti precedenti al salvataggio (utile quando lanci un nuovo sondaggio)</span>
-            </label>
-
-            <div style="display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;">
-              <button type="submit" class="btn btn-primary btn-sm">Salva Sondaggio Live</button>
-              <span id="pollMsg" class="admin-msg"></span>
-            </div>
-          </form>
-        </section>
-
-        <!-- Contest Settings & Mixed Scoring -->
-        <section class="admin-card" id="contestAdminCard">
-          <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; margin-bottom: 1rem;">
-            <div>
-              <p class="eyebrow">Sfida Creativa &amp; Regole Torneo (Art. 6 lett. a D.P.R. 430/2001)</p>
-              <h2 style="font-size: 1.35rem; font-weight: 800;">Impostazioni Edizione &amp; Formula Punteggio</h2>
-            </div>
-            <span class="eco-pill" id="contestStatusPill">Stato: Raccolta Idee</span>
-          </div>
-
-          <form id="contestAdminForm" class="admin-grid">
-            <div class="admin-grid-2">
-              <label class="contest-field">
-                <span>Visibilità / Fase Sfida</span>
-                <select id="contestStatusSelect" class="contest-input">
-                  <option value="submissions">Attivo — Raccolta Idee (Form con Upload)</option>
-                  <option value="hidden">Nascosto dal sito pubblico</option>
-                </select>
-              </label>
-              <label class="contest-field">
-                <span>Categoria Edizione Contest (decisa da te)</span>
-                <select id="cCategory" class="contest-input">
-                  <option value="casio">Quadrante Casio</option>
-                  <option value="gameboy">Shell Game Boy</option>
-                  <option value="3d">Stampa 3D</option>
-                  <option value="other">Altro Concept</option>
-                </select>
-              </label>
-            </div>
-            <label class="contest-field" style="max-width: 28rem;">
-              <span>Badge Scadenza / Edizione</span>
-              <input type="text" id="cDeadline" class="contest-input" />
-            </label>
-
-            <div class="admin-range-box">
-              <div class="admin-range-head">
-                <span>Peso Punteggio Misto: Community vs Giuria RetroAvia</span>
-                <span class="eco-pill" id="weightReadout">50% Community · 50% Giuria</span>
+          <section class="admin-card" id="entriesAdminCard">
+            <div class="admin-card-head">
+              <div>
+                <p class="eyebrow">Proposte &amp; Partecipanti</p>
+                <h2>Idee ricevute &amp; Voti Giuria (<span id="entriesCountSpan">0</span>)</h2>
               </div>
-              <input type="range" id="cCommunityWeight" min="0" max="100" step="5" value="50" />
-              <label class="contest-check-row" style="margin-top: 0.2rem;">
-                <input type="checkbox" id="cShowJuryLive" checked />
-                <span>Mostra i punteggi della Giuria in diretta durante i duelli (se disattivato, li riveli al termine del round)</span>
-              </label>
+              <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+                <button type="button" id="toggleAddEntryBtn" class="btn btn-primary btn-sm">+ Aggiungi Partecipante</button>
+                <button type="button" id="clearEntriesBtn" class="btn btn-danger-ghost btn-sm">Svuota archivio</button>
+              </div>
             </div>
 
-            <div class="admin-grid-2">
-              <label class="contest-field">
-                <span>Titolo Sfida (IT)</span>
-                <input type="text" id="cTitleIt" class="contest-input" required />
-              </label>
-              <label class="contest-field">
-                <span>Challenge Title (EN)</span>
-                <input type="text" id="cTitleEn" class="contest-input" required />
-              </label>
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.65rem; margin-bottom:1rem;">
+              <div class="admin-filter-row" id="entriesFilterBar">
+                <button type="button" class="admin-filter-pill is-active" data-entry-filter="all">Tutte (<span id="efCountAll">0</span>)</button>
+                <button type="button" class="admin-filter-pill" data-entry-filter="approved">Ammesse (<span id="efCountApp">0</span>)</button>
+                <button type="button" class="admin-filter-pill" data-entry-filter="pending">In attesa (<span id="efCountPend">0</span>)</button>
+              </div>
+              <span style="font-size: 0.76rem; color: var(--ink-muted);">Le proposte spuntate come Ammesse partecipano al tabellone.</span>
             </div>
 
-            <div class="admin-range-box">
-              <div class="admin-range-head">
-                <span>Countdown chiusura Round corrente (opzionale)</span>
-                <div style="display:flex; flex-wrap:wrap; gap:0.35rem;">
-                  <button type="button" class="btn btn-secondary btn-sm cd-preset" data-hours="24">+24h</button>
-                  <button type="button" class="btn btn-secondary btn-sm cd-preset" data-hours="48">+48h</button>
-                  <button type="button" class="btn btn-secondary btn-sm cd-preset" data-hours="72">+72h</button>
-                  <button type="button" class="btn btn-secondary btn-sm cd-preset" data-hours="0">Nessuna</button>
+            <form id="manualEntryForm" class="admin-subbox" style="margin-bottom: 1.15rem; border-color: rgba(242, 188, 82, 0.35);" hidden>
+              <strong style="font-size: 0.9rem; color: var(--accent);">Aggiungi manualmente un oggetto o idea (Casio, Game Boy, 3D)</strong>
+              <div class="admin-grid-2">
+                <label class="contest-field">
+                  <span>Titolo oggetto / idea *</span>
+                  <input type="text" id="mTitle" class="contest-input" required placeholder="Es. Casio F-91W Spider-Man" />
+                </label>
+                <label class="contest-field">
+                  <span>Categoria *</span>
+                  <select id="mCategory" class="contest-input">
+                    <option value="casio">Quadrante Casio</option>
+                    <option value="gameboy">Shell Game Boy</option>
+                    <option value="3d">Stampa 3D</option>
+                    <option value="other">Altro Concept</option>
+                  </select>
+                </label>
+                <label class="contest-field">
+                  <span>Autore / Nickname</span>
+                  <input type="text" id="mNickname" class="contest-input" placeholder="RetroAvia Lab" />
+                </label>
+                <label class="contest-field">
+                  <span>Instagram (opzionale)</span>
+                  <input type="text" id="mInstagram" class="contest-input" placeholder="@retroavia_" />
+                </label>
+                <label class="contest-field">
+                  <span>Voto Giuria iniziale (0–10)</span>
+                  <input type="number" id="mJuryScore" class="contest-input" min="0" max="10" step="0.5" value="8.0" />
+                </label>
+                <div class="contest-field">
+                  <span>Immagine partecipante *</span>
+                  <div style="display:flex; align-items:center; gap:0.65rem;">
+                    <div class="admin-thumb" id="mImagePreview">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+                    </div>
+                    <input type="file" id="mImageFile" class="contest-input" accept="image/png,image/jpeg,image/webp,image/gif" required />
+                  </div>
                 </div>
               </div>
-              <input type="datetime-local" id="cRoundEndsAt" class="contest-input" style="max-width: 22rem;" />
+              <label class="contest-field">
+                <span>Descrizione breve</span>
+                <textarea id="mIdeaDetails" class="contest-textarea" rows="2" placeholder="Dettagli tecnici o stile della mod..."></textarea>
+              </label>
+              <div style="display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;">
+                <button type="submit" id="mSubmitBtn" class="btn btn-primary btn-sm">Carica e Aggiungi al Torneo</button>
+                <span id="mMsg" class="admin-msg"></span>
+              </div>
+            </form>
+
+            <div id="entriesList" class="admin-entries-grid"></div>
+          </section>
+        </div>
+
+        <!-- TAB 2: IMPOSTAZIONI SFIDA -->
+        <div class="admin-tab-panel" data-panel="settings" hidden>
+          <section class="admin-card" id="contestAdminCard">
+            <div class="admin-card-head">
+              <div>
+                <p class="eyebrow">Sfida Creativa &amp; Regole (Art. 6 lett. a D.P.R. 430/2001)</p>
+                <h2>Impostazioni Edizione &amp; Formula Punteggio</h2>
+              </div>
+              <span class="eco-pill" id="contestStatusPill">Stato: Raccolta Idee</span>
             </div>
 
-            <div class="admin-grid-2">
-              <label class="contest-field">
-                <span>Descrizione (IT)</span>
-                <textarea id="cDescIt" class="contest-textarea" rows="3"></textarea>
+            <form id="contestAdminForm" class="admin-grid">
+              <div class="admin-grid-3">
+                <label class="contest-field">
+                  <span>Visibilità / Fase Sfida</span>
+                  <select id="contestStatusSelect" class="contest-input">
+                    <option value="submissions">Attivo — Raccolta Idee (Form con Upload)</option>
+                    <option value="hidden">Nascosto dal sito pubblico</option>
+                  </select>
+                </label>
+                <label class="contest-field">
+                  <span>Categoria Contest (sul sito pubblico)</span>
+                  <select id="cCategory" class="contest-input">
+                    <option value="casio">Quadrante Casio</option>
+                    <option value="gameboy">Shell Game Boy</option>
+                    <option value="3d">Stampa 3D</option>
+                    <option value="other">Altro Concept</option>
+                  </select>
+                </label>
+                <label class="contest-field">
+                  <span>Badge Scadenza / Edizione</span>
+                  <input type="text" id="cDeadline" class="contest-input" />
+                </label>
+              </div>
+
+              <div class="admin-grid-2">
+                <div class="admin-subbox">
+                  <div class="admin-subbox-head">
+                    <span>Peso Punteggio: Community vs Giuria</span>
+                    <span class="eco-pill" id="weightReadout">50% Community · 50% Giuria</span>
+                  </div>
+                  <input type="range" id="cCommunityWeight" class="admin-range" min="0" max="100" step="5" value="50" />
+                  <label class="contest-check-row" style="margin-top: 0.15rem;">
+                    <input type="checkbox" id="cShowJuryLive" checked />
+                    <span>Mostra voti Giuria in diretta durante i duelli</span>
+                  </label>
+                </div>
+
+                <div class="admin-subbox">
+                  <div class="admin-subbox-head">
+                    <span>Countdown chiusura Round corrente</span>
+                    <div style="display:flex; flex-wrap:wrap; gap:0.3rem;">
+                      <button type="button" class="btn btn-secondary btn-sm cd-preset" data-hours="24">+24h</button>
+                      <button type="button" class="btn btn-secondary btn-sm cd-preset" data-hours="48">+48h</button>
+                      <button type="button" class="btn btn-secondary btn-sm cd-preset" data-hours="72">+72h</button>
+                      <button type="button" class="btn btn-secondary btn-sm cd-preset" data-hours="0">Reset</button>
+                    </div>
+                  </div>
+                  <input type="datetime-local" id="cRoundEndsAt" class="contest-input" />
+                  <span style="font-size:0.74rem; color:var(--ink-muted);">Lascia vuoto se non vuoi mostrare un timer di chiusura sul sito.</span>
+                </div>
+              </div>
+
+              <div class="admin-subbox">
+                <strong style="font-size:0.86rem; color:var(--ink);">Testi mostrati sul sito (Italiano)</strong>
+                <div class="admin-grid-2">
+                  <label class="contest-field">
+                    <span>Titolo Sfida (IT) *</span>
+                    <input type="text" id="cTitleIt" class="contest-input" required />
+                  </label>
+                  <label class="contest-field">
+                    <span>Riconoscimento Artistico (IT)</span>
+                    <input type="text" id="cRecIt" class="contest-input" />
+                  </label>
+                </div>
+                <label class="contest-field">
+                  <span>Descrizione Sfida (IT)</span>
+                  <textarea id="cDescIt" class="contest-textarea" rows="3"></textarea>
+                </label>
+              </div>
+
+              <details class="admin-collapse">
+                <summary>
+                  <span>Traduzioni Inglese (opzionale — se vuote usa i testi italiani)</span>
+                  <span style="font-family:var(--font-mono); font-size:0.7rem;">EN</span>
+                </summary>
+                <div class="admin-grid">
+                  <div class="admin-grid-2">
+                    <label class="contest-field">
+                      <span>Challenge Title (EN)</span>
+                      <input type="text" id="cTitleEn" class="contest-input" />
+                    </label>
+                    <label class="contest-field">
+                      <span>Creative Recognition (EN)</span>
+                      <input type="text" id="cRecEn" class="contest-input" />
+                    </label>
+                  </div>
+                  <label class="contest-field">
+                    <span>Description (EN)</span>
+                    <textarea id="cDescEn" class="contest-textarea" rows="3"></textarea>
+                  </label>
+                </div>
+              </details>
+
+              <div style="display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;">
+                <button type="submit" class="btn btn-primary btn-sm">Salva Impostazioni Sfida</button>
+                <span id="contestAdminMsg" class="admin-msg"></span>
+              </div>
+            </form>
+          </section>
+        </div>
+
+        <!-- TAB 3: SONDAGGIO LIVE -->
+        <div class="admin-tab-panel" data-panel="poll" hidden>
+          <section class="admin-card" id="pollAdminCard">
+            <div class="admin-card-head">
+              <div>
+                <p class="eyebrow">Sondaggio Live Community</p>
+                <h2>Temi, Foto Anteprima &amp; Voti Reali</h2>
+              </div>
+              <span class="eco-pill" id="adminTotalVotes">0 voti reali</span>
+            </div>
+
+            <form id="pollForm" class="admin-grid">
+              <div class="admin-grid-2">
+                <label class="contest-field">
+                  <span>Titolo Sondaggio (IT) *</span>
+                  <input type="text" id="pollTitleIt" class="contest-input" required />
+                </label>
+                <label class="contest-field">
+                  <span>Descrizione (IT)</span>
+                  <input type="text" id="pollSubIt" class="contest-input" />
+                </label>
+              </div>
+
+              <details class="admin-collapse">
+                <summary>
+                  <span>Titolo &amp; Descrizione Inglese (opzionale)</span>
+                  <span style="font-family:var(--font-mono); font-size:0.7rem;">EN</span>
+                </summary>
+                <div class="admin-grid-2">
+                  <label class="contest-field">
+                    <span>Poll Title (EN)</span>
+                    <input type="text" id="pollTitleEn" class="contest-input" />
+                  </label>
+                  <label class="contest-field">
+                    <span>Description (EN)</span>
+                    <input type="text" id="pollSubEn" class="contest-input" />
+                  </label>
+                </div>
+              </details>
+
+              <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap;">
+                <span style="font-size: 0.86rem; font-weight: 700;">Opzioni del Sondaggio</span>
+                <button type="button" id="addOptBtn" class="btn btn-secondary btn-sm">+ Aggiungi tema</button>
+              </div>
+
+              <div id="optionsContainer" class="admin-grid"></div>
+
+              <label class="contest-check-row admin-danger-check">
+                <input type="checkbox" id="resetVotesCheck" />
+                <span>Azzera tutti i voti precedenti al salvataggio (usa questa spunta solo quando lanci un nuovo sondaggio)</span>
               </label>
-              <label class="contest-field">
-                <span>Description (EN)</span>
-                <textarea id="cDescEn" class="contest-textarea" rows="3"></textarea>
+
+              <div style="display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;">
+                <button type="submit" class="btn btn-primary btn-sm">Salva Sondaggio Live</button>
+                <span id="pollMsg" class="admin-msg"></span>
+              </div>
+            </form>
+          </section>
+        </div>
+
+        <!-- TAB 4: BANCO LIVE & REEL -->
+        <div class="admin-tab-panel" data-panel="media" hidden>
+          <section class="admin-card" id="workbenchAdminCard">
+            <div class="admin-card-head">
+              <div>
+                <p class="eyebrow">Widget Live sul Sito</p>
+                <h2>In Lavorazione al Banco</h2>
+              </div>
+              <label class="admin-switch">
+                <input type="checkbox" id="wbActiveCheck" checked />
+                <span>Mostra sul sito</span>
               </label>
             </div>
 
-            <div class="admin-grid-2">
-              <label class="contest-field">
-                <span>Riconoscimento Artistico (IT)</span>
-                <input type="text" id="cRecIt" class="contest-input" />
-              </label>
-              <label class="contest-field">
-                <span>Creative Recognition (EN)</span>
-                <input type="text" id="cRecEn" class="contest-input" />
-              </label>
-            </div>
+            <form id="wbForm" class="admin-grid">
+              <div class="admin-grid-2">
+                <label class="contest-field">
+                  <span>Categoria Prototipo</span>
+                  <select id="wbCategory" class="contest-input">
+                    <option value="casio">Casio Mod</option>
+                    <option value="gameboy">Game Boy</option>
+                    <option value="3d">Stampa 3D</option>
+                    <option value="other">Progetto Banco</option>
+                  </select>
+                </label>
+                <div class="admin-subbox" style="padding:0.75rem 0.9rem;">
+                  <div class="admin-subbox-head">
+                    <span>Avanzamento Lavori</span>
+                    <span class="eco-pill" id="wbPctReadout">75%</span>
+                  </div>
+                  <input type="range" id="wbProgress" class="admin-range" min="0" max="100" step="5" value="75" />
+                </div>
+              </div>
 
-            <div style="display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;">
-              <button type="submit" class="btn btn-primary btn-sm">Salva Impostazioni Sfida</button>
-              <span id="contestAdminMsg" class="admin-msg"></span>
-            </div>
-          </form>
-        </section>
-
-        <!-- Dedicated Tournament Control Center -->
-        <section class="admin-card" id="tournamentAdminCard">
-          <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; margin-bottom: 1rem;">
-            <div>
-              <p class="eyebrow">Regia Torneo &amp; Coppa RetroAvia</p>
-              <h2 style="font-size: 1.35rem; font-weight: 800;" id="tourneyAdminHeading">Avvia o gestisci il tabellone ad eliminazione</h2>
-            </div>
-            <span class="eco-pill" id="tourneyAdminMeta">0 proposte approvate</span>
-          </div>
-          <div id="tourneyAdminBody" class="admin-grid"></div>
-          <span id="tourneyAdminMsg" class="admin-msg" style="display:block; margin-top:0.65rem;"></span>
-        </section>
-
-        <!-- Contest Submissions & Manual Contenders -->
-        <section class="admin-card" id="entriesAdminCard">
-          <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; margin-bottom: 1rem;">
-            <div>
-              <p class="eyebrow">Proposte &amp; Partecipanti</p>
-              <h2 style="font-size: 1.35rem; font-weight: 800;">Idee della community &amp; Giuria (<span id="entriesCountSpan">0</span>)</h2>
-            </div>
-            <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
-              <button type="button" id="toggleAddEntryBtn" class="btn btn-primary btn-sm">+ Aggiungi Partecipante Manuale</button>
-              <button type="button" id="clearEntriesBtn" class="btn btn-secondary btn-sm">Svuota archivio</button>
-            </div>
-          </div>
-
-          <form id="manualEntryForm" class="admin-grid" style="padding: 1rem; border-radius: 0.95rem; border: 1px solid rgba(242, 188, 82, 0.35); background: var(--surface-2); margin-bottom: 1.15rem;" hidden>
-            <strong style="font-size: 0.92rem; color: var(--accent);">Aggiungi manualmente un oggetto o idea (Casio, Shell Game Boy, Stampa 3D)</strong>
-            <div class="admin-grid-2">
+              <div class="admin-grid-2">
+                <label class="contest-field">
+                  <span>Titolo Progetto (IT) *</span>
+                  <input type="text" id="wbTitleIt" class="contest-input" required />
+                </label>
+                <label class="contest-field">
+                  <span>Badge Stato / ETA (IT)</span>
+                  <input type="text" id="wbEtaIt" class="contest-input" placeholder="Pronto tra pochi giorni" />
+                </label>
+              </div>
               <label class="contest-field">
-                <span>Titolo oggetto / idea *</span>
-                <input type="text" id="mTitle" class="contest-input" required placeholder="Es. Shell GBA SP Mega Rayquaza" />
-              </label>
-              <label class="contest-field">
-                <span>Categoria *</span>
-                <select id="mCategory" class="contest-input">
-                  <option value="casio">Quadrante Casio</option>
-                  <option value="gameboy">Shell Game Boy</option>
-                  <option value="3d">Stampa 3D</option>
-                  <option value="other">Altro Concept</option>
-                </select>
-              </label>
-              <label class="contest-field">
-                <span>Autore / Nickname</span>
-                <input type="text" id="mNickname" class="contest-input" placeholder="RetroAvia Lab" />
-              </label>
-              <label class="contest-field">
-                <span>Instagram (opzionale)</span>
-                <input type="text" id="mInstagram" class="contest-input" placeholder="@retroavia_" />
-              </label>
-              <label class="contest-field">
-                <span>Voto Giuria iniziale (0–10)</span>
-                <input type="number" id="mJuryScore" class="contest-input" min="0" max="10" step="0.5" value="8.0" />
-              </label>
-              <label class="contest-field">
-                <span>Carica Immagine *</span>
-                <input type="file" id="mImageFile" class="contest-input" accept="image/png,image/jpeg,image/webp,image/gif" required />
-              </label>
-            </div>
-            <label class="contest-field">
-              <span>Descrizione breve</span>
-              <textarea id="mIdeaDetails" class="contest-textarea" rows="2" placeholder="Dettagli tecnici o stile della mod..."></textarea>
-            </label>
-            <div style="display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;">
-              <button type="submit" id="mSubmitBtn" class="btn btn-primary btn-sm">Carica e Aggiungi Partecipante</button>
-              <span id="mMsg" class="admin-msg"></span>
-            </div>
-          </form>
-
-          <div id="entriesList" class="admin-grid"></div>
-        </section>
-
-        <!-- Live Workbench Manager -->
-        <section class="admin-card" id="workbenchAdminCard">
-          <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; margin-bottom: 1rem;">
-            <div>
-              <p class="eyebrow">Widget Live sul Sito</p>
-              <h2 style="font-size: 1.35rem; font-weight: 800;">In Lavorazione al Banco</h2>
-            </div>
-            <label class="admin-switch">
-              <input type="checkbox" id="wbActiveCheck" checked />
-              <span>Mostra widget sul sito</span>
-            </label>
-          </div>
-          <form id="wbForm" class="admin-grid">
-            <div class="admin-grid-2">
-              <label class="contest-field">
-                <span>Titolo Progetto (IT)</span>
-                <input type="text" id="wbTitleIt" class="contest-input" required />
-              </label>
-              <label class="contest-field">
-                <span>Project Title (EN)</span>
-                <input type="text" id="wbTitleEn" class="contest-input" />
-              </label>
-              <label class="contest-field">
-                <span>Categoria</span>
-                <select id="wbCategory" class="contest-input">
-                  <option value="casio">Quadrante Casio</option>
-                  <option value="gameboy">Shell Game Boy</option>
-                  <option value="3d">Stampa 3D</option>
-                  <option value="other">Altro Concept</option>
-                </select>
-              </label>
-              <label class="contest-field">
-                <span>Avanzamento (<strong id="wbPctReadout">75%</strong>)</span>
-                <input type="range" id="wbProgress" min="0" max="100" step="5" value="75" style="accent-color: var(--accent);" />
-              </label>
-              <label class="contest-field">
-                <span>Nota Stato (IT)</span>
+                <span>Nota sul Banco (IT)</span>
                 <input type="text" id="wbNoteIt" class="contest-input" />
               </label>
-              <label class="contest-field">
-                <span>Status Note (EN)</span>
-                <input type="text" id="wbNoteEn" class="contest-input" />
-              </label>
-              <label class="contest-field">
-                <span>Badge Tempistica (IT)</span>
-                <input type="text" id="wbEtaIt" class="contest-input" />
-              </label>
-              <label class="contest-field">
-                <span>ETA Badge (EN)</span>
-                <input type="text" id="wbEtaEn" class="contest-input" />
-              </label>
-            </div>
-            <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem;">
-              <div class="admin-thumb" id="wbThumbBox"></div>
-              <input type="hidden" id="wbImageUrl" />
-              <input type="file" id="wbFileInput" accept="image/png,image/jpeg,image/webp,image/gif" hidden />
-              <button type="button" id="wbUploadBtn" class="btn btn-secondary btn-sm">Carica Foto WIP</button>
-              <button type="button" id="wbRemoveImgBtn" class="btn btn-secondary btn-sm" hidden>Rimuovi Foto</button>
-            </div>
-            <div style="display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;">
-              <button type="submit" class="btn btn-primary btn-sm">Salva Widget Banco</button>
-              <span id="wbMsg" class="admin-msg"></span>
-            </div>
-          </form>
-        </section>
 
-        <!-- Hall of Fame Manager -->
-        <section class="admin-card" id="hofAdminCard">
-          <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; margin-bottom: 1rem;">
-            <div>
-              <p class="eyebrow">Albo d'Oro Permanente</p>
-              <h2 style="font-size: 1.35rem; font-weight: 800;">Campioni RetroAvia Cup (<span id="hofAdminCount">0</span>)</h2>
-            </div>
-          </div>
-          <p style="font-size: 0.84rem; color: var(--ink-muted); margin-bottom: 0.9rem;">
-            Ogni torneo concluso salva automaticamente qui il vincitore. Puoi caricare la foto del <strong>Prototipo Reale</strong> creato al banco per mostrarla fianco a fianco al concept!
-          </p>
-          <div id="hofAdminList" class="admin-grid"></div>
-          <span id="hofAdminMsg" class="admin-msg" style="display:block; margin-top:0.5rem;"></span>
-        </section>
+              <details class="admin-collapse">
+                <summary>
+                  <span>Testi Inglese (opzionale)</span>
+                  <span style="font-family:var(--font-mono); font-size:0.7rem;">EN</span>
+                </summary>
+                <div class="admin-grid">
+                  <div class="admin-grid-2">
+                    <label class="contest-field">
+                      <span>Project Title (EN)</span>
+                      <input type="text" id="wbTitleEn" class="contest-input" />
+                    </label>
+                    <label class="contest-field">
+                      <span>ETA Badge (EN)</span>
+                      <input type="text" id="wbEtaEn" class="contest-input" />
+                    </label>
+                  </div>
+                  <label class="contest-field">
+                    <span>Bench Note (EN)</span>
+                    <input type="text" id="wbNoteEn" class="contest-input" />
+                  </label>
+                </div>
+              </details>
 
-        <!-- Ultimi Reel Manager -->
-        <section class="admin-card" id="reelsAdminCard">
-          <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; margin-bottom: 1rem;">
-            <div>
-              <p class="eyebrow">Vetrina Video Verticali</p>
-              <h2 style="font-size: 1.35rem; font-weight: 800;">Ultimi Reel 9:16 nella Galleria</h2>
-            </div>
-            <button type="button" id="addReelBtn" class="btn btn-secondary btn-sm">+ Aggiungi Reel</button>
-          </div>
-          <form id="reelsForm" class="admin-grid">
-            <div id="reelsAdminList" class="admin-grid"></div>
-            <div style="display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;">
-              <button type="submit" class="btn btn-primary btn-sm">Salva Strip Reel</button>
-              <span id="reelsMsg" class="admin-msg"></span>
-            </div>
-          </form>
-        </section>
+              <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem;">
+                <div class="admin-thumb" id="wbThumbBox"></div>
+                <input type="hidden" id="wbImageUrl" />
+                <input type="file" id="wbFileInput" accept="image/png,image/jpeg,image/webp,image/gif" hidden />
+                <button type="button" id="wbUploadBtn" class="btn btn-secondary btn-sm">Carica Foto WIP</button>
+                <button type="button" id="wbRemoveImgBtn" class="btn btn-danger-ghost btn-sm" hidden>Rimuovi Foto</button>
+              </div>
 
-        <!-- Security PIN -->
-        <section class="admin-card" id="securityAdminCard">
-          <p class="eyebrow">Sicurezza</p>
-          <h2 style="font-size: 1.2rem; font-weight: 800; margin-bottom: 0.85rem;">Cambia PIN Admin</h2>
-          <form id="pinChangeForm" style="display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center;">
-            <input type="password" id="newPinInput" class="contest-input" style="max-width: 18rem;" minlength="4" required placeholder="Nuovo PIN (min. 4 caratteri)" />
-            <button type="submit" class="btn btn-secondary btn-sm">Aggiorna PIN</button>
-            <span id="pinMsg" class="admin-msg"></span>
-          </form>
-        </section>
+              <div style="display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;">
+                <button type="submit" class="btn btn-primary btn-sm">Salva Widget Banco</button>
+                <span id="wbMsg" class="admin-msg"></span>
+              </div>
+            </form>
+          </section>
+
+          <section class="admin-card" id="reelsAdminCard">
+            <div class="admin-card-head">
+              <div>
+                <p class="eyebrow">Vetrina Video Verticali</p>
+                <h2>Ultimi Reel 9:16 nella Galleria</h2>
+              </div>
+              <button type="button" id="addReelBtn" class="btn btn-secondary btn-sm">+ Aggiungi Reel</button>
+            </div>
+            <form id="reelsForm" class="admin-grid">
+              <div id="reelsAdminList" class="admin-reels-grid"></div>
+              <div style="display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;">
+                <button type="submit" class="btn btn-primary btn-sm">Salva Strip Reel</button>
+                <span id="reelsMsg" class="admin-msg"></span>
+              </div>
+            </form>
+          </section>
+        </div>
+
+        <!-- TAB 5: ALBO D'ORO & PIN -->
+        <div class="admin-tab-panel" data-panel="archive" hidden>
+          <section class="admin-card" id="hofAdminCard">
+            <div class="admin-card-head">
+              <div>
+                <p class="eyebrow">Albo d'Oro Permanente</p>
+                <h2>Campioni RetroAvia Cup (<span id="hofAdminCount">0</span>)</h2>
+              </div>
+            </div>
+            <p style="font-size: 0.84rem; color: var(--ink-muted); margin-bottom: 1rem;">
+              Ogni torneo concluso archivia qui il vincitore. Puoi caricare la foto del <strong>Prototipo Reale</strong> creato al banco per mostrarla fianco a fianco al concept originale.
+            </p>
+            <div id="hofAdminList" class="admin-grid"></div>
+            <span id="hofAdminMsg" class="admin-msg" style="display:block; margin-top:0.6rem;"></span>
+          </section>
+
+          <section class="admin-card" id="securityAdminCard">
+            <div class="admin-card-head">
+              <div>
+                <p class="eyebrow">Sicurezza Pannello</p>
+                <h2>Cambia PIN Admin</h2>
+              </div>
+              <span class="eco-pill">Blocco 5 errori / 15m attivo</span>
+            </div>
+            <form id="pinChangeForm" style="display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center;">
+              <input type="password" id="newPinInput" class="contest-input" style="max-width: 18rem;" minlength="4" required placeholder="Nuovo PIN (min. 4 caratteri)" />
+              <button type="submit" class="btn btn-primary btn-sm">Aggiorna PIN</button>
+              <span id="pinMsg" class="admin-msg"></span>
+            </form>
+          </section>
+        </div>
       </div>
     </div>
+
+    <div id="adminToast" class="admin-toast" role="status" aria-live="polite"></div>
 
     <script>
       (() => {
@@ -657,8 +1191,11 @@
         const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImptdHFpeGd0dWF2cGp3a3VyYWt0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODM4OTUzMDIsImV4cCI6MjA5OTQ3MTMwMn0.4r1vL__rkvkp5f1VlD83Sdfsy9YewyO7D4T2XeIbyhM';
 
         let adminPin = sessionStorage.getItem('retroavia_admin_pin') || '';
+        let activeTab = sessionStorage.getItem('retroavia_admin_tab') || 'tournament';
+        let entryFilter = 'all';
         let currentState = null;
         let customSeedOrder = [];
+        let toastTimer = null;
 
         function escapeHtml(str) {
           return String(str ?? '')
@@ -676,10 +1213,49 @@
           return '';
         }
 
-        function setMsg(el, text, isErr = false) {
-          if (!el) return;
+        function showToast(text, isErr = false) {
+          const el = document.getElementById('adminToast');
+          if (!el || !text) return;
           el.textContent = text;
           el.classList.toggle('is-err', isErr);
+          el.classList.add('is-visible');
+          clearTimeout(toastTimer);
+          toastTimer = setTimeout(() => {
+            el.classList.remove('is-visible');
+          }, 3400);
+        }
+
+        function setMsg(el, text, isErr = false) {
+          if (el) {
+            el.textContent = text;
+            el.classList.toggle('is-err', isErr);
+          }
+          if (text && !text.endsWith('…') && el?.id !== 'loginMsg') {
+            showToast(text, isErr);
+          }
+        }
+
+        function setRangeFill(input) {
+          if (!input) return;
+          const min = Number(input.min || 0);
+          const max = Number(input.max || 100);
+          const val = Number(input.value || 0);
+          const pct = max > min ? Math.round(((val - min) / (max - min)) * 100) : 0;
+          input.style.setProperty('--range-pct', `${pct}%`);
+        }
+
+        function switchTab(tabName) {
+          const valid = ['tournament', 'settings', 'poll', 'media', 'archive'];
+          activeTab = valid.includes(tabName) ? tabName : 'tournament';
+          try { sessionStorage.setItem('retroavia_admin_tab', activeTab); } catch {}
+          document.querySelectorAll('.admin-tab-btn').forEach((btn) => {
+            const isSel = btn.getAttribute('data-tab') === activeTab;
+            btn.classList.toggle('is-active', isSel);
+            btn.setAttribute('aria-selected', isSel ? 'true' : 'false');
+          });
+          document.querySelectorAll('.admin-tab-panel').forEach((panel) => {
+            panel.hidden = panel.getAttribute('data-panel') !== activeTab;
+          });
         }
 
         async function cleanupDeletedPaths(paths) {
@@ -712,7 +1288,9 @@
             }),
           });
           const data = await res.json().catch(() => ({}));
-          if (!res.ok || data?.ok === false) throw new Error(data?.message || data?.error || 'Errore richiesta');
+          if (!res.ok || data?.ok === false) {
+            throw new Error(data?.message || data?.error || 'Errore richiesta');
+          }
           if (Array.isArray(data.delete_paths) && data.delete_paths.length) {
             cleanupDeletedPaths(data.delete_paths);
           }
@@ -833,24 +1411,40 @@
           }
         }
 
-        function createOptionRow(opt, votes) {
+        function createOptionRow(opt, votes, totalVotes) {
           const box = document.getElementById('optionsContainer');
           const row = document.createElement('div');
-          row.className = 'admin-opt-row';
+          row.className = 'admin-poll-card';
           const imgUrl = safeImageUrl(opt.image_url);
+          const pct = totalVotes > 0 ? Math.round((votes / totalVotes) * 100) : 0;
+
           row.innerHTML = `
             <div class="admin-opt-media">
               <div class="admin-thumb"></div>
               <input type="file" class="opt-file" accept="image/png,image/jpeg,image/webp,image/gif" hidden />
               <input type="hidden" class="opt-img" value="${escapeHtml(imgUrl)}" />
-              <button type="button" class="btn btn-secondary btn-sm upload-photo">Foto</button>
-              <button type="button" class="btn btn-secondary btn-sm remove-photo" hidden>X</button>
+              <div style="display:grid; gap:0.35rem;">
+                <button type="button" class="btn btn-secondary btn-sm upload-photo">Foto</button>
+                <button type="button" class="btn btn-danger-ghost btn-sm remove-photo" hidden>Togli</button>
+              </div>
             </div>
-            <input type="text" class="contest-input opt-id" placeholder="id" value="${escapeHtml(opt.id || '')}" />
-            <input type="text" class="contest-input opt-it" placeholder="Titolo IT" value="${escapeHtml(opt.label_it || '')}" required />
-            <input type="text" class="contest-input opt-en" placeholder="Titolo EN" value="${escapeHtml(opt.label_en || '')}" />
-            <span class="eco-pill">${votes} voti</span>
-            <button type="button" class="btn btn-secondary btn-sm remove-opt">Rimuovi</button>
+            <div class="admin-poll-fields">
+              <div class="admin-grid-2">
+                <input type="text" class="contest-input opt-it" placeholder="Titolo Tema (IT) *" value="${escapeHtml(opt.label_it || '')}" required />
+                <input type="text" class="contest-input opt-en" placeholder="Title (EN, opzionale)" value="${escapeHtml(opt.label_en || '')}" />
+              </div>
+              <div style="display:flex; align-items:center; gap:0.6rem; flex-wrap:wrap;">
+                <input type="text" class="contest-input opt-id" style="max-width:9.5rem; font-family:var(--font-mono); font-size:0.76rem;" placeholder="id_opzione" value="${escapeHtml(opt.id || '')}" />
+                <div style="flex:1 1 8rem; display:grid; gap:0.25rem;">
+                  <div style="display:flex; justify-content:space-between; font-size:0.74rem; font-family:var(--font-mono); color:var(--accent);">
+                    <span>${votes} voti</span>
+                    <span>${pct}%</span>
+                  </div>
+                  <div class="admin-vote-bar-track"><div class="admin-vote-bar-fill" style="width:${pct}%"></div></div>
+                </div>
+              </div>
+            </div>
+            <button type="button" class="btn btn-danger-ghost btn-sm remove-opt">Rimuovi</button>
           `;
           updatePollRowPreview(row, imgUrl);
 
@@ -869,7 +1463,7 @@
             try {
               const url = await adminUploadImage(f, 'polls', 600);
               updatePollRowPreview(row, url);
-              setMsg(pollMsg, 'Foto caricata! Ricorda di cliccare Salva Sondaggio Live.');
+              setMsg(pollMsg, 'Foto caricata! Clicca Salva Sondaggio Live.');
             } catch (err) {
               setMsg(pollMsg, err.message, true);
             } finally {
@@ -880,17 +1474,29 @@
 
           row.querySelector('.remove-opt').addEventListener('click', () => {
             if (box.children.length > 2) row.remove();
+            else showToast('Servono almeno 2 opzioni nel sondaggio.', true);
           });
           return row;
         }
 
-        function renderOptions(options, counts) {
+        function renderOptions(options, counts, totalVotes) {
           const box = document.getElementById('optionsContainer');
           if (!box) return;
           box.innerHTML = '';
           options.forEach((opt) => {
             const votes = Number((counts && counts[opt.id]) || 0);
-            box.appendChild(createOptionRow(opt, votes));
+            box.appendChild(createOptionRow(opt, votes, totalVotes));
+          });
+        }
+
+        function updateStepper(status) {
+          const steps = document.querySelectorAll('#adminWorkflowStepper .admin-step');
+          const order = { hidden: 0, submissions: 1, tournament: 2, completed: 3 };
+          const cur = order[status] ?? 1;
+          steps.forEach((el, idx) => {
+            const stepNum = idx + 1;
+            el.classList.toggle('is-active', stepNum === cur);
+            el.classList.toggle('is-done', cur > stepNum || (cur === 3 && stepNum === 3));
           });
         }
 
@@ -904,6 +1510,7 @@
           if (!body) return;
 
           const status = contest.status || 'submissions';
+          updateStepper(status);
           const approvedCount = Number(contest.approved_entries_count || 0);
           if (meta) meta.textContent = `${approvedCount} proposte approvate`;
 
@@ -913,7 +1520,6 @@
             const approved = allEntries.filter((e) => e.is_approved !== false);
             const approvedMap = new Map(approved.map((e) => [e.id, e]));
 
-            // Sync customSeedOrder with current approved entries (sorted by jury_score DESC, created_at ASC initially)
             const defaultSortedIds = [...approved]
               .sort((a, b) => {
                 const diff = Number(b.jury_score ?? 7) - Number(a.jury_score ?? 7);
@@ -932,6 +1538,9 @@
             const rounds = n >= 2 ? Math.ceil(Math.log2(n)) : 0;
             const bracketSize = rounds > 0 ? Math.pow(2, rounds) : 0;
             const byes = bracketSize - n;
+            const bracketDesc = rounds === 1
+              ? '1 round (Gran Finale secca)'
+              : `${rounds} round (${getRoundLabel(1, rounds)} → Gran Finale)`;
 
             let pairingPreviewHtml = '';
             if (n >= 2) {
@@ -944,16 +1553,35 @@
                 if (!a && b) { a = b; b = null; }
                 const mNum = pairsHtml.length + 1;
                 if (a && !b) {
-                  pairsHtml.push(`<div class="admin-match-card" style="padding:0.6rem 0.8rem;"><span style="font-size:0.8rem; color:var(--accent);">Sfida ${mNum} (BYE): <strong>${escapeHtml(a.theme_title)}</strong> avanza al Round 2</span></div>`);
+                  pairsHtml.push(`
+                    <div class="admin-match-card" style="padding:0.65rem 0.85rem;">
+                      <div style="display:flex; align-items:center; gap:0.55rem; font-size:0.82rem; color:var(--accent);">
+                        ${safeImageUrl(a.image_url) ? `<img src="${escapeHtml(safeImageUrl(a.image_url))}" alt="" class="admin-thumb" style="width:2.2rem;height:2.2rem;" />` : ''}
+                        <span>Sfida ${mNum} (BYE): <strong>${escapeHtml(a.theme_title)}</strong> avanza al Round 2</span>
+                      </div>
+                    </div>`);
                 } else if (a && b) {
-                  pairsHtml.push(`<div class="admin-match-card" style="padding:0.6rem 0.8rem;"><span style="font-size:0.8rem;">Sfida ${mNum}: <strong>${escapeHtml(a.theme_title)}</strong> vs <strong>${escapeHtml(b.theme_title)}</strong></span></div>`);
+                  pairsHtml.push(`
+                    <div class="admin-match-card" style="padding:0.65rem 0.85rem;">
+                      <div style="display:flex; align-items:center; gap:0.6rem; flex-wrap:wrap; font-size:0.82rem;">
+                        <span class="eco-pill">Sfida ${mNum}</span>
+                        ${safeImageUrl(a.image_url) ? `<img src="${escapeHtml(safeImageUrl(a.image_url))}" alt="" class="admin-thumb" style="width:2.2rem;height:2.2rem;" />` : ''}
+                        <strong>${escapeHtml(a.theme_title)}</strong>
+                        <span style="color:var(--accent); font-weight:800;">VS</span>
+                        ${safeImageUrl(b.image_url) ? `<img src="${escapeHtml(safeImageUrl(b.image_url))}" alt="" class="admin-thumb" style="width:2.2rem;height:2.2rem;" />` : ''}
+                        <strong>${escapeHtml(b.theme_title)}</strong>
+                      </div>
+                    </div>`);
                 }
               }
 
               const seedListHtml = orderedEntries
                 .map((e, idx) => `
                   <div style="display:flex; align-items:center; justify-content:space-between; gap:0.5rem; padding:0.45rem 0.65rem; border-radius:0.65rem; background:var(--surface-2); border:1px solid var(--border);">
-                    <span style="font-size:0.82rem; font-weight:700; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">#${idx + 1} · ${escapeHtml(e.theme_title)} <span style="color:var(--ink-muted); font-weight:500;">(${escapeHtml(e.nickname)} · ${Number(e.jury_score ?? 7).toFixed(1)})</span></span>
+                    <div style="display:flex; align-items:center; gap:0.5rem; min-width:0;">
+                      ${safeImageUrl(e.image_url) ? `<img src="${escapeHtml(safeImageUrl(e.image_url))}" alt="" class="admin-thumb" style="width:2.1rem;height:2.1rem;" />` : ''}
+                      <span style="font-size:0.82rem; font-weight:700; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">#${idx + 1} · ${escapeHtml(e.theme_title)} <span style="color:var(--ink-muted); font-weight:500;">(${escapeHtml(e.nickname)} · ${Number(e.jury_score ?? 7).toFixed(1)})</span></span>
+                    </div>
                     <div style="display:flex; gap:0.3rem; flex-shrink:0;">
                       <button type="button" class="btn btn-secondary btn-sm seed-up" data-idx="${idx}" ${idx === 0 ? 'disabled' : ''}>Su</button>
                       <button type="button" class="btn btn-secondary btn-sm seed-down" data-idx="${idx}" ${idx === orderedEntries.length - 1 ? 'disabled' : ''}>Giu</button>
@@ -963,9 +1591,12 @@
                 .join('');
 
               pairingPreviewHtml = `
-                <details style="padding:0.75rem; border-radius:0.85rem; border:1px solid var(--border); background:rgba(255,255,255,0.02);">
-                  <summary style="cursor:pointer; font-weight:700; font-size:0.84rem; color:var(--accent);">Ordine Teste di Serie &amp; Anteprima Accoppiamenti Round 1 (${pairsHtml.length} sfide)</summary>
-                  <div class="admin-grid" style="margin-top:0.75rem;">
+                <details class="admin-collapse">
+                  <summary>
+                    <span>Ordine Teste di Serie &amp; Anteprima Accoppiamenti Round 1 (${pairsHtml.length} ${pairsHtml.length === 1 ? 'sfida' : 'sfide'})</span>
+                    <span style="font-family:var(--font-mono); font-size:0.7rem;">Espandi</span>
+                  </summary>
+                  <div class="admin-grid">
                     <div class="admin-grid">${seedListHtml}</div>
                     <hr class="admin-divider" />
                     <div class="admin-grid">${pairsHtml.join('')}</div>
@@ -975,9 +1606,9 @@
             }
 
             body.innerHTML = `
-              <p style="font-size:0.88rem; color:var(--ink-muted); line-height:1.5;">
-                Quando chiudi le iscrizioni, tutte le proposte spuntate come <strong>Ammesse al Torneo</strong> entrano nel tabellone ad eliminazione diretta secondo l'ordine scelto qui sotto.
-                ${n >= 2 ? `<br><strong style="color:var(--accent);">Anteprima tabellone:</strong> ${n} partecipanti · ${rounds} round (${getRoundLabel(1, rounds)} → Gran Finale)${byes > 0 ? ` · ${byes} BYE per le teste di serie.` : '.'}` : '<br><strong style="color:#f87171;">Servono almeno 2 proposte approvate per avviare il torneo.</strong>'}
+              <p style="font-size:0.88rem; color:var(--ink-muted); line-height:1.55;">
+                Tutte le proposte spuntate come <strong>Ammesse</strong> nella sezione qui sotto entrano nel tabellone.
+                ${n >= 2 ? `<br><strong style="color:var(--accent);">Anteprima tabellone:</strong> ${n} partecipanti · ${bracketDesc}${byes > 0 ? ` · ${byes} BYE per le teste di serie.` : '.'}` : '<br><strong style="color:#f87171;">Servono almeno 2 proposte approvate per avviare il torneo.</strong>'}
               </p>
               ${pairingPreviewHtml}
               <div style="display:flex; flex-wrap:wrap; gap:0.65rem; align-items:center;">
@@ -1060,7 +1691,7 @@
 
               const sideHtml = (entry, votes, commPct, score, leads) => `
                 <div class="admin-match-side${leads ? ' is-leading' : ''}">
-                  <div style="display:flex; gap:0.6rem; align-items:center;">
+                  <div style="display:flex; gap:0.65rem; align-items:center;">
                     ${safeImageUrl(entry.image_url) ? `<img src="${escapeHtml(safeImageUrl(entry.image_url))}" alt="" class="admin-thumb" />` : ''}
                     <div style="min-width:0;">
                       <div style="font-weight:800; font-size:0.88rem;">${escapeHtml(entry.theme_title)}</div>
@@ -1082,7 +1713,7 @@
               return `
                 <div class="admin-match-card">
                   <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
-                    <strong style="font-size:0.86rem; color:var(--accent);">${escapeHtml(roundName)} · Sfida ${idx + 1}</strong>
+                    <strong style="font-size:0.88rem; color:var(--accent);">${escapeHtml(roundName)} · Sfida ${idx + 1}</strong>
                     <div style="display:flex; flex-wrap:wrap; gap:0.45rem; align-items:center;">
                       <span class="eco-pill">In vantaggio: ${escapeHtml(aLeads ? m.entry_a.theme_title : m.entry_b.theme_title)}</span>
                       <button type="button" class="btn btn-secondary btn-sm admin-story-match-btn" data-match-id="${escapeHtml(m.id)}">Storia IG 9:16</button>
@@ -1103,7 +1734,7 @@
                   ${isFinal ? 'Calcola &amp; Incorona il Campione sotto la Coppa!' : 'Calcola &amp; Avanza al Prossimo Round'}
                 </button>
                 ${curR > 1 ? '<button type="button" id="undoRoundBtn" class="btn btn-secondary btn-sm">Torna indietro di 1 Round</button>' : ''}
-                <button type="button" id="resetTourneyBtn" class="btn btn-secondary btn-sm">Reimposta / Annulla Torneo</button>
+                <button type="button" id="resetTourneyBtn" class="btn btn-danger-ghost btn-sm">Reimposta / Annulla Torneo</button>
               </div>
             `;
 
@@ -1204,10 +1835,10 @@
             body.innerHTML = `
               <div class="admin-match-card">
                 <strong style="color:var(--accent);">1° Classificato (Coppa RetroAvia):</strong>
-                <div style="display:flex; align-items:center; gap:0.75rem;">
+                <div style="display:flex; align-items:center; gap:0.85rem;">
                   ${champ && safeImageUrl(champ.image_url) ? `<img src="${escapeHtml(safeImageUrl(champ.image_url))}" alt="" class="admin-thumb" />` : ''}
                   <div>
-                    <div style="font-weight:800;">${champ ? escapeHtml(champ.theme_title) : '—'}</div>
+                    <div style="font-weight:800; font-size:1rem;">${champ ? escapeHtml(champ.theme_title) : '—'}</div>
                     <div style="font-size:0.8rem; color:var(--ink-muted);">${champ ? escapeHtml(champ.nickname) : ''}</div>
                   </div>
                 </div>
@@ -1216,8 +1847,8 @@
               <div style="display:flex; flex-wrap:wrap; gap:0.65rem;">
                 <button type="button" id="adminChampStoryBtn" class="btn btn-secondary btn-sm">Storia IG 9:16 Campione</button>
                 <button type="button" id="undoChampBtn" class="btn btn-secondary btn-sm">Torna alla Finale (Annulla Esito)</button>
-                <button type="button" id="reopenEdBtn" class="btn btn-primary btn-sm">Apri Nuova Edizione (Torna a Raccolta Idee)</button>
-                <button type="button" id="hideContestBtn" class="btn btn-secondary btn-sm">Nascondi Contest</button>
+                <button type="button" id="reopenEdBtn" class="btn btn-primary btn-sm">Apri Nuova Edizione</button>
+                <button type="button" id="hideContestBtn" class="btn btn-danger-ghost btn-sm">Nascondi Contest</button>
               </div>
             `;
             document.getElementById('adminChampStoryBtn')?.addEventListener('click', async () => {
@@ -1236,20 +1867,32 @@
             });
             document.getElementById('undoChampBtn')?.addEventListener('click', async () => {
               if (!confirm('Vuoi annullare la chiusura della Finale e riaprirla al voto?')) return;
-              const nextData = await adminAction('admin_undo_round');
-              applyAdminPayload(nextData);
-              setMsg(msgEl, 'Finale riaperta al voto!');
+              try {
+                const nextData = await adminAction('admin_undo_round');
+                applyAdminPayload(nextData);
+                setMsg(msgEl, 'Finale riaperta al voto!');
+              } catch (err) {
+                setMsg(msgEl, err.message, true);
+              }
             });
             document.getElementById('reopenEdBtn')?.addEventListener('click', async () => {
               if (!confirm('Vuoi archiviare questa Coppa e riaprire il modulo di Raccolta Idee per una nuova edizione?')) return;
-              const nextData = await adminAction('admin_reset_tournament', { next_status: 'submissions' });
-              applyAdminPayload(nextData);
-              setMsg(msgEl, 'Nuova edizione aperta in Raccolta Idee!');
+              try {
+                const nextData = await adminAction('admin_reset_tournament', { next_status: 'submissions' });
+                applyAdminPayload(nextData);
+                setMsg(msgEl, 'Nuova edizione aperta in Raccolta Idee!');
+              } catch (err) {
+                setMsg(msgEl, err.message, true);
+              }
             });
             document.getElementById('hideContestBtn')?.addEventListener('click', async () => {
-              const nextData = await adminAction('admin_reset_tournament', { next_status: 'hidden' });
-              applyAdminPayload(nextData);
-              setMsg(msgEl, 'Contest nascosto dal sito.');
+              try {
+                const nextData = await adminAction('admin_reset_tournament', { next_status: 'hidden' });
+                applyAdminPayload(nextData);
+                setMsg(msgEl, 'Contest nascosto dal sito.');
+              } catch (err) {
+                setMsg(msgEl, err.message, true);
+              }
             });
           }
         }
@@ -1257,17 +1900,33 @@
         function renderEntries(entries) {
           const list = document.getElementById('entriesList');
           const span = document.getElementById('entriesCountSpan');
+          const approvedEntries = entries.filter((x) => x.is_approved !== false);
+          const pendingEntries = entries.filter((x) => x.is_approved === false);
+
           if (span) span.textContent = String(entries.length);
+          const cAll = document.getElementById('efCountAll');
+          const cApp = document.getElementById('efCountApp');
+          const cPend = document.getElementById('efCountPend');
+          if (cAll) cAll.textContent = String(entries.length);
+          if (cApp) cApp.textContent = String(approvedEntries.length);
+          if (cPend) cPend.textContent = String(pendingEntries.length);
+
           if (!list) return;
-          if (!entries.length) {
-            list.innerHTML = '<p style="color: var(--ink-muted); font-size: 0.9rem;">Nessuna proposta ricevuta finora in questa edizione.</p>';
+          const visible = entryFilter === 'approved'
+            ? approvedEntries
+            : entryFilter === 'pending'
+              ? pendingEntries
+              : entries;
+
+          if (!visible.length) {
+            list.innerHTML = `<p style="color: var(--ink-muted); font-size: 0.9rem; grid-column: 1 / -1;">${entries.length ? 'Nessuna proposta corrisponde al filtro selezionato.' : 'Nessuna proposta ricevuta finora. Puoi aggiungerne una manualmente o attendere gli invii dal sito.'}</p>`;
             return;
           }
           list.innerHTML = '';
-          entries.forEach((item) => {
+          visible.forEach((item) => {
             const card = document.createElement('div');
             card.className = 'admin-entry-card';
-            const when = item.created_at ? new Date(item.created_at).toLocaleString('it-IT') : '';
+            const when = item.created_at ? new Date(item.created_at).toLocaleDateString('it-IT') : '';
             const imgUrl = safeImageUrl(item.image_url);
             const metaParts = [item.instagram, item.email].filter(Boolean);
 
@@ -1278,25 +1937,23 @@
               }
               <div class="admin-entry-body">
                 <div class="admin-entry-head">
-                  <div>
-                    <span class="eco-pill" style="margin-right:0.4rem;">${escapeHtml(getCategoryLabel(item.category))}</span>
-                    <strong class="entry-title"></strong>
-                  </div>
-                  <span class="entry-when" style="font-family: var(--font-mono); font-size: 0.74rem; color: var(--accent);"></span>
+                  <span class="eco-pill">${escapeHtml(getCategoryLabel(item.category))}</span>
+                  <span class="entry-when" style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--accent);"></span>
                 </div>
-                <p class="entry-idea" style="font-size: 0.86rem; color: var(--ink-muted);"></p>
-                <div class="entry-meta" style="font-size: 0.76rem; color: var(--ink-muted);"></div>
+                <strong class="entry-title" style="font-size:0.94rem;"></strong>
+                <p class="entry-idea" style="font-size: 0.82rem; color: var(--ink-muted);"></p>
+                <div class="entry-meta" style="font-size: 0.74rem; color: var(--ink-muted);"></div>
                 <div class="admin-entry-controls">
                   <div class="admin-jury-inline">
                     <label style="display:inline-flex; align-items:center; gap:0.35rem; cursor:pointer;">
                       <input type="checkbox" class="entry-approved-chk" ${item.is_approved !== false ? 'checked' : ''} />
-                      <span>Ammesso al Torneo</span>
+                      <span>Ammessa</span>
                     </label>
                     <span>· Giuria:</span>
                     <input type="number" class="admin-jury-input entry-jury-val" min="0" max="10" step="0.5" value="${Number(item.jury_score ?? 7).toFixed(1)}" />
                     <button type="button" class="btn btn-secondary btn-sm save-entry-btn">Salva</button>
                   </div>
-                  <button type="button" class="btn btn-secondary btn-sm del-entry">Elimina</button>
+                  <button type="button" class="btn btn-danger-ghost btn-sm del-entry">Elimina</button>
                 </div>
               </div>
             `;
@@ -1308,18 +1965,28 @@
             card.querySelector('.save-entry-btn').addEventListener('click', async () => {
               const juryVal = Number(card.querySelector('.entry-jury-val').value);
               const approvedVal = card.querySelector('.entry-approved-chk').checked;
-              const nextData = await adminAction('admin_update_entry', {
-                entry_id: item.id,
-                jury_score: juryVal,
-                is_approved: approvedVal,
-              });
-              applyAdminPayload(nextData);
+              try {
+                const nextData = await adminAction('admin_update_entry', {
+                  entry_id: item.id,
+                  jury_score: juryVal,
+                  is_approved: approvedVal,
+                });
+                applyAdminPayload(nextData);
+                showToast('Proposta aggiornata!');
+              } catch (err) {
+                showToast(err.message, true);
+              }
             });
 
             card.querySelector('.del-entry').addEventListener('click', async () => {
               if (!confirm(`Eliminare "${item.theme_title}"?`)) return;
-              const nextData = await adminAction('admin_delete_entry', { entry_id: item.id });
-              applyAdminPayload(nextData);
+              try {
+                const nextData = await adminAction('admin_delete_entry', { entry_id: item.id });
+                applyAdminPayload(nextData);
+                showToast('Proposta eliminata.');
+              } catch (err) {
+                showToast(err.message, true);
+              }
             });
 
             list.appendChild(card);
@@ -1327,25 +1994,11 @@
         }
 
         function syncWeightReadout() {
-          const val = Number(document.getElementById('cCommunityWeight')?.value ?? 50);
+          const inp = document.getElementById('cCommunityWeight');
+          const val = Number(inp?.value ?? 50);
+          setRangeFill(inp);
           const el = document.getElementById('weightReadout');
           if (el) el.textContent = `${val}% Community · ${100 - val}% Giuria`;
-        }
-
-        function renderWorkbenchAdmin(wb) {
-          if (!wb) return;
-          document.getElementById('wbActiveCheck').checked = wb.is_active !== false;
-          document.getElementById('wbTitleIt').value = wb.title_it || '';
-          document.getElementById('wbTitleEn').value = wb.title_en || '';
-          document.getElementById('wbCategory').value = wb.category || 'casio';
-          const pct = Number(wb.progress_pct ?? 75);
-          document.getElementById('wbProgress').value = String(pct);
-          document.getElementById('wbPctReadout').textContent = `${pct}%`;
-          document.getElementById('wbNoteIt').value = wb.status_note_it || '';
-          document.getElementById('wbNoteEn').value = wb.status_note_en || '';
-          document.getElementById('wbEtaIt').value = wb.eta_text_it || '';
-          document.getElementById('wbEtaEn').value = wb.eta_text_en || '';
-          updateWbPreview(safeImageUrl(wb.image_url));
         }
 
         function updateWbPreview(url) {
@@ -1360,6 +2013,24 @@
           }
         }
 
+        function renderWorkbenchAdmin(wb) {
+          if (!wb) return;
+          document.getElementById('wbActiveCheck').checked = wb.is_active !== false;
+          document.getElementById('wbTitleIt').value = wb.title_it || '';
+          document.getElementById('wbTitleEn').value = wb.title_en || '';
+          document.getElementById('wbCategory').value = wb.category || 'casio';
+          const pct = Number(wb.progress_pct ?? 75);
+          const progInp = document.getElementById('wbProgress');
+          progInp.value = String(pct);
+          setRangeFill(progInp);
+          document.getElementById('wbPctReadout').textContent = `${pct}%`;
+          document.getElementById('wbNoteIt').value = wb.status_note_it || '';
+          document.getElementById('wbNoteEn').value = wb.status_note_en || '';
+          document.getElementById('wbEtaIt').value = wb.eta_text_it || '';
+          document.getElementById('wbEtaEn').value = wb.eta_text_en || '';
+          updateWbPreview(safeImageUrl(wb.image_url));
+        }
+
         function renderHofAdmin(list) {
           const box = document.getElementById('hofAdminList');
           const countEl = document.getElementById('hofAdminCount');
@@ -1367,7 +2038,7 @@
           if (countEl) countEl.textContent = String(list.length);
           if (!box) return;
           if (!list.length) {
-            box.innerHTML = '<p style="color:var(--ink-muted); font-size:0.88rem;">Nessun campione archiviato finora. Si popolerà automaticamente al termine del primo torneo!</p>';
+            box.innerHTML = '<p style="color:var(--ink-muted); font-size:0.88rem;">Nessun campione archiviato finora. Si popolerà automaticamente al termine del primo torneo.</p>';
             return;
           }
           box.innerHTML = '';
@@ -1377,9 +2048,15 @@
             const cImg = safeImageUrl(h.concept_image_url);
             const rImg = safeImageUrl(h.real_prototype_image_url);
             card.innerHTML = `
-              <div style="display:flex; gap:0.5rem;">
-                ${cImg ? `<img src="${escapeHtml(cImg)}" alt="" class="admin-thumb" title="Concept" />` : ''}
-                ${rImg ? `<img src="${escapeHtml(rImg)}" alt="" class="admin-thumb" title="Prototipo Reale" />` : '<div class="admin-thumb" title="Prototipo reale non ancora caricato">WIP</div>'}
+              <div style="display:flex; gap:0.55rem;">
+                <div style="display:grid; gap:0.2rem; text-align:center;">
+                  ${cImg ? `<img src="${escapeHtml(cImg)}" alt="" class="admin-thumb" />` : '<div class="admin-thumb">—</div>'}
+                  <span style="font-size:0.64rem; color:var(--ink-muted); font-family:var(--font-mono);">Concept</span>
+                </div>
+                <div style="display:grid; gap:0.2rem; text-align:center;">
+                  ${rImg ? `<img src="${escapeHtml(rImg)}" alt="" class="admin-thumb" />` : '<div class="admin-thumb">WIP</div>'}
+                  <span style="font-size:0.64rem; color:var(--ink-muted); font-family:var(--font-mono);">Reale</span>
+                </div>
               </div>
               <div class="admin-entry-body">
                 <div class="admin-entry-head">
@@ -1392,12 +2069,12 @@
                     <input type="file" class="hof-real-file" accept="image/png,image/jpeg,image/webp,image/gif" hidden />
                     <input type="hidden" class="hof-real-url" value="${escapeHtml(rImg)}" />
                     <button type="button" class="btn btn-secondary btn-sm hof-upload-btn">Carica Prototipo Reale</button>
-                    <button type="button" class="btn btn-secondary btn-sm hof-rem-btn" ${rImg ? '' : 'hidden'}>Rimuovi Foto</button>
+                    <button type="button" class="btn btn-danger-ghost btn-sm hof-rem-btn" ${rImg ? '' : 'hidden'}>Togli</button>
                   </div>
                 </div>
                 <div style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-top:0.25rem;">
                   <button type="button" class="btn btn-primary btn-sm hof-save-btn">Salva Edizione</button>
-                  <button type="button" class="btn btn-secondary btn-sm hof-del-btn">Elimina dall'Albo</button>
+                  <button type="button" class="btn btn-danger-ghost btn-sm hof-del-btn">Elimina dall'Albo</button>
                 </div>
               </div>
             `;
@@ -1429,19 +2106,27 @@
               }
             });
             card.querySelector('.hof-save-btn').addEventListener('click', async () => {
-              const nextData = await adminAction('admin_update_hof', {
-                hof_id: h.id,
-                edition_label: card.querySelector('.hof-ed-input').value.trim(),
-                real_prototype_image_url: urlInp.value.trim(),
-              });
-              applyAdminPayload(nextData);
-              setMsg(msgEl, 'Albo d’Oro aggiornato!');
+              try {
+                const nextData = await adminAction('admin_update_hof', {
+                  hof_id: h.id,
+                  edition_label: card.querySelector('.hof-ed-input').value.trim(),
+                  real_prototype_image_url: urlInp.value.trim(),
+                });
+                applyAdminPayload(nextData);
+                setMsg(msgEl, 'Albo d’Oro aggiornato!');
+              } catch (err) {
+                setMsg(msgEl, err.message, true);
+              }
             });
             card.querySelector('.hof-del-btn').addEventListener('click', async () => {
               if (!confirm(`Eliminare "${h.theme_title}" dall'Albo d'Oro?`)) return;
-              const nextData = await adminAction('admin_delete_hof', { hof_id: h.id });
-              applyAdminPayload(nextData);
-              setMsg(msgEl, 'Voce eliminata dall’Albo d’Oro.');
+              try {
+                const nextData = await adminAction('admin_delete_hof', { hof_id: h.id });
+                applyAdminPayload(nextData);
+                setMsg(msgEl, 'Voce eliminata dall’Albo d’Oro.');
+              } catch (err) {
+                setMsg(msgEl, err.message, true);
+              }
             });
             box.appendChild(card);
           });
@@ -1451,20 +2136,26 @@
           const list = document.getElementById('reelsAdminList');
           const msg = document.getElementById('reelsMsg');
           const row = document.createElement('div');
-          row.className = 'admin-opt-row';
+          row.className = 'admin-reel-card';
           const img = safeImageUrl(r.cover_url);
           row.innerHTML = `
-            <div class="admin-opt-media">
-              <div class="admin-thumb reel-thumb">${img ? `<img src="${escapeHtml(img)}" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:0.55rem;" />` : ''}</div>
+            <div style="display:grid; gap:0.4rem; justify-items:center; flex-shrink:0;">
+              <div class="admin-thumb-reel reel-thumb">${img ? `<img src="${escapeHtml(img)}" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:0.55rem;" />` : ''}</div>
               <input type="file" class="reel-file" accept="image/png,image/jpeg,image/webp,image/gif" hidden />
               <input type="hidden" class="reel-cover" value="${escapeHtml(img)}" />
               <button type="button" class="btn btn-secondary btn-sm reel-up-btn">Cover</button>
             </div>
-            <input type="text" class="contest-input reel-tag" placeholder="Tag (es. Casio Mod)" value="${escapeHtml(r.tag_label || 'Casio Mod')}" />
-            <input type="text" class="contest-input reel-it" placeholder="Titolo IT" value="${escapeHtml(r.title_it || '')}" required />
-            <input type="text" class="contest-input reel-en" placeholder="Title EN" value="${escapeHtml(r.title_en || '')}" />
-            <input type="url" class="contest-input reel-url" placeholder="https://www.instagram.com/..." value="${escapeHtml(r.reel_url || 'https://www.instagram.com/retroavia_/reels/')}" />
-            <button type="button" class="btn btn-secondary btn-sm reel-del-btn">Rimuovi</button>
+            <div style="flex:1 1 auto; min-width:0; display:grid; gap:0.48rem;">
+              <div class="admin-grid-2">
+                <input type="text" class="contest-input reel-tag" placeholder="Tag (es. Casio Mod)" value="${escapeHtml(r.tag_label || 'Casio Mod')}" />
+                <input type="text" class="contest-input reel-it" placeholder="Titolo IT *" value="${escapeHtml(r.title_it || '')}" required />
+              </div>
+              <input type="text" class="contest-input reel-en" placeholder="Title EN (opzionale)" value="${escapeHtml(r.title_en || '')}" />
+              <div style="display:flex; gap:0.45rem; align-items:center;">
+                <input type="url" class="contest-input reel-url" style="flex:1 1 auto;" placeholder="https://www.instagram.com/..." value="${escapeHtml(r.reel_url || 'https://www.instagram.com/retroavia_/reels/')}" />
+                <button type="button" class="btn btn-danger-ghost btn-sm reel-del-btn">Rimuovi</button>
+              </div>
+            </div>
           `;
           const fInp = row.querySelector('.reel-file');
           const uBtn = row.querySelector('.reel-up-btn');
@@ -1487,6 +2178,7 @@
           });
           row.querySelector('.reel-del-btn').addEventListener('click', () => {
             if (list.children.length > 1) row.remove();
+            else showToast('Mantieni almeno 1 Reel nella strip.', true);
           });
           return row;
         }
@@ -1503,26 +2195,58 @@
           document.getElementById('loginCard').hidden = true;
           document.getElementById('dashboard').hidden = false;
           document.getElementById('logoutBtn').hidden = false;
+          document.getElementById('refreshAdminBtn').hidden = false;
+          switchTab(activeTab);
+
+          const entries = Array.isArray(data.entries) ? data.entries : [];
+          const approvedCount = entries.filter((e) => e.is_approved !== false).length;
+          const totalPollVotes = Number(data.poll?.total_votes || 0);
+          const totalTourneyVotes = Number(data.tournament?.total_votes || 0);
+
+          document.getElementById('kpiEntries').textContent = `${approvedCount} approvate`;
+          document.getElementById('kpiEntriesSub').textContent = `${entries.length} totali in archivio`;
+          document.getElementById('kpiTourneyVotes').textContent = String(totalTourneyVotes);
+          document.getElementById('kpiPollVotes').textContent = String(totalPollVotes);
+
+          document.getElementById('tabBadgeEntries').textContent = String(entries.length);
+          document.getElementById('tabBadgePoll').textContent = String(totalPollVotes);
+          document.getElementById('tabBadgeHof').textContent = String((data.hall_of_fame || []).length);
 
           if (data.poll) {
             document.getElementById('pollTitleIt').value = data.poll.title_it || '';
             document.getElementById('pollTitleEn').value = data.poll.title_en || '';
             document.getElementById('pollSubIt').value = data.poll.subtitle_it || '';
             document.getElementById('pollSubEn').value = data.poll.subtitle_en || '';
-            document.getElementById('adminTotalVotes').textContent = `${data.poll.total_votes || 0} voti reali`;
-            renderOptions(data.poll.options || [], data.poll.counts || {});
+            document.getElementById('adminTotalVotes').textContent = `${totalPollVotes} voti reali`;
+            renderOptions(data.poll.options || [], data.poll.counts || {}, totalPollVotes);
           }
 
           if (data.contest) {
             const st = data.contest.status || (data.contest.is_active ? 'submissions' : 'hidden');
             const stPill = document.getElementById('contestStatusPill');
             const stSel = document.getElementById('contestStatusSelect');
+            const kpiSt = document.getElementById('kpiStatus');
+            const kpiDot = document.getElementById('kpiStatusDot');
+            const shortLabels = {
+              hidden: 'Nascosto',
+              submissions: 'Raccolta Idee',
+              tournament: `Torneo R${data.contest.current_round || 1}/${data.contest.total_rounds || 1}`,
+              completed: 'Coppa Assegnata',
+            };
             const statusLabels = {
               hidden: 'Stato: Nascosto',
               submissions: 'Stato: Raccolta Idee',
               tournament: `Stato: Torneo Live (${data.contest.current_round}/${data.contest.total_rounds})`,
               completed: 'Stato: Concluso (Coppa)',
             };
+            if (kpiSt) kpiSt.textContent = shortLabels[st] || st;
+            if (kpiDot) {
+              kpiDot.className = 'status-dot ' + (st === 'submissions' ? 'is-sub' : st === 'tournament' ? 'is-live' : st === 'completed' ? 'is-done' : '');
+            }
+            document.getElementById('kpiCategorySub').textContent = `Categoria: ${getCategoryLabel(data.contest.category)}`;
+            const commW = Number(data.contest.community_weight ?? 50);
+            document.getElementById('kpiWeightSub').textContent = `${commW}% Comm / ${100 - commW}% Giuria`;
+
             if (stPill) stPill.textContent = statusLabels[st] || st;
             if (stSel) {
               if (st === 'tournament' || st === 'completed') {
@@ -1536,7 +2260,7 @@
             document.getElementById('cCategory').value = data.contest.category || 'casio';
             const mCatEl = document.getElementById('mCategory');
             if (mCatEl) mCatEl.value = data.contest.category || 'casio';
-            document.getElementById('cCommunityWeight').value = String(data.contest.community_weight ?? 50);
+            document.getElementById('cCommunityWeight').value = String(commW);
             syncWeightReadout();
             document.getElementById('cShowJuryLive').checked = data.contest.show_jury_live !== false;
             document.getElementById('cTitleIt').value = data.contest.title_it || '';
@@ -1550,7 +2274,7 @@
           }
 
           renderTournamentControl(data);
-          renderEntries(data.entries || []);
+          renderEntries(entries);
           renderWorkbenchAdmin(data.workbench);
           renderHofAdmin(data.hall_of_fame || []);
           renderReelsAdmin(data.reels || []);
@@ -1560,6 +2284,42 @@
           const data = await adminAction('admin_login');
           applyAdminPayload(data);
         }
+
+        document.querySelectorAll('.admin-tab-btn').forEach((btn) => {
+          btn.addEventListener('click', () => switchTab(btn.getAttribute('data-tab')));
+        });
+
+        document.querySelectorAll('#entriesFilterBar .admin-filter-pill').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            entryFilter = btn.getAttribute('data-entry-filter') || 'all';
+            document.querySelectorAll('#entriesFilterBar .admin-filter-pill').forEach((b) => {
+              b.classList.toggle('is-active', b === btn);
+            });
+            renderEntries(currentState?.entries || []);
+          });
+        });
+
+        document.getElementById('togglePinBtn')?.addEventListener('click', () => {
+          const inp = document.getElementById('pinInput');
+          const btn = document.getElementById('togglePinBtn');
+          if (!inp || !btn) return;
+          const show = inp.type === 'password';
+          inp.type = show ? 'text' : 'password';
+          btn.textContent = show ? 'Nascondi' : 'Mostra';
+        });
+
+        document.getElementById('refreshAdminBtn')?.addEventListener('click', async () => {
+          const btn = document.getElementById('refreshAdminBtn');
+          if (btn) btn.disabled = true;
+          try {
+            await bootDashboard();
+            showToast('Dati aggiornati da Supabase!');
+          } catch (err) {
+            showToast(err.message || 'Errore aggiornamento', true);
+          } finally {
+            if (btn) btn.disabled = false;
+          }
+        });
 
         document.getElementById('cCommunityWeight')?.addEventListener('input', syncWeightReadout);
 
@@ -1587,32 +2347,29 @@
 
         document.getElementById('addOptBtn').addEventListener('click', () => {
           const box = document.getElementById('optionsContainer');
-          const newOpt = {
-            id: `tema_${box.children.length + 1}`,
-            label_it: '',
-            label_en: '',
-            image_url: '',
-          };
-          box.appendChild(createOptionRow(newOpt, 0));
+          const totalVotes = Number(currentState?.poll?.total_votes || 0);
+          box.appendChild(createOptionRow({ id: `tema_${box.children.length + 1}`, label_it: '', label_en: '', image_url: '' }, 0, totalVotes));
         });
 
         document.getElementById('pollForm').addEventListener('submit', async (e) => {
           e.preventDefault();
           const msg = document.getElementById('pollMsg');
           setMsg(msg, 'Salvataggio…');
-          const rows = Array.from(document.querySelectorAll('#optionsContainer .admin-opt-row'));
+          const rows = Array.from(document.querySelectorAll('#optionsContainer .admin-poll-card'));
           const options = rows.map((r, i) => ({
             id: r.querySelector('.opt-id').value.trim() || `opt_${i + 1}`,
             label_it: r.querySelector('.opt-it').value.trim(),
             label_en: r.querySelector('.opt-en').value.trim() || r.querySelector('.opt-it').value.trim(),
             image_url: r.querySelector('.opt-img').value.trim(),
           }));
+          const titleIt = document.getElementById('pollTitleIt').value.trim();
+          const subIt = document.getElementById('pollSubIt').value.trim();
           try {
             const nextData = await adminAction('admin_save_poll', {
-              title_it: document.getElementById('pollTitleIt').value.trim(),
-              title_en: document.getElementById('pollTitleEn').value.trim(),
-              subtitle_it: document.getElementById('pollSubIt').value.trim(),
-              subtitle_en: document.getElementById('pollSubEn').value.trim(),
+              title_it: titleIt,
+              title_en: document.getElementById('pollTitleEn').value.trim() || titleIt,
+              subtitle_it: subIt,
+              subtitle_en: document.getElementById('pollSubEn').value.trim() || subIt,
               options,
               reset_votes: document.getElementById('resetVotesCheck').checked,
             });
@@ -1629,18 +2386,21 @@
           const msg = document.getElementById('contestAdminMsg');
           setMsg(msg, 'Salvataggio…');
           const stSel = document.getElementById('contestStatusSelect');
+          const titleIt = document.getElementById('cTitleIt').value.trim();
+          const descIt = document.getElementById('cDescIt').value.trim();
+          const recIt = document.getElementById('cRecIt').value.trim();
           try {
             const nextData = await adminAction('admin_save_contest', {
               status: stSel.disabled ? (currentState?.contest?.status || 'tournament') : stSel.value,
               category: document.getElementById('cCategory').value,
               community_weight: Number(document.getElementById('cCommunityWeight').value),
               show_jury_live: document.getElementById('cShowJuryLive').checked,
-              title_it: document.getElementById('cTitleIt').value.trim(),
-              title_en: document.getElementById('cTitleEn').value.trim(),
-              description_it: document.getElementById('cDescIt').value.trim(),
-              description_en: document.getElementById('cDescEn').value.trim(),
-              recognition_it: document.getElementById('cRecIt').value.trim(),
-              recognition_en: document.getElementById('cRecEn').value.trim(),
+              title_it: titleIt,
+              title_en: document.getElementById('cTitleEn').value.trim() || titleIt,
+              description_it: descIt,
+              description_en: document.getElementById('cDescEn').value.trim() || descIt,
+              recognition_it: recIt,
+              recognition_en: document.getElementById('cRecEn').value.trim() || recIt,
               deadline_text: document.getElementById('cDeadline').value.trim(),
               round_ends_at: fromLocalInputValue(document.getElementById('cRoundEndsAt').value),
             });
@@ -1661,6 +2421,7 @@
         });
 
         document.getElementById('wbProgress')?.addEventListener('input', (e) => {
+          setRangeFill(e.target);
           document.getElementById('wbPctReadout').textContent = `${e.target.value}%`;
         });
         document.getElementById('wbUploadBtn')?.addEventListener('click', () => {
@@ -1688,21 +2449,24 @@
           e.preventDefault();
           const msg = document.getElementById('wbMsg');
           setMsg(msg, 'Salvataggio widget banco…');
+          const titleIt = document.getElementById('wbTitleIt').value.trim();
+          const noteIt = document.getElementById('wbNoteIt').value.trim();
+          const etaIt = document.getElementById('wbEtaIt').value.trim();
           try {
             const nextData = await adminAction('admin_save_workbench', {
               is_active: document.getElementById('wbActiveCheck').checked,
-              title_it: document.getElementById('wbTitleIt').value.trim(),
-              title_en: document.getElementById('wbTitleEn').value.trim(),
+              title_it: titleIt,
+              title_en: document.getElementById('wbTitleEn').value.trim() || titleIt,
               category: document.getElementById('wbCategory').value,
               progress_pct: Number(document.getElementById('wbProgress').value),
-              status_note_it: document.getElementById('wbNoteIt').value.trim(),
-              status_note_en: document.getElementById('wbNoteEn').value.trim(),
-              eta_text_it: document.getElementById('wbEtaIt').value.trim(),
-              eta_text_en: document.getElementById('wbEtaEn').value.trim(),
+              status_note_it: noteIt,
+              status_note_en: document.getElementById('wbNoteEn').value.trim() || noteIt,
+              eta_text_it: etaIt,
+              eta_text_en: document.getElementById('wbEtaEn').value.trim() || etaIt,
               image_url: document.getElementById('wbImageUrl').value.trim(),
             });
             applyAdminPayload(nextData);
-            setMsg(msg, 'Widget In Lavorazione salvato!');
+            setMsg(msg, 'Widget Banco Live salvato!');
           } catch (err) {
             setMsg(msg, err.message, true);
           }
@@ -1712,13 +2476,15 @@
           const list = document.getElementById('reelsAdminList');
           if (list && list.children.length < 8) {
             list.appendChild(createReelRow({ cover_url: './assets/gallery/casio-f91w-spiderman-watch.webp', tag_label: 'Casio Mod', title_it: '', title_en: '', reel_url: 'https://www.instagram.com/retroavia_/reels/' }));
+          } else {
+            showToast('Massimo 8 Reel nella strip.', true);
           }
         });
         document.getElementById('reelsForm')?.addEventListener('submit', async (e) => {
           e.preventDefault();
           const msg = document.getElementById('reelsMsg');
           setMsg(msg, 'Salvataggio strip Reel…');
-          const rows = Array.from(document.querySelectorAll('#reelsAdminList .admin-opt-row'));
+          const rows = Array.from(document.querySelectorAll('#reelsAdminList .admin-reel-card'));
           const reels = rows.map((r) => ({
             cover_url: r.querySelector('.reel-cover').value.trim(),
             tag_label: r.querySelector('.reel-tag').value.trim(),
@@ -1738,6 +2504,18 @@
         document.getElementById('toggleAddEntryBtn')?.addEventListener('click', () => {
           const f = document.getElementById('manualEntryForm');
           if (f) f.hidden = !f.hidden;
+        });
+
+        document.getElementById('mImageFile')?.addEventListener('change', (e) => {
+          const f = e.target.files?.[0];
+          const prev = document.getElementById('mImagePreview');
+          if (!prev) return;
+          if (!f) {
+            prev.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>';
+            return;
+          }
+          const url = URL.createObjectURL(f);
+          prev.innerHTML = `<img src="${url}" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:0.55rem;" />`;
         });
 
         document.getElementById('manualEntryForm')?.addEventListener('submit', async (e) => {
@@ -1765,6 +2543,7 @@
             });
             e.target.reset();
             document.getElementById('mJuryScore').value = '8.0';
+            document.getElementById('mImagePreview').innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>';
             applyAdminPayload(nextData);
             setMsg(msg, 'Partecipante aggiunto al tabellone!');
           } catch (err) {
@@ -1776,8 +2555,13 @@
 
         document.getElementById('clearEntriesBtn').addEventListener('click', async () => {
           if (!confirm('Vuoi eliminare tutte le proposte e azzerare eventuali tornei salvati?')) return;
-          const nextData = await adminAction('admin_clear_entries');
-          applyAdminPayload(nextData);
+          try {
+            const nextData = await adminAction('admin_clear_entries');
+            applyAdminPayload(nextData);
+            showToast('Archivio proposte svuotato.');
+          } catch (err) {
+            showToast(err.message, true);
+          }
         });
 
         document.getElementById('pinChangeForm').addEventListener('submit', async (e) => {
