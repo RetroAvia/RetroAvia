@@ -1751,7 +1751,7 @@
     if (allowReelsCdn) {
       try {
         const u = new URL(s);
-        if (u.protocol === 'https:' && (/(^|\.)instagram\.com$/i.test(u.hostname) || /(^|\.)fbcdn\.net$/i.test(u.hostname))) {
+        if (u.protocol === 'https:' && (/(^|\.)instagram\.com$/i.test(u.hostname) || /(^|\.)cdninstagram\.com$/i.test(u.hostname) || /(^|\.)fbcdn\.net$/i.test(u.hostname))) {
           return u.toString();
         }
       } catch {

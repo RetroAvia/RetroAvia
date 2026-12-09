@@ -35,7 +35,7 @@
     if (allowReelsCdn) {
       try {
         const u = new URL(s);
-        if (u.protocol === 'https:' && (/(^|\.)instagram\.com$/i.test(u.hostname) || /(^|\.)fbcdn\.net$/i.test(u.hostname))) {
+        if (u.protocol === 'https:' && (/(^|\.)instagram\.com$/i.test(u.hostname) || /(^|\.)cdninstagram\.com$/i.test(u.hostname) || /(^|\.)fbcdn\.net$/i.test(u.hostname))) {
           return u.toString();
         }
       } catch {
@@ -1656,7 +1656,9 @@
     stRenderBars('stLangs', top.langs, { emptyMsg: 'Nessun dato lingue.', labelFn: stLangName });
 
     const healthRows = [
-      { k: 'Errori JS rilevati', c: Number(sum.js_errors || 0) },
+      { k: 'Errori JS rilevati', c: Number(sum.js_errors || 0), warn: true },
+      { k: 'Tentativi PIN falliti (7g)', c: Number(d.security?.pin_failed_7d || 0), warn: true },
+      { k: 'Spam / abusi bloccati (7g)', c: Number(d.security?.spam_blocked_7d || 0) },
       { k: 'Click esterni', c: Number(sum.outbound_clicks || 0) },
       { k: 'Azioni community', c: Number(sum.interactions || 0) },
     ];
@@ -1667,7 +1669,7 @@
           (r) => `
           <div class="st-bar">
             <span class="st-bar-label">${escapeHtml(r.k)}</span>
-            <span class="st-bar-num" style="color:${r.k.startsWith('Errori') ? (r.c > 0 ? '#fca5a5' : '#6ee7b7') : 'var(--accent)'};">${stFmtNum(r.c)}</span>
+            <span class="st-bar-num" style="color:${r.warn ? (r.c > 0 ? '#fca5a5' : '#6ee7b7') : 'var(--accent)'};">${stFmtNum(r.c)}</span>
           </div>`,
         )
         .join('') + `<div style="font-size:0.72rem; color:var(--ink-muted); margin-top:0.25rem;">Prima rilevazione: <strong>${escapeHtml(firstAt)}</strong></div>`;
