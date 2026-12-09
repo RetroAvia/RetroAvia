@@ -4,9 +4,19 @@
   const W = 1080;
   const H = 1920;
 
+  const SAFE_STORAGE_PREFIX = 'https://jmtqixgtuavpjwkurakt.supabase.co/storage/v1/object/public/retroavia-media/';
+
+  function isSafeMediaUrl(url) {
+    if (typeof url !== 'string') return false;
+    const s = url.trim();
+    if (!s || /[\s"'<>\\]/.test(s)) return false;
+    if (s.startsWith('./assets/') && !s.includes('..')) return true;
+    return s.startsWith(SAFE_STORAGE_PREFIX);
+  }
+
   function loadCorsImage(url) {
     return new Promise((resolve) => {
-      if (!url || typeof url !== 'string') {
+      if (!isSafeMediaUrl(url)) {
         resolve(null);
         return;
       }
@@ -14,7 +24,7 @@
       img.crossOrigin = 'anonymous';
       img.onload = () => resolve(img);
       img.onerror = () => resolve(null);
-      img.src = url;
+      img.src = url.trim();
     });
   }
 

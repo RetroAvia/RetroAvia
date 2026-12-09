@@ -12,7 +12,7 @@
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://jmtqixgtuavpjwkurakt.supabase.co; object-src 'none'; base-uri 'self';"
+      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://jmtqixgtuavpjwkurakt.supabase.co; object-src 'none'; base-uri 'self';"
     />
     <meta name="theme-color" content="#080606" />
     <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
@@ -119,7 +119,7 @@
             </table>
           </div>
           <p class="legal-note">
-            <strong>Tutela della riservatezza nelle votazioni pubbliche:</strong> l'indirizzo email eventualmente inserito nel modulo Sfida Creativa non viene mai restituito dalle API pubbliche né mostrato sul sito o esportato nelle card condivisibili.
+            <strong>Tutela della riservatezza nelle votazioni e negli upload:</strong> l'indirizzo email eventualmente inserito nel modulo Sfida Creativa non viene mai restituito dalle API pubbliche né mostrato sul sito o esportato nelle card condivisibili. Inoltre, le immagini caricate vengono ricodificate localmente nel tuo browser prima dell'invio, rimuovendo automaticamente eventuali metadati EXIF e coordinate GPS.
           </p>
         </article>
 
@@ -183,7 +183,7 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><code>retroavia_lang</code></td>
+                  <td><code>retroavia_site_lang</code></td>
                   <td><code>localStorage</code></td>
                   <td>Memorizza la lingua scelta dall'utente (IT / EN)</td>
                   <td>Fino a cancellazione</td>
@@ -195,7 +195,7 @@
                   <td>Fino a cancellazione</td>
                 </tr>
                 <tr>
-                  <td><code>retroavia_passport_v1</code></td>
+                  <td><code>retroavia_passport</code></td>
                   <td><code>localStorage</code></td>
                   <td>Salva i progressi locali del widget esplorativo Passaporto Collezionista (0/5)</td>
                   <td>Fino a cancellazione</td>
@@ -281,69 +281,7 @@
       </div>
     </footer>
 
-    <script>
-      (() => {
-        'use strict';
-        const btn = document.getElementById('clearLocalDataBtn');
-        const msg = document.getElementById('clearLocalMsg');
-        const keys = [
-          'retroavia_lang',
-          'retroavia_voter_id_v1',
-          'retroavia_passport_v1',
-          'retroavia_contest_last_submit',
-          'retroavia_hub_cache_v1',
-          'retroavia_sid_v1',
-        ];
-
-        const OPTOUT_KEY = 'retroavia_analytics_optout';
-        const optBtn = document.getElementById('optoutToggleBtn');
-        const optStatus = document.getElementById('optoutStatus');
-        const optMsg = document.getElementById('optoutMsg');
-        const signalOff = navigator.globalPrivacyControl === true || navigator.doNotTrack === '1';
-        const isOptedOut = () => {
-          try { return localStorage.getItem(OPTOUT_KEY) === '1'; } catch { return false; }
-        };
-        const renderOptout = () => {
-          if (!optBtn || !optStatus) return;
-          const off = isOptedOut();
-          optStatus.textContent = signalOff
-            ? 'Stato: statistiche già disattivate automaticamente dal segnale Do Not Track / GPC del tuo browser.'
-            : off
-              ? 'Stato: questo browser è escluso dalle statistiche.'
-              : 'Stato: statistiche anonime attive su questo browser.';
-          optBtn.textContent = off ? 'Riattiva statistiche' : 'Disattiva statistiche';
-        };
-        optBtn?.addEventListener('click', () => {
-          try {
-            if (isOptedOut()) {
-              localStorage.removeItem(OPTOUT_KEY);
-              if (optMsg) optMsg.textContent = 'Statistiche anonime riattivate.';
-            } else {
-              localStorage.setItem(OPTOUT_KEY, '1');
-              sessionStorage.removeItem('retroavia_sid_v1');
-              if (optMsg) optMsg.textContent = 'Fatto: da ora questo browser non invia più statistiche.';
-            }
-          } catch {
-            if (optMsg) optMsg.textContent = 'Impossibile accedere allo storage del browser in questa sessione.';
-          }
-          renderOptout();
-        });
-        renderOptout();
-
-        if (!btn) return;
-        btn.addEventListener('click', () => {
-          try {
-            keys.forEach((k) => {
-              localStorage.removeItem(k);
-              sessionStorage.removeItem(k);
-            });
-            if (msg) msg.textContent = 'Tutti i dati tecnici locali di RetroAvia sono stati rimossi da questo browser.';
-          } catch {
-            if (msg) msg.textContent = 'Impossibile accedere allo storage del browser in questa sessione.';
-          }
-        });
-      })();
-    </script>
+    <script src="./privacy.js?v=1" defer></script>
     <script src="./analytics.js?v=1" defer></script>
   </body>
 </html>

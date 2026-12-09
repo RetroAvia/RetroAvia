@@ -322,10 +322,12 @@
       contestLblIdea: 'Descrivi la tua idea o grafica *',
       contestLblImage: 'Immagine grafica o concept * (obbligatoria · PNG, JPG, WebP)',
       contestUploadTitle: 'Trascina qui la tua grafica o tocca per caricarla',
-      contestUploadSub: 'Ottimizzazione automatica nel browser · Quadranti, render 3D, bozze o foto',
+      contestUploadSub: 'Ottimizzazione e rimozione metadati EXIF nel browser · Quadranti, render 3D, bozze o foto',
       contestChangeImg: 'Cambia immagine',
       contestRemoveImg: 'Rimuovi',
       contestNeedImg: 'Devi allegare un’immagine della tua grafica o idea prima di inviare.',
+      contestCooldown: 'Attendi qualche minuto prima di inviare un’altra proposta da questo dispositivo.',
+      contestInvalidFields: 'Controlla i campi: evita link esterni e inserisci titolo/descrizione completi.',
       contestUploading: 'Ottimizzazione e invio in corso…',
       contestRuleLead:
         'Dichiaro di avere 18+ anni (o autorizzazione dei genitori), di essere titolare dell’immagine caricata (concedendone l’uso gratuito non esclusivo per il torneo/@retroavia_) e accetto il',
@@ -600,10 +602,12 @@
       contestLblIdea: 'Describe your idea or artwork *',
       contestLblImage: 'Artwork or concept image * (required · PNG, JPG, WebP)',
       contestUploadTitle: 'Drag your artwork here or tap to upload',
-      contestUploadSub: 'Auto-optimized in browser · Dials, 3D renders, sketches or photos',
+      contestUploadSub: 'Auto-optimized with EXIF metadata stripped in browser · Dials, 3D renders, sketches or photos',
       contestChangeImg: 'Change image',
       contestRemoveImg: 'Remove',
       contestNeedImg: 'Please attach an artwork or concept image before submitting.',
+      contestCooldown: 'Please wait a few minutes before submitting another entry from this device.',
+      contestInvalidFields: 'Check your fields: avoid external links and enter a complete title/description.',
       contestUploading: 'Optimizing and uploading…',
       contestRuleLead:
         'I confirm I am 18+ (or have parental consent), own the rights to the uploaded artwork (granting free non-exclusive use for the tournament/@retroavia_), and accept the',
@@ -1730,16 +1734,58 @@
       .replace(/'/g, '&#39;');
   }
 
-  function safeImageUrl(url) {
+  const SAFE_STORAGE_PREFIX = `${SUPABASE_URL}/storage/v1/object/public/retroavia-media/`;
+  const ALLOWED_IMAGE_MIMES = new Set(['image/png', 'image/jpeg', 'image/webp', 'image/gif']);
+  const MAX_UPLOAD_BYTES = 12 * 1024 * 1024;
+  const MIN_CONTEST_DIM = 120;
+  const CONTEST_COOLDOWN_MS = 5 * 60 * 1000;
+  const CONTEST_LAST_SUBMIT_KEY = 'retroavia_contest_last_submit';
+  const contestFormBootTs = Date.now();
+
+  function safeImageUrl(url, allowReelsCdn = false) {
     if (typeof url !== 'string') return '';
     const s = url.trim();
-    if (!s) return '';
-    if (s.startsWith('https://') || s.startsWith('./assets/')) return s;
+    if (!s || /[\s"'<>\\]/.test(s)) return '';
+    if (s.startsWith('./assets/') && !s.includes('..')) return s;
+    if (s.startsWith(SAFE_STORAGE_PREFIX)) return s;
+    if (allowReelsCdn) {
+      try {
+        const u = new URL(s);
+        if (u.protocol === 'https:' && (/(^|\.)instagram\.com$/i.test(u.hostname) || /(^|\.)fbcdn\.net$/i.test(u.hostname))) {
+          return u.toString();
+        }
+      } catch {
+        return '';
+      }
+    }
     return '';
   }
 
+  function safeReelUrl(url) {
+    if (typeof url !== 'string') return 'https://www.instagram.com/retroavia_/reels/';
+    try {
+      const u = new URL(url.trim());
+      if (u.protocol === 'https:' && /^(www\.)?instagram\.com$/i.test(u.hostname)) {
+        return u.toString();
+      }
+    } catch {
+      /* fallback */
+    }
+    return 'https://www.instagram.com/retroavia_/reels/';
+  }
+
+  async function fetchWithTimeout(url, options = {}, timeoutMs = 20000) {
+    const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    const timer = ctrl ? setTimeout(() => ctrl.abort(), timeoutMs) : null;
+    try {
+      return await fetch(url, ctrl ? { ...options, signal: ctrl.signal } : options);
+    } finally {
+      if (timer) clearTimeout(timer);
+    }
+  }
+
   async function rpcCall(fnName, params = {}) {
-    const res = await fetch(`${SUPABASE_URL}/rest/v1/rpc/${fnName}`, {
+    const res = await fetchWithTimeout(`${SUPABASE_URL}/rest/v1/rpc/${fnName}`, {
       method: 'POST',
       headers: {
         apikey: SUPABASE_ANON_KEY,
@@ -1755,9 +1801,12 @@
     return data;
   }
 
-  async function compressImageToBlob(file, maxDim = 1200, quality = 0.84) {
-    if (!file || !file.type || !file.type.startsWith('image/')) {
-      throw new Error('Seleziona un file immagine valido (PNG, JPG o WebP).');
+  async function compressImageToBlob(file, maxDim = 1200, quality = 0.84, minDim = MIN_CONTEST_DIM) {
+    if (!file || !ALLOWED_IMAGE_MIMES.has(file.type)) {
+      throw new Error('Formato non supportato: carica un file PNG, JPG, WebP o GIF.');
+    }
+    if (file.size > MAX_UPLOAD_BYTES) {
+      throw new Error('Immagine troppo pesante (massimo 12 MB).');
     }
     const bitmapUrl = URL.createObjectURL(file);
     try {
@@ -1769,6 +1818,9 @@
       });
       let w = img.naturalWidth || img.width;
       let h = img.naturalHeight || img.height;
+      if (!w || !h || w < minDim || h < minDim) {
+        throw new Error(`Immagine troppo piccola: usa almeno ${minDim}×${minDim} px.`);
+      }
       if (w > maxDim || h > maxDim) {
         const ratio = Math.min(maxDim / w, maxDim / h);
         w = Math.max(1, Math.round(w * ratio));
@@ -1795,9 +1847,16 @@
   }
 
   async function uploadContestImageBlob(blob, ext) {
-    const rand = Math.random().toString(36).slice(2, 10);
+    let rand = '';
+    try {
+      const arr = new Uint8Array(8);
+      crypto.getRandomValues(arr);
+      rand = Array.from(arr, (b) => b.toString(16).padStart(2, '0')).join('');
+    } catch {
+      rand = Math.random().toString(36).slice(2, 12);
+    }
     const objectPath = `contest/${Date.now()}_${rand}.${ext}`;
-    const res = await fetch(`${SUPABASE_URL}/storage/v1/object/retroavia-media/${objectPath}`, {
+    const res = await fetchWithTimeout(`${SUPABASE_URL}/storage/v1/object/retroavia-media/${objectPath}`, {
       method: 'POST',
       headers: {
         apikey: SUPABASE_ANON_KEY,
@@ -1811,7 +1870,7 @@
       const errData = await res.json().catch(() => ({}));
       throw new Error(errData.message || errData.error || 'Upload immagine non riuscito.');
     }
-    return `${SUPABASE_URL}/storage/v1/object/public/retroavia-media/${objectPath}`;
+    return `${SAFE_STORAGE_PREFIX}${objectPath}`;
   }
 
   function getCategoryMeta(cat) {
@@ -1851,15 +1910,16 @@
 
   function getOrCreateVoterId() {
     const key = 'retroavia_voter_id_v1';
+    const validRe = /^[a-zA-Z0-9_-]{8,64}$/;
     try {
       let id = localStorage.getItem(key);
-      if (!id) {
-        id = (crypto.randomUUID && crypto.randomUUID()) || `v_${Date.now()}_${Math.random().toString(36).slice(2, 10)}`;
+      if (!id || !validRe.test(id)) {
+        id = (crypto.randomUUID && crypto.randomUUID()) || `v_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 10)}`;
         localStorage.setItem(key, id);
       }
       return id;
     } catch {
-      return `v_${Date.now()}`;
+      return `v_${Date.now().toString(36)}`;
     }
   }
 
@@ -2548,8 +2608,8 @@
     const isEn = currentLang === 'en';
     strip.innerHTML = list
       .map((r) => {
-        const img = safeImageUrl(r.cover_url);
-        const href = (typeof r.reel_url === 'string' && r.reel_url.startsWith('https://')) ? r.reel_url : 'https://www.instagram.com/retroavia_/reels/';
+        const img = safeImageUrl(r.cover_url, true);
+        const href = safeReelUrl(r.reel_url);
         const title = (isEn ? r.title_en : r.title_it) || r.title_it;
         return `
           <a href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer" class="reel-card">
@@ -2817,6 +2877,51 @@
     const ideaDetails = document.getElementById('contestIdea')?.value.trim() || '';
 
     if (!nickname || !themeTitle || !ideaDetails) return;
+    const hpVal = document.getElementById('contestWebsiteHp')?.value || '';
+    if (hpVal.trim().length > 0 || Date.now() - contestFormBootTs < 2500) {
+      if (feedback) {
+        feedback.textContent = I18N[currentLang].contestSentToast;
+        feedback.classList.remove('is-error');
+      }
+      e.target.reset();
+      clearPendingUpload();
+      return;
+    }
+
+    try {
+      const lastTs = Number(localStorage.getItem(CONTEST_LAST_SUBMIT_KEY) || 0);
+      if (lastTs && Date.now() - lastTs < CONTEST_COOLDOWN_MS) {
+        if (feedback) {
+          feedback.textContent = I18N[currentLang].contestCooldown;
+          feedback.classList.add('is-error');
+        }
+        return;
+      }
+    } catch {
+      /* ignore storage access errors */
+    }
+
+    const hasUrlOrHtml = /(https?:\/\/|www\.|<script|<\/|\bjavascript:)/i;
+    const validEmail = !email || /^[^\s@<>]{1,64}@[^\s@<>]{1,120}\.[^\s@<>]{2,20}$/.test(email);
+    const cleanIg = instagram ? (instagram.startsWith('@') ? instagram : `@${instagram}`) : '';
+    const validIg = !cleanIg || /^@[a-zA-Z0-9._]{1,30}$/.test(cleanIg);
+    if (
+      nickname.length < 2 ||
+      themeTitle.length < 3 ||
+      ideaDetails.length < 8 ||
+      hasUrlOrHtml.test(nickname) ||
+      hasUrlOrHtml.test(themeTitle) ||
+      hasUrlOrHtml.test(ideaDetails) ||
+      !validEmail ||
+      !validIg
+    ) {
+      if (feedback) {
+        feedback.textContent = I18N[currentLang].contestInvalidFields;
+        feedback.classList.add('is-error');
+      }
+      return;
+    }
+
     const ruleOk = document.getElementById('contestRuleCheck')?.checked;
     const privacyOk = document.getElementById('contestPrivacyCheck')?.checked;
     if (!ruleOk || !privacyOk) {
@@ -2843,10 +2948,9 @@
 
     try {
       const imageUrl = await uploadContestImageBlob(pendingContestUpload.blob, pendingContestUpload.ext);
-      const hpVal = document.getElementById('contestWebsiteHp')?.value || '';
       const data = await rpcCall('retroavia_contest_submit', {
         p_nickname: nickname,
-        p_instagram: instagram,
+        p_instagram: cleanIg,
         p_email: email,
         p_theme_title: themeTitle,
         p_idea_details: ideaDetails,
@@ -2854,6 +2958,7 @@
         p_image_url: imageUrl,
         p_honeypot: hpVal,
       });
+      try { localStorage.setItem(CONTEST_LAST_SUBMIT_KEY, String(Date.now())); } catch {}
       if (hubState.contest) hubState.contest.entries_count = data.entries_count;
       clearPendingUpload();
       e.target.reset();
