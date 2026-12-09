@@ -12,6 +12,20 @@
   const SUPABASE_URL = 'https://jmtqixgtuavpjwkurakt.supabase.co';
   const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImptdHFpeGd0dWF2cGp3a3VyYWt0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODM4OTUzMDIsImV4cCI6MjA5OTQ3MTMwMn0.4r1vL__rkvkp5f1VlD83Sdfsy9YewyO7D4T2XeIbyhM';
 
+  // Privacy-first first-party analytics (analytics.js). Safe no-op if blocked/opted-out.
+  const trackedOnce = new Set();
+  function track(name, value, meta, onceKey) {
+    try {
+      if (onceKey) {
+        if (trackedOnce.has(onceKey)) return;
+        trackedOnce.add(onceKey);
+      }
+      window.RetroAviaAnalytics?.track(name, value, meta);
+    } catch {
+      /* analytics must never break the site */
+    }
+  }
+
   const GALLERY_DATA = [
     {
       src: './assets/gallery/casio-f91w-spiderman-watch.webp',
@@ -736,6 +750,7 @@
   if (langToggle) {
     langToggle.addEventListener('click', () => {
       applyLanguage(currentLang === 'it' ? 'en' : 'it');
+      track('lang_switch', undefined, { to: currentLang });
     });
   }
 
@@ -1026,6 +1041,7 @@
       passportPill?.setAttribute('aria-expanded', 'true');
       launchConfetti();
       showToast(`${PASSPORT_KEYS.length}/${PASSPORT_KEYS.length}! Badge AVIATORE-PRO`);
+      track('passport_complete', undefined, undefined, 'passport_complete');
     }
   }
 
@@ -1058,6 +1074,7 @@
     btn.addEventListener('click', () => {
       unlockPassport('filter');
       const filter = btn.getAttribute('data-filter') || 'all';
+      track('gallery_filter', undefined, { filter });
       if (galleryGridEl) galleryGridEl.setAttribute('data-active-filter', filter);
       if (galleryExpandMobileBtn) {
         const expanded = galleryGridEl && !galleryGridEl.classList.contains('is-collapsed-mobile');
@@ -1109,6 +1126,7 @@
     if (!lightbox) return;
     unlockPassport('gallery');
     activeLightboxIndex = ((index % GALLERY_DATA.length) + GALLERY_DATA.length) % GALLERY_DATA.length;
+    track('gallery_open', undefined, { item: (GALLERY_DATA[activeLightboxIndex]?.src || '').split('/').pop() });
     renderLightbox(activeLightboxIndex);
     lightbox.removeAttribute('hidden');
   }
@@ -1168,6 +1186,7 @@
   // Copy email
   document.getElementById('copyEmailBtn')?.addEventListener('click', async () => {
     if (await copyText(EMAIL)) {
+      track('copy_email');
       showToast(I18N[currentLang].emailCopiedToast);
     }
   });
@@ -1301,6 +1320,7 @@
     };
     studioFrame.src = embedUrl;
     studioOverlay.removeAttribute('hidden');
+    track('studio_open', undefined, { target: cleanUrl.replace(CONFIGURATOR_BASE, '') || '/' });
     document.body.style.overflow = 'hidden';
     setDrawerOpen(false);
     if (activeLightboxIndex !== null) closeLightbox();
@@ -1404,6 +1424,7 @@
   function openCmdPalette() {
     if (!cmdPalette) return;
     unlockPassport('cmd');
+    track('cmd_palette_open');
     cmdPalette.removeAttribute('hidden');
     if (cmdInput) { cmdInput.value = ''; cmdInput.focus(); }
     cmdSelectedIdx = 0;
@@ -1671,6 +1692,8 @@
       });
     } else {
       const res = resolveFinderResult();
+      const quizKey = `${finderAnswers.category}-${finderAnswers.vibe}-${finderAnswers.goal}`;
+      track('quiz_complete', undefined, { result: quizKey }, `quiz:${quizKey}`);
       bodyEl.hidden = true;
       resultEl.hidden = false;
       if (stepPill) stepPill.textContent = isEn ? 'Match ✓' : 'Match ✓';
@@ -2668,6 +2691,7 @@
         hubState.poll = data.poll;
         try { sessionStorage.removeItem(HUB_CACHE_KEY); } catch {}
         unlockPassport('hub');
+        track('poll_vote', undefined, { option: String(optionId).slice(0, 40) });
         showToast(I18N[currentLang].pollVotedToast);
       }
     } finally {
@@ -2690,6 +2714,7 @@
       if (data.tournament) hubState.tournament = data.tournament;
       try { sessionStorage.removeItem(HUB_CACHE_KEY); } catch {}
       unlockPassport('hub');
+      track('tournament_vote');
       showToast(I18N[currentLang].tourneyVotedToast);
     } catch (err) {
       showToast(err.message || 'Errore voto');
@@ -2834,6 +2859,7 @@
       e.target.reset();
       renderContest();
       unlockPassport('hub');
+      track('contest_submit', undefined, { category: String(category || '').slice(0, 20) });
       if (feedback) feedback.textContent = I18N[currentLang].contestSentToast;
       showToast(I18N[currentLang].contestSentToast);
     } catch (err) {

@@ -12,7 +12,7 @@
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; object-src 'none'; base-uri 'self';"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://jmtqixgtuavpjwkurakt.supabase.co; object-src 'none'; base-uri 'self';"
     />
     <meta name="theme-color" content="#080606" />
     <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
@@ -44,7 +44,7 @@
           <p class="eyebrow">Art. 13 Regolamento UE 2016/679 (GDPR)</p>
           <h1>Informativa Privacy &amp; Cookie</h1>
           <p class="legal-meta">
-            Ultimo aggiornamento: 08 Dicembre 2026 · Versione consenso: <code>v1-2026</code>
+            Ultimo aggiornamento: 09 Dicembre 2026 · Versione consenso: <code>v1-2026</code>
           </p>
         </div>
 
@@ -55,6 +55,7 @@
           <a href="#conservazione">4. Conservazione</a>
           <a href="#diritti">5. Diritti GDPR</a>
           <a href="#cookie-storage">6. Cookie &amp; Storage Tecnico</a>
+          <a href="#statistiche">7. Statistiche Anonime</a>
         </nav>
 
         <article class="legal-card" id="titolare">
@@ -91,6 +92,12 @@
                   <td>Art. 6.1.f (Legittimo interesse alla sicurezza tecnica)</td>
                 </tr>
                 <tr>
+                  <td>Statistiche aggregate di utilizzo (first-party, senza cookie)</td>
+                  <td>Pagina e sezioni visitate, click verso link esterni, tempo attivo, profondità di scroll, tipo di dispositivo/browser/sistema, lingua, Paese approssimato, sito di provenienza (solo dominio), metriche di velocità ed eventuali errori tecnici. Nessun IP salvato: solo un codice anonimo giornaliero non reversibile</td>
+                  <td>Misurare in forma aggregata l'andamento del sito, migliorarne contenuti, velocità e stabilità</td>
+                  <td>Art. 6.1.f (Legittimo interesse; strumento analitico di prima parte con dati minimizzati, equiparato ai cookie tecnici secondo le Linee Guida del Garante 10/06/2021)</td>
+                </tr>
+                <tr>
                   <td>Sondaggio Live &amp; Torneo Community</td>
                   <td>Identificativo tecnico casuale generato sul dispositivo (<code>retroavia_voter_id_v1</code>), scelta di voto</td>
                   <td>Prevenire voti duplicati e calcolare le percentuali del torneo</td>
@@ -123,7 +130,7 @@
           </p>
           <ul class="legal-list">
             <li><strong>GitHub Pages (GitHub Inc. / Microsoft):</strong> hosting statico delle pagine HTML/CSS/JS e log tecnici di rete.</li>
-            <li><strong>Supabase Inc.:</strong> database PostgreSQL e Storage media (<code>retroavia-media</code>) per sondaggi, proposte Sfida Creativa e votazioni anonime del torneo.</li>
+            <li><strong>Supabase Inc.:</strong> database PostgreSQL e Storage media (<code>retroavia-media</code>) per sondaggi, proposte Sfida Creativa, votazioni anonime del torneo e statistiche aggregate di utilizzo.</li>
             <li><strong>Google Fonts (Google LLC):</strong> caricamento dei caratteri tipografici web dal CDN <code>fonts.gstatic.com</code>.</li>
             <li><strong>Vercel Inc.:</strong> hosting dell'applicazione gratuita Sandbox 2D/3D (<code>configuratore-five.vercel.app</code>) e della classifica di <em>The Dark Chronicles</em>.</li>
           </ul>
@@ -138,6 +145,7 @@
             <li><strong>Proposte e immagini della Sfida Creativa:</strong> conservate per la durata dell'edizione corrente e cancellate automaticamente anche dallo Storage cloud al momento della chiusura/svuotamento dell'archivio da parte dell'amministratore. Le sole opere vincitrici dell'Albo d'Oro restano visibili come portfolio storico salvo richiesta di rimozione dell'autore.</li>
             <li><strong>Eventuale indirizzo email facoltativo:</strong> conservato solo fino al termine dell'edizione per eventuali comunicazioni sull'esito, o eliminato prima su richiesta.</li>
             <li><strong>Voti anonimi di Sondaggio e Torneo:</strong> azzerati automaticamente ad ogni nuovo sondaggio o ripristino/nuova edizione del torneo.</li>
+            <li><strong>Statistiche aggregate di utilizzo:</strong> eventi anonimi conservati per un massimo di circa 13 mesi e poi cancellati automaticamente; la chiave casuale usata per generare il codice anonimo giornaliero viene distrutta ogni 24 ore.</li>
           </ul>
         </article>
 
@@ -158,7 +166,7 @@
         <article class="legal-card" id="cookie-storage">
           <h2>6. Informativa Cookie &amp; Storage Tecnico Locale</h2>
           <p>
-            In conformità alle <strong>Linee Guida Cookie del Garante Privacy (10 giugno 2021)</strong> e all'Art. 122 del D.Lgs. 196/2003 (Codice Privacy), si dichiara che questo sito <strong>NON installa alcun cookie di profilazione, né cookie analytics di terze parti (Google Analytics, Meta Pixel o simili), né cookie pubblicitari</strong>.
+            In conformità alle <strong>Linee Guida Cookie del Garante Privacy (10 giugno 2021)</strong> e all'Art. 122 del D.Lgs. 196/2003 (Codice Privacy), si dichiara che questo sito <strong>NON installa alcun cookie di profilazione, né cookie analytics di terze parti (Google Analytics, Meta Pixel o simili), né cookie pubblicitari</strong>. Le sole statistiche raccolte sono di prima parte, anonime e prive di cookie (vedi sezione 7).
           </p>
           <p>
             Proprio perché vengono usati esclusivamente strumenti tecnici strettamente necessari al funzionamento richiesto dall'utente sul proprio dispositivo, non è necessario mostrare alcun banner invasivo di tracciamento pubblicitario. Ecco l'elenco trasparente delle uniche chiavi locali salvate nel tuo browser (<code>localStorage</code> / <code>sessionStorage</code>):
@@ -204,6 +212,18 @@
                   <td>Cache temporanea locale (max 5 minuti) per velocizzare il caricamento della sezione Community</td>
                   <td>Chiusura scheda / 5 min</td>
                 </tr>
+                <tr>
+                  <td><code>retroavia_sid_v1</code></td>
+                  <td><code>sessionStorage</code></td>
+                  <td>Codice casuale di sessione per raggruppare in modo anonimo le pagine viste nella stessa visita (statistiche aggregate)</td>
+                  <td>Chiusura scheda</td>
+                </tr>
+                <tr>
+                  <td><code>retroavia_analytics_optout</code></td>
+                  <td><code>localStorage</code></td>
+                  <td>Ricorda la tua scelta di escludere questo browser dalle statistiche (salvata solo se attivi l'opt-out)</td>
+                  <td>Fino a cancellazione</td>
+                </tr>
               </tbody>
             </table>
           </div>
@@ -216,6 +236,28 @@
             <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.75rem;">
               <button type="button" id="clearLocalDataBtn" class="btn btn-primary btn-sm">Cancella dati locali dal browser</button>
               <span id="clearLocalMsg" class="legal-status-msg" role="status" aria-live="polite"></span>
+            </div>
+          </div>
+        </article>
+
+        <article class="legal-card" id="statistiche">
+          <h2>7. Statistiche Anonime di Prima Parte (senza cookie)</h2>
+          <p>
+            Per capire quali contenuti interessano di più e mantenere il sito veloce e stabile, RetroAvia utilizza un piccolo strumento statistico <strong>sviluppato internamente</strong> (nessun servizio pubblicitario o di tracciamento di terze parti). I dati sono salvati sul database Supabase del progetto e consultati solo dal Titolare in forma aggregata.
+          </p>
+          <ul class="legal-list">
+            <li><strong>Nessun cookie e nessun indirizzo IP memorizzato:</strong> per contare i visitatori unici viene calcolato lato server un codice anonimo (hash crittografico con chiave casuale che cambia e viene distrutta ogni giorno), impossibile da ricondurre alla persona o da collegare tra giorni diversi.</li>
+            <li><strong>Nessuna profilazione:</strong> i dati non vengono incrociati con altre fonti, non sono ceduti a terzi e non sono usati per pubblicità.</li>
+            <li><strong>Rispetto automatico delle tue preferenze:</strong> se il browser invia i segnali <em>Do Not Track</em> o <em>Global Privacy Control</em>, nessuna statistica viene registrata.</li>
+          </ul>
+          <div class="legal-action-box">
+            <div>
+              <strong>Escludi questo browser dalle statistiche</strong>
+              <p id="optoutStatus">Stato: verifica in corso…</p>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.75rem;">
+              <button type="button" id="optoutToggleBtn" class="btn btn-secondary btn-sm">Disattiva statistiche</button>
+              <span id="optoutMsg" class="legal-status-msg" role="status" aria-live="polite"></span>
             </div>
           </div>
         </article>
@@ -250,7 +292,44 @@
           'retroavia_passport_v1',
           'retroavia_contest_last_submit',
           'retroavia_hub_cache_v1',
+          'retroavia_sid_v1',
         ];
+
+        const OPTOUT_KEY = 'retroavia_analytics_optout';
+        const optBtn = document.getElementById('optoutToggleBtn');
+        const optStatus = document.getElementById('optoutStatus');
+        const optMsg = document.getElementById('optoutMsg');
+        const signalOff = navigator.globalPrivacyControl === true || navigator.doNotTrack === '1';
+        const isOptedOut = () => {
+          try { return localStorage.getItem(OPTOUT_KEY) === '1'; } catch { return false; }
+        };
+        const renderOptout = () => {
+          if (!optBtn || !optStatus) return;
+          const off = isOptedOut();
+          optStatus.textContent = signalOff
+            ? 'Stato: statistiche già disattivate automaticamente dal segnale Do Not Track / GPC del tuo browser.'
+            : off
+              ? 'Stato: questo browser è escluso dalle statistiche.'
+              : 'Stato: statistiche anonime attive su questo browser.';
+          optBtn.textContent = off ? 'Riattiva statistiche' : 'Disattiva statistiche';
+        };
+        optBtn?.addEventListener('click', () => {
+          try {
+            if (isOptedOut()) {
+              localStorage.removeItem(OPTOUT_KEY);
+              if (optMsg) optMsg.textContent = 'Statistiche anonime riattivate.';
+            } else {
+              localStorage.setItem(OPTOUT_KEY, '1');
+              sessionStorage.removeItem('retroavia_sid_v1');
+              if (optMsg) optMsg.textContent = 'Fatto: da ora questo browser non invia più statistiche.';
+            }
+          } catch {
+            if (optMsg) optMsg.textContent = 'Impossibile accedere allo storage del browser in questa sessione.';
+          }
+          renderOptout();
+        });
+        renderOptout();
+
         if (!btn) return;
         btn.addEventListener('click', () => {
           try {
@@ -265,5 +344,6 @@
         });
       })();
     </script>
+    <script src="./analytics.js?v=1" defer></script>
   </body>
 </html>
