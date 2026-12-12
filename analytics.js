@@ -90,11 +90,22 @@
     return 'desktop';
   };
 
+  const REF_MAP = {
+    'com.pinterest': 'pinterest.com',
+    'com.instagram.android': 'instagram.com',
+    'com.google.android.googlequicksearchbox': 'google.com',
+    'm.facebook.com': 'facebook.com',
+    'lm.facebook.com': 'facebook.com',
+    'l.facebook.com': 'facebook.com',
+    't.co': 'x.com',
+  };
+
   const refHost = (() => {
     try {
       if (!document.referrer) return '';
-      const h = new URL(document.referrer).hostname.replace(/^www\./, '').replace(/^l\.|^lm\./, '');
-      return h === location.hostname ? '' : h;
+      const h = new URL(document.referrer).hostname.replace(/^www\./, '').replace(/^l\.|^lm\.|^m\./, '').toLowerCase();
+      if (h === location.hostname.toLowerCase()) return '';
+      return REF_MAP[h] || h;
     } catch {
       return '';
     }
@@ -176,18 +187,27 @@
     window.addEventListener(
       evt,
       () => {
-        if (!lastTick && document.visibilityState === 'visible') lastTick = performance.now();
-        lastInput = performance.now();
+        const now = performance.now();
+        if (!lastTick && document.visibilityState === 'visible') lastTick = now;
+        if (now - lastInput >= 1000) lastInput = now;
       },
       { passive: true },
     ),
   );
   setInterval(tick, 5000);
 
-  const measureScroll = () => {
+  let cachedScrollTotal = 0;
+  const updateScrollTotal = () => {
     const doc = document.documentElement;
-    const total = Math.max(1, doc.scrollHeight - window.innerHeight);
-    const pct = Math.min(100, Math.round(((window.scrollY || doc.scrollTop) / total) * 100));
+    cachedScrollTotal = Math.max(1, doc.scrollHeight - window.innerHeight);
+  };
+  window.addEventListener('resize', () => { cachedScrollTotal = 0; }, { passive: true });
+  window.addEventListener('load', updateScrollTotal, { once: true });
+
+  const measureScroll = () => {
+    if (!cachedScrollTotal) updateScrollTotal();
+    const doc = document.documentElement;
+    const pct = Math.min(100, Math.round(((window.scrollY || doc.scrollTop) / cachedScrollTotal) * 100));
     if (pct > maxScroll) maxScroll = pct;
   };
   let scrollRaf = 0;
@@ -220,22 +240,29 @@
         entries.forEach((en) => {
           const id = en.target.id;
           if (!id || seenSections.has(id)) return;
-          if (en.isIntersecting) {
-            timers.set(
-              id,
-              setTimeout(() => {
-                seenSections.add(id);
-                push('section', id);
-                io.unobserve(en.target);
-              }, 1200),
-            );
+          const visibleEnough =
+            en.isIntersecting &&
+            (en.intersectionRatio >= 0.3 ||
+              en.intersectionRect.height >= Math.min(en.boundingClientRect.height * 0.3, window.innerHeight * 0.45));
+          if (visibleEnough) {
+            if (!timers.has(id)) {
+              timers.set(
+                id,
+                setTimeout(() => {
+                  seenSections.add(id);
+                  timers.delete(id);
+                  push('section', id);
+                  io.unobserve(en.target);
+                }, 1200),
+              );
+            }
           } else if (timers.has(id)) {
             clearTimeout(timers.get(id));
             timers.delete(id);
           }
         });
       },
-      { threshold: 0.35 },
+      { threshold: [0.05, 0.15, 0.35] },
     );
     document.querySelectorAll('section[id], footer[id], [data-track-section]').forEach((el) => {
       if (!el.id && el.getAttribute('data-track-section')) el.id = el.getAttribute('data-track-section');
@@ -264,6 +291,14 @@
       }
       try {
         const url = new URL(a.href, location.href);
+        const isModified = e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0;
+        if (
+          !isModified &&
+          (a.hasAttribute('data-studio-url') || a.id === 'lightboxCta') &&
+          (url.origin === 'https://configuratore-five.vercel.app' || url.href.startsWith('https://retroavia.github.io/Galleria'))
+        ) {
+          return;
+        }
         if (url.hostname && url.hostname !== location.hostname) {
           push('click', url.hostname.replace(/^www\./, ''), undefined, { label });
         } else if (url.hostname === location.hostname && url.pathname !== location.pathname && url.protocol.startsWith('http')) {
@@ -279,6 +314,14 @@
 
   /* ---------- Core Web Vitals (LCP, CLS, INP approx, FCP, TTFB) ---------- */
   const vitals = {};
+  let wasVisible = document.visibilityState === 'visible';
+  try {
+    if (typeof PerformanceObserver === 'function' && PerformanceObserver.supportedEntryTypes?.includes('layout-shift')) {
+      vitals.CLS = 0;
+    }
+  } catch {
+    /* unsupported */
+  }
   const observe = (type, cb, extra) => {
     try {
       const po = new PerformanceObserver((list) => list.getEntries().forEach(cb));
@@ -322,28 +365,59 @@
   } catch {
     /* ignore */
   }
-  let vitalsSent = false;
+  const sentVitals = new Set();
   function sendVitals() {
-    if (vitalsSent) return;
-    vitalsSent = true;
+    if (!wasVisible) return;
     Object.keys(vitals).forEach((k) => {
+      if (sentVitals.has(k)) return;
       const v = vitals[k];
-      if (typeof v === 'number' && v >= 0) push('vitals', k, k === 'CLS' ? Math.round(v * 1000) / 1000 : Math.round(v));
+      if (typeof v === 'number' && v >= 0) {
+        sentVitals.add(k);
+        push('vitals', k, k === 'CLS' ? Math.round(v * 1000) / 1000 : Math.round(v));
+      }
     });
   }
 
-  /* ---------- JS error health monitor (max 3 per page) ---------- */
+  /* ---------- JS error health monitor (max 3 per page, filtered) ---------- */
+  function isNoiseError(msg, filename) {
+    const m = String(msg || '').trim();
+    const f = String(filename || '').trim();
+    if (!m || /^script error\.?$/i.test(m)) return true;
+    if (/navigation_performance_logger|Java object is gone|webkit\.messageHandlers|__gCrWeb|fb_xd_fragment|instantSearchSDK|ResizeObserver loop/i.test(m)) {
+      return true;
+    }
+    if (/^(chrome|moz|safari|ms-browser)-extension:\/\//i.test(f)) return true;
+    if (/^https?:\/\//i.test(f)) {
+      try {
+        if (new URL(f).origin !== location.origin) return true;
+      } catch {
+        return true;
+      }
+    } else if (f && !f.includes('/') && !/\.js$/i.test(f) && /postMessage|Java object/i.test(m)) {
+      return true;
+    }
+    return false;
+  }
+
   let errCount = 0;
   window.addEventListener('error', (e) => {
     if (errCount >= 3 || !e || !e.message) return;
+    if (isNoiseError(e.message, e.filename)) return;
     errCount += 1;
     const src = (e.filename || '').split('/').pop().split('?')[0];
-    push('custom', 'js_error', undefined, { msg: String(e.message).slice(0, 140), src: src.slice(0, 40), line: e.lineno || 0 });
+    push('custom', 'js_error', undefined, {
+      msg: String(e.message).slice(0, 140),
+      src: src.slice(0, 40),
+      line: e.lineno || 0,
+      col: e.colno || 0,
+    });
   });
   window.addEventListener('unhandledrejection', (e) => {
     if (errCount >= 3) return;
-    errCount += 1;
+    if (e && e.reason && e.reason.name === 'AbortError') return;
     const reason = e && e.reason ? e.reason.message || String(e.reason) : 'unknown';
+    if (isNoiseError(reason, '')) return;
+    errCount += 1;
     push('custom', 'js_error', undefined, { msg: `Promise: ${String(reason).slice(0, 130)}` });
   });
 
@@ -354,6 +428,7 @@
       sendVitals();
       flush();
     } else {
+      wasVisible = true;
       lastTick = performance.now();
       lastInput = performance.now();
     }

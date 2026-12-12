@@ -7,14 +7,14 @@
     <meta name="referrer" content="no-referrer" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://jmtqixgtuavpjwkurakt.supabase.co https://*.instagram.com https://*.fbcdn.net; connect-src 'self' https://jmtqixgtuavpjwkurakt.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self';"
+      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://jmtqixgtuavpjwkurakt.supabase.co https://*.instagram.com https://*.cdninstagram.com https://*.fbcdn.net; connect-src 'self' https://jmtqixgtuavpjwkurakt.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self';"
     />
     <meta name="theme-color" content="#080606" />
     <title>RetroAvia Admin — Control Center</title>
     <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
-    <link rel="stylesheet" href="./styles.css?v=14" />
+    <link rel="stylesheet" href="./styles.css?v=19" />
     <script src="./story-card.js?v=15" defer></script>
-    <script src="./admin.js?v=2" defer></script>
+    <script src="./admin.js?v=3" defer></script>
     <style>
       .admin-shell {
         width: min(100%, 70rem);
@@ -916,11 +916,16 @@
       .st-feed-row time { font-family: var(--font-mono); font-size: 0.7rem; color: var(--ink-muted); }
       .st-feed-ico { display: grid; place-items: center; width: 1.6rem; height: 1.6rem; border-radius: 0.45rem; background: rgba(242, 188, 82, 0.1); color: var(--accent); }
       .st-feed-ico.is-click { background: rgba(34, 211, 238, 0.1); color: #22d3ee; }
-      .st-feed-ico.is-custom { background: rgba(217, 45, 52, 0.14); color: #f87171; }
-      .st-feed-main { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .st-feed-ico.is-custom { background: rgba(242, 188, 82, 0.14); color: #f2bc52; }
+      .st-feed-ico.is-error { background: rgba(217, 45, 52, 0.18); color: #fca5a5; }
+      .st-feed-main { min-width: 0; overflow: hidden; }
+      .st-feed-title { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .st-feed-sub { display: block; font-size: 0.7rem; color: var(--ink-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .st-err-box { border-color: rgba(248, 113, 113, 0.35); background: radial-gradient(circle at top right, rgba(217, 45, 52, 0.08), transparent 60%), var(--surface); }
+      .st-err-tag { display: inline-block; margin-left: 0.4rem; padding: 0.05rem 0.4rem; border-radius: var(--radius-pill); font-family: var(--font-mono); font-size: 0.62rem; font-weight: 700; background: rgba(242, 188, 82, 0.14); color: var(--accent); vertical-align: middle; }
       .st-feed-meta { font-family: var(--font-mono); font-size: 0.66rem; color: var(--ink-muted); white-space: nowrap; }
       @media (max-width: 560px) {
-        .st-feed-row { grid-template-columns: 3.6rem 1.5rem minmax(0, 1fr); row-gap: 0.15rem; }
+        .st-feed-row { grid-template-columns: 4.1rem 1.5rem minmax(0, 1fr); row-gap: 0.15rem; }
         .st-feed-meta { grid-column: 3 / -1; white-space: normal; }
       }
       .st-section-gap { margin-top: 1rem; }
@@ -1137,6 +1142,11 @@
               <div class="st-card st-section-gap">
                 <div class="st-card-head"><h3>Core Web Vitals (75° percentile, utenti reali)</h3><span>soglie Google</span></div>
                 <div class="st-vitals" id="stVitals"></div>
+              </div>
+
+              <div class="st-card st-section-gap st-err-box" id="stErrorsCard" hidden>
+                <div class="st-card-head"><h3>Dettaglio errori JavaScript</h3><span id="stErrorsBadge">0</span></div>
+                <div class="st-feed" id="stErrorsList"></div>
               </div>
 
               <div class="st-card st-section-gap">

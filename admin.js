@@ -1254,8 +1254,25 @@
     'ko-fi.com': 'Ko-fi Supporto',
     email: 'Email diretta',
   };
+  const ST_REF_LABELS = {
+    'com.pinterest': 'Pinterest App',
+    'pinterest.com': 'Pinterest',
+    'com.instagram.android': 'Instagram App',
+    'instagram.com': 'Instagram',
+    'facebook.com': 'Facebook',
+    'google.com': 'Google',
+    'x.com': 'X / Twitter',
+  };
   const ST_DEVICE_LABELS = { mobile: 'Smartphone', desktop: 'Desktop / PC', tablet: 'Tablet' };
   const ST_DEVICE_COLORS = { mobile: '#f2bc52', desktop: '#d92d34', tablet: '#22d3ee' };
+
+  function stPlural(n, one, many) {
+    return Number(n) === 1 ? one : many;
+  }
+  function stRefLabel(ref) {
+    if (!ref) return '';
+    return ST_REF_LABELS[ref] || ref;
+  }
 
   let regionDisplay = null;
   let langDisplay = null;
@@ -1322,14 +1339,16 @@
     const sessions = Math.max(0, Number(sum.sessions || 0));
     const secMap = new Map((d?.top?.sections || []).map((x) => [x.k, Number(x.s || x.c || 0)]));
     const pctOfSessions = (count) => (sessions > 0 ? Math.min(100, Math.round((count / sessions) * 100)) : 0);
+    const outSessions = sum.outbound_sessions != null ? Number(sum.outbound_sessions) : Math.min(sessions, Number(sum.outbound_clicks || 0));
+    const intSessions = sum.interaction_sessions != null ? Number(sum.interaction_sessions) : Math.min(sessions, Number(sum.interactions || 0));
     return {
       sessions,
       creationsPct: pctOfSessions(secMap.get('creations') || 0),
       toolsPct: pctOfSessions(secMap.get('tools') || 0),
       communityPct: pctOfSessions(secMap.get('lab-hub') || 0),
       galleryPct: pctOfSessions(secMap.get('gallery') || 0),
-      outboundRatePct: sessions > 0 ? Math.round((Number(sum.outbound_clicks || 0) / sessions) * 1000) / 10 : 0,
-      interactionRatePct: sessions > 0 ? Math.round((Number(sum.interactions || 0) / sessions) * 1000) / 10 : 0,
+      outboundRatePct: sessions > 0 ? Math.min(100, Math.round((outSessions / sessions) * 1000) / 10) : 0,
+      interactionRatePct: sessions > 0 ? Math.min(100, Math.round((intSessions / sessions) * 1000) / 10) : 0,
     };
   }
 
@@ -1499,6 +1518,14 @@
       },
       { passive: true },
     );
+    hit?.addEventListener(
+      'touchmove',
+      (ev) => {
+        if (ev.touches?.[0]) showAt(ev.touches[0].clientX);
+      },
+      { passive: true },
+    );
+    hit?.addEventListener('touchend', hideTip, { passive: true });
     hit?.addEventListener('mouseleave', hideTip);
   }
 
@@ -1525,7 +1552,7 @@
     const topRef = (top.referrers || [])[0];
     if (topRef && (sum.sessions || 0) > 0) {
       const pct = Math.min(100, Math.round((topRef.s / Math.max(1, sum.sessions)) * 100));
-      items.push(`Provenienza principale: <strong>${escapeHtml(topRef.k || 'Accesso diretto')}</strong> (${pct}% delle sessioni).`);
+      items.push(`Provenienza principale: <strong>${escapeHtml(stRefLabel(topRef.k) || 'Accesso diretto')}</strong> (${pct}% delle sessioni).`);
     }
     const topOut = (top.outbound || [])[0];
     if (topOut) {
@@ -1535,11 +1562,12 @@
       const tot = top.devices.reduce((a, x) => a + Number(x.c || 0), 0);
       if (m && tot > 0) items.push(`Il <strong>${Math.round((m.c / tot) * 100)}%</strong> delle visite arriva da smartphone.`);
     }
-    if ((sum.js_errors || 0) > 0) {
-      items.push(`<span style="color:#fca5a5;">Rilevati <strong>${sum.js_errors} errori JavaScript</strong> nel periodo: controlla l'attività recente qui sotto.</span>`);
+    const errN = Number(sum.js_errors || 0);
+    if (errN > 0) {
+      items.unshift(`<span style="color:#fca5a5;">${stPlural(errN, 'Rilevato', 'Rilevati')} <strong>${errN} ${stPlural(errN, 'errore JavaScript', 'errori JavaScript')}</strong> nel periodo: controlla i dettagli tecnici qui sotto.</span>`);
     }
 
-    el.innerHTML = items.slice(0, 3).map((txt) => `<div class="st-insight">${icon}<span>${txt}</span></div>`).join('');
+    el.innerHTML = items.slice(0, 4).map((txt) => `<div class="st-insight">${icon}<span>${txt}</span></div>`).join('');
   }
 
   function renderAnalytics(d) {
@@ -1604,7 +1632,7 @@
     });
     stRenderBars('stReferrers', top.referrers, {
       emptyMsg: 'Nessun dato di provenienza.',
-      labelFn: (k) => k || 'Accesso diretto / Segnalibro',
+      labelFn: (k) => stRefLabel(k) || 'Accesso diretto / Segnalibro',
     });
     stRenderBars('stSections', top.sections, {
       emptyMsg: 'Nessuna sezione letta ancora.',
@@ -1628,6 +1656,7 @@
     stRenderBars('stCampaigns', utmCampaigns.length ? utmCampaigns : utmSources, {
       emptyMsg: 'Nessun link con ?utm_source / ?utm_campaign.',
       labelFn: (k) => k,
+      subFn: !utmCampaigns.length && utmSources.length ? () => 'utm_source' : null,
     });
 
     const devEl = document.getElementById('stDevices');
@@ -1658,6 +1687,7 @@
     const healthRows = [
       { k: 'Errori JS rilevati', c: Number(sum.js_errors || 0), warn: true },
       { k: 'Tentativi PIN falliti (7g)', c: Number(d.security?.pin_failed_7d || 0), warn: true },
+      { k: 'Blocchi PIN (30g)', c: Number(d.security?.pin_lockouts_30d || 0), warn: true },
       { k: 'Spam / abusi bloccati (7g)', c: Number(d.security?.spam_blocked_7d || 0) },
       { k: 'Click esterni', c: Number(sum.outbound_clicks || 0) },
       { k: 'Azioni community', c: Number(sum.interactions || 0) },
@@ -1682,7 +1712,7 @@
       hoursEl.innerHTML = hrs
         .map((x) => {
           const hPct = Math.max(3, Math.round((Number(x.pv || 0) / maxH) * 100));
-          return `<div class="st-hour" style="height:${hPct}%;" title="Ore ${String(x.h).padStart(2, '0')}:00 — ${x.pv} pagine viste"></div>`;
+          return `<div class="st-hour" style="height:${hPct}%;" title="Ore ${String(x.h).padStart(2, '0')}:00 — ${x.pv} ${stPlural(x.pv, 'pagina vista', 'pagine viste')}"></div>`;
         })
         .join('');
       axisEl.innerHTML = hrs.map((x) => `<span>${x.h % 3 === 0 ? String(x.h).padStart(2, '0') : ''}</span>`).join('');
@@ -1704,9 +1734,43 @@
         const val = Number(entry.p75);
         const cls = val <= vm.good ? 'is-good' : val <= vm.poor ? 'is-ni' : 'is-poor';
         const tag = val <= vm.good ? 'Ottimo' : val <= vm.poor ? 'Migliorabile' : 'Lento';
-        return `<div class="st-vital ${cls}"><b>${vm.label}</b><strong>${escapeHtml(vm.fmt(val))}</strong><small>${tag} · ${stFmtNum(entry.n)} campioni</small></div>`;
+        return `<div class="st-vital ${cls}"><b>${vm.label}</b><strong>${escapeHtml(vm.fmt(val))}</strong><small>${tag} · ${stFmtNum(entry.n)} ${stPlural(entry.n, 'campione', 'campioni')}</small></div>`;
       })
       .join('');
+
+    const errCard = document.getElementById('stErrorsCard');
+    const errList = document.getElementById('stErrorsList');
+    const errBadge = document.getElementById('stErrorsBadge');
+    const errGroups = Array.isArray(d.errors) ? d.errors : [];
+    if (errCard && errList) {
+      if (!errGroups.length) {
+        errCard.hidden = true;
+        errList.innerHTML = '';
+      } else {
+        errCard.hidden = false;
+        const totErr = errGroups.reduce((a, x) => a + Number(x.c || 0), 0);
+        if (errBadge) errBadge.textContent = `${totErr} ${stPlural(totErr, 'evento', 'eventi')}`;
+        errList.innerHTML = errGroups
+          .map((er) => {
+            const dt = new Date(er.last_at);
+            const tm = Number.isNaN(dt.getTime()) ? '' : dt.toLocaleString('it-IT', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
+            const isWebViewNoise = /navigation_performance_logger|Java object is gone/i.test(`${er.src || ''} ${er.msg || ''}`);
+            const loc = er.src ? `${er.src}${er.line ? `:${er.line}` : ''}` : '';
+            const sub = [loc, er.browser, er.os].filter(Boolean).join(' · ');
+            return `
+              <div class="st-feed-row">
+                <time title="${escapeHtml(dt.toLocaleString('it-IT'))}">${escapeHtml(tm)}</time>
+                <span class="st-feed-ico is-error"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg></span>
+                <span class="st-feed-main">
+                  <span class="st-feed-title" title="${escapeHtml(er.msg)}">${escapeHtml(er.msg)}${isWebViewNoise ? '<span class="st-err-tag">WebView esterna</span>' : ''}</span>
+                  ${sub ? `<span class="st-feed-sub">${escapeHtml(sub)}</span>` : ''}
+                </span>
+                <span class="st-feed-meta">${stFmtNum(er.c)}×</span>
+              </div>`;
+          })
+          .join('');
+      }
+    }
 
     const feedEl = document.getElementById('stFeed');
     if (feedEl) {
@@ -1714,27 +1778,53 @@
       if (!rec.length) {
         feedEl.innerHTML = '<div class="st-empty">Nessun evento registrato finora.</div>';
       } else {
+        const todayStr = new Date().toLocaleDateString('it-IT');
         feedEl.innerHTML = rec
           .map((ev) => {
             const dt = new Date(ev.at);
-            const tm = Number.isNaN(dt.getTime()) ? '' : dt.toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' });
-            const icoCls = ev.type === 'click' ? 'is-click' : ev.type === 'custom' ? 'is-custom' : '';
-            const icoSvg =
-              ev.type === 'click'
+            const isToday = !Number.isNaN(dt.getTime()) && dt.toLocaleDateString('it-IT') === todayStr;
+            const tm = Number.isNaN(dt.getTime())
+              ? ''
+              : isToday
+                ? dt.toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' })
+                : dt.toLocaleString('it-IT', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
+            const isErr = ev.type === 'custom' && ev.name === 'js_error';
+            const icoCls = isErr ? 'is-error' : ev.type === 'click' ? 'is-click' : ev.type === 'custom' ? 'is-custom' : '';
+            const icoSvg = isErr
+              ? '<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/>'
+              : ev.type === 'click'
                 ? '<path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>'
                 : ev.type === 'custom'
                   ? '<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>'
                   : '<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/>';
             let desc = '';
-            if (ev.type === 'pageview') desc = `Visita ${ST_PAGE_LABELS[ev.path] || ev.path}${ev.ref ? ` · da ${ev.ref}` : ''}`;
-            else if (ev.type === 'click') desc = `Click → ${ST_OUTBOUND_LABELS[ev.name] || ev.name}`;
-            else desc = ST_EVENT_LABELS[ev.name] || ev.name || 'Evento';
+            let sub = '';
+            const m = ev.meta && typeof ev.meta === 'object' ? ev.meta : null;
+            if (ev.type === 'pageview') {
+              desc = `Visita ${ST_PAGE_LABELS[ev.path] || ev.path}${ev.ref ? ` · da ${stRefLabel(ev.ref)}` : ''}`;
+            } else if (ev.type === 'click') {
+              desc = `Click → ${ST_OUTBOUND_LABELS[ev.name] || ev.name}`;
+              if (m?.label) sub = m.label;
+            } else if (isErr) {
+              desc = ST_EVENT_LABELS[ev.name] || 'Errore JavaScript rilevato';
+              if (m?.msg) sub = `${m.msg}${m.src ? ` (${m.src}${m.line ? `:${m.line}` : ''})` : ''}`;
+            } else {
+              desc = ST_EVENT_LABELS[ev.name] || ev.name || 'Evento';
+              if (m?.target) sub = `Area: ${m.target}`;
+              else if (m?.filter) sub = `Filtro: ${m.filter}`;
+              else if (m?.option) sub = `Opzione: ${m.option}`;
+              else if (m?.result) sub = `Risultato: ${m.result}`;
+              else if (m?.item) sub = m.item;
+            }
             const meta = [ST_DEVICE_LABELS[ev.device] || ev.device, ev.browser, ev.country].filter(Boolean).join(' · ');
             return `
               <div class="st-feed-row">
-                <time>${escapeHtml(tm)}</time>
+                <time title="${escapeHtml(Number.isNaN(dt.getTime()) ? '' : dt.toLocaleString('it-IT'))}">${escapeHtml(tm)}</time>
                 <span class="st-feed-ico ${icoCls}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icoSvg}</svg></span>
-                <span class="st-feed-main">${escapeHtml(desc)}</span>
+                <span class="st-feed-main">
+                  <span class="st-feed-title">${escapeHtml(desc)}</span>
+                  ${sub ? `<span class="st-feed-sub" title="${escapeHtml(sub)}">${escapeHtml(sub)}</span>` : ''}
+                </span>
                 <span class="st-feed-meta">${escapeHtml(meta)}</span>
               </div>`;
           })
@@ -1799,8 +1889,14 @@
       .map((x) => `${String(x.h).padStart(2, '0')}:00 (${x.pv} viste)`)
       .join(', ');
     const vitalsLines = Object.entries(d.vitals || {})
-      .map(([k, v]) => `- ${k} p75: ${k === 'CLS' ? Number(v.p75).toFixed(3) : Math.round(Number(v.p75))} (${v.n} campioni)`)
+      .map(([k, v]) => `- ${k} p75: ${k === 'CLS' ? Number(v.p75).toFixed(3) : Math.round(Number(v.p75))} (${v.n} ${stPlural(v.n, 'campione', 'campioni')})`)
       .join('\n');
+    const secLines = [
+      `- PIN falliti (7g): ${d.security?.pin_failed_7d || 0} | Blocchi PIN (30g): ${d.security?.pin_lockouts_30d || 0} | Spam bloccato (7g): ${d.security?.spam_blocked_7d || 0}`,
+      ...(Array.isArray(d.errors) && d.errors.length
+        ? d.errors.map((er) => `- JS Error (${er.c}x, ${er.browser || '—'}/${er.os || '—'}): ${er.msg}${er.src ? ` [${er.src}:${er.line || 0}]` : ''}`)
+        : ['- Nessun errore JavaScript registrato nel periodo']),
+    ].join('\n');
 
     const md = [
       `# Report Analytics RetroAvia (${ST_SITE_LABELS[d.site] || d.site})`,
@@ -1821,10 +1917,10 @@
       `- Arrivano a Sandbox & Shop (eBay/Wallapop/Ko-fi): ${f.toolsPct}%`,
       `- Esplorano Community Hub: ${f.communityPct}%`,
       `- Arrivano in Galleria & Reel: ${f.galleryPct}%`,
-      `- Tasso Click Uscita: ${f.outboundRatePct}% | Tasso Interazioni: ${f.interactionRatePct}%`,
+      `- Sessioni con Click Uscita: ${f.outboundRatePct}% | Sessioni con Interazioni: ${f.interactionRatePct}%`,
       '',
       '## Provenienza & Campagne',
-      fmtList(top.referrers, (k) => k || 'Accesso diretto'),
+      fmtList(top.referrers, (k) => stRefLabel(k) || 'Accesso diretto'),
       ...(top.campaigns?.some((x) => x.k) ? ['', 'Campagne UTM:', fmtList(top.campaigns.filter((x) => x.k))] : []),
       '',
       '## Link Esterni & Destinazioni Cliccate',
@@ -1842,6 +1938,9 @@
       'Paesi:\n' + fmtList(top.countries, stCountryName, 6),
       `- Ore di picco (IT): ${topHours || 'nessun picco ancora'}`,
       vitalsLines || '- Core Web Vitals: in attesa di campioni sufficienti',
+      '',
+      '## Sicurezza & Errori JS',
+      secLines,
       '',
       '---',
       'Richiesta per Antigravity: Analizza questi dati reali di RetroAvia (colli di bottiglia nel funnel, drop-off mobile/desktop, click su Sandbox/eBay/Wallapop/Ko-fi/Instagram, durata sessione e rimbalzo) e proponi interventi concreti e ad alto impatto per aumentare permanenza, engagement e traffico verso i canali ufficiali, mantenendo il sito 100% conforme come progetto hobbistico/collezionistico senza P.IVA.',
@@ -1929,10 +2028,12 @@
   }
   syncAdminOptout();
 
-  async function bootDashboard() {
+  async function bootDashboard(includeAnalytics = true) {
     const data = await adminAction('admin_login');
     applyAdminPayload(data);
-    loadAnalytics(activeTab !== 'stats');
+    if (includeAnalytics) {
+      loadAnalytics(activeTab !== 'stats');
+    }
   }
 
   document.querySelectorAll('#stPeriodSeg button').forEach((btn) => {
@@ -2018,8 +2119,8 @@
     const btn = document.getElementById('refreshAdminBtn');
     if (btn) btn.disabled = true;
     try {
-      await bootDashboard();
-      await loadAnalytics(true);
+      await bootDashboard(false);
+      await loadAnalytics(false);
       showToast('Dati aggiornati da Supabase!');
     } catch (err) {
       showToast(err.message || 'Errore aggiornamento', true);
@@ -2311,8 +2412,8 @@
   });
 
   if (adminPin) {
-    bootDashboard().catch(() => {
-      lockSession('');
+    bootDashboard().catch((err) => {
+      lockSession(/bloccato/i.test(err?.message || '') ? err.message : '');
     });
   }
 })();
