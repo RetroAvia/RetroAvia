@@ -1,11 +1,6 @@
 (() => {
   'use strict';
 
-  const gfStyles = document.getElementById('gfStyles');
-  if (gfStyles && gfStyles.media !== 'all') {
-    gfStyles.media = 'all';
-  }
-
   const CONFIGURATOR_BASE = 'https://configuratore-five.vercel.app';
   const EMAIL = 'retroaviaofficial@gmail.com';
   const SUPPORT_URL = 'https://ko-fi.com/retroavia';
@@ -65,7 +60,7 @@
       altEn: 'Three 3D-printed cases with Pokémon engravings',
       capIt: 'Custodie 3D su misura',
       capEn: 'Custom 3D-printed cases',
-      url: `${CONFIGURATOR_BASE}/console/gba-sp`,
+      url: `${CONFIGURATOR_BASE}/custodie-3d/case-gba-sp`,
     },
     {
       src: './assets/gallery/casio-zelda.webp',
@@ -121,7 +116,7 @@
       altEn: 'Umbreon VMAX 3D-printed protective case for GBA SP',
       capIt: 'Custodia 3D — Umbreon VMAX',
       capEn: '3D Case — Umbreon VMAX',
-      url: 'https://retroavia.github.io/Galleria/',
+      url: `${CONFIGURATOR_BASE}/custodie-3d/case-gba-sp`,
     },
   ];
 
@@ -164,22 +159,36 @@
       line1Spec2: 'Box Carta o 3D',
       line1Spec3: 'Cura hobbistica',
       line1Cta: 'Prova nel Sandbox Casio',
-      line2Tag: 'Box · Custodie · Desk Setup',
+      line2Tag: 'Custodie 3D · Box · Desk Setup',
       line2Title: 'Stampa 3D Creativa',
       line2Desc:
-        'Box da collezione per orologi, custodie rigide e grip per console, portachiavi, stand da vetrina e piccoli gadget stampati in multicolore.',
-      line2Spec1: 'Stampa multicolore',
-      line2Spec2: 'Incastri su misura',
-      line2Spec3: '16+ modelli in archivio',
-      line2Cta: 'Esplora in Galleria',
-      line3Tag: 'GBA SP · GBC · GBA',
+        'Custodie rigide per Game Boy personalizzabili dal vivo (fino a 4 colori AMS o taglio/incisione SVG), box per orologi, stand da vetrina e gadget su misura.',
+      line2Spec1: 'Max 4 colori AMS',
+      line2Spec2: 'Incisione da file SVG',
+      line2Spec3: '4 modelli GB nel Sandbox',
+      line2Cta: 'Personalizza Custodia 3D',
+      line3Tag: 'GBA SP · GBC · GBA · GB Pocket',
       line3Title: 'Restauri & Mod Game Boy',
       line3Desc:
-        'Progetti collezionistici curati nei dettagli: scocche UV personalizzate, schermi IPS ad alta luminosità, kit LED, ricarica USB-C e audio revisionato.',
-      line3Spec1: 'Schermi IPS V3',
+        'Progetti collezionistici curati nei dettagli: scocche UV personalizzate (anche solo scocca), schermi IPS ad alta luminosità, kit LED, USB-C e pellicole su misura.',
+      line3Spec1: '4 Modelli + Solo Scocca',
       line3Spec2: 'Anche su tua console',
       line3Spec3: '50+ esemplari creati',
       line3Cta: 'Prova nel Sandbox Console',
+      quickCasio: 'Casio Mod',
+      quickGameboy: 'Game Boy & Shell',
+      quickCases3d: 'Custodie 3D · SVG',
+      quickChannels: 'Canali Ufficiali',
+      chanEbayKicker: 'eBay · Privato',
+      chanEbayMeta: '100% Feedback Positivi',
+      chanWallapopKicker: 'Wallapop · Privato',
+      chanWallapopTitle: 'Bacheca Scambi',
+      chanWallapopMeta: '4,9★ · 100+ Scambi',
+      chanIgKicker: 'Instagram · DM',
+      chanIgMeta: 'Reel, WIP & Consigli',
+      chanKofiKicker: 'Ko-fi · Volontario',
+      chanKofiTitle: 'Offri un caffè',
+      chanKofiMeta: 'Sostieni il Sandbox gratis',
       wbEyebrow: 'Esperienza Interattiva',
       wbTitle: 'Esplora i dettagli in 3D',
       wbSubtitle:
@@ -444,22 +453,36 @@
       line1Spec2: 'Paper or 3D Box',
       line1Spec3: 'Hobbyist craft',
       line1Cta: 'Try Casio Sandbox',
-      line2Tag: 'Boxes · Cases · Desk Setup',
+      line2Tag: '3D Cases · Boxes · Desk Setup',
       line2Title: 'Creative 3D Printing',
       line2Desc:
-        'Collector watch display boxes, rigid console cases and grips, keychains, display stands, and multi-color 3D-printed desk accessories.',
-      line2Spec1: 'Multicolor printing',
-      line2Spec2: 'Precision fit',
-      line2Spec3: '16+ models archived',
-      line2Cta: 'Browse Full Gallery',
-      line3Tag: 'GBA SP · GBC · GBA',
+        'Rigid Game Boy cases customizable live (up to 4 AMS colors or SVG engraving/cut), watch display boxes, stands, and multi-color prints.',
+      line2Spec1: 'Max 4 AMS colors',
+      line2Spec2: 'SVG cut / engraving',
+      line2Spec3: '4 GB cases in Sandbox',
+      line2Cta: 'Customize 3D Case',
+      line3Tag: 'GBA SP · GBC · GBA · GB Pocket',
       line3Title: 'Game Boy Mods & Restorations',
       line3Desc:
-        'Collector-grade builds: UV-printed shells, high-brightness IPS screens, LED kits, USB-C charging, and serviced audio.',
-      line3Spec1: 'IPS V3 Screens',
+        'Collector-grade builds: UV-printed shells (or custom shell alone), high-brightness IPS screens, LED kits, USB-C charging, and custom decals.',
+      line3Spec1: '4 Models + Shell Only',
       line3Spec2: 'Also on your console',
       line3Spec3: '50+ builds archived',
       line3Cta: 'Try Handheld Sandbox',
+      quickCasio: 'Casio Mod',
+      quickGameboy: 'Game Boy & Shell',
+      quickCases3d: '3D Cases · SVG',
+      quickChannels: 'Official Channels',
+      chanEbayKicker: 'eBay · Private',
+      chanEbayMeta: '100% Positive Feedback',
+      chanWallapopKicker: 'Wallapop · Private',
+      chanWallapopTitle: 'Collector Listings',
+      chanWallapopMeta: '4.9★ · 100+ Trades',
+      chanIgKicker: 'Instagram · DM',
+      chanIgMeta: 'Reels, WIP & Chat',
+      chanKofiKicker: 'Ko-fi · Voluntary',
+      chanKofiTitle: 'Buy a coffee',
+      chanKofiMeta: 'Support free Sandbox',
       wbEyebrow: 'Interactive Experience',
       wbTitle: 'Inspect details in 3D',
       wbSubtitle:
@@ -688,7 +711,11 @@
     },
   };
 
-  let currentLang = localStorage.getItem('retroavia_site_lang') === 'en' ? 'en' : 'it';
+  const savedLang = (() => {
+    try { return localStorage.getItem('retroavia_site_lang'); } catch { return null; }
+  })();
+  const browserIsItalian = (navigator.language || 'it').toLowerCase().startsWith('it');
+  let currentLang = savedLang === 'en' || savedLang === 'it' ? savedLang : (browserIsItalian ? 'it' : 'en');
   let activeLightboxIndex = null;
 
   const header = document.getElementById('header');
@@ -802,7 +829,7 @@
     let cw = 1280;
     let ch = 720;
 
-    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    const dpr = window.innerWidth < 768 ? 1 : Math.min(window.devicePixelRatio || 1, 1.5);
     let heroRafId = 0;
 
     function resizeCanvas() {
@@ -1421,6 +1448,8 @@
       { title: isEn ? 'Studio — Casio F-91WS Crystal' : 'Studio — Casio F-91WS Crystal', tag: 'Crystal · 2D', run: () => openStudio(`${CONFIGURATOR_BASE}/orologi/casio-f91ws-7`) },
       { title: isEn ? 'Studio — Casio A158W' : 'Studio — Casio A158W', tag: 'Acciaio · 2D', run: () => openStudio(`${CONFIGURATOR_BASE}/orologi/casio-a158w`) },
       { title: isEn ? 'Studio — Game Boy Advance SP' : 'Studio — Game Boy Advance SP', tag: 'Console', run: () => openStudio(`${CONFIGURATOR_BASE}/console/gba-sp`) },
+      { title: isEn ? 'Studio — Game Boy Pocket' : 'Studio — Game Boy Pocket', tag: 'Console', run: () => openStudio(`${CONFIGURATOR_BASE}/console/gb-pocket`) },
+      { title: isEn ? 'Studio — 3D Printed Cases (4 colors / SVG)' : 'Studio — Custodie 3D (4 colori / SVG)', tag: 'Bambu A1', run: () => openStudio(`${CONFIGURATOR_BASE}/custodie-3d/case-gba-sp`) },
       { title: isEn ? 'Interactive — Quiz & Theme Vote' : 'Interattivo — Quiz & Voto Prossimo Tema', tag: 'Lab Hub', run: () => document.getElementById('lab-hub')?.scrollIntoView({ behavior: 'smooth' }) },
       { title: isEn ? 'Full Archive Gallery (76 projects)' : 'Galleria Archivio Completa (76 progetti)', tag: 'Galleria', run: () => openStudio('https://retroavia.github.io/Galleria/') },
       { title: 'The Dark Chronicles (v4.2.0)', tag: 'Gioco', run: () => window.open('https://thedarkchronicles.vercel.app/', '_blank', 'noopener') },
@@ -1554,8 +1583,8 @@
       en: '1. What inspires you most on the bench?',
       options: [
         { val: 'casio', it: 'Orologio Casio Custom', en: 'Custom Casio Watch', subIt: 'F-91W, Matte WB, Crystal WS, A158W', subEn: 'F-91W, Matte WB, Crystal WS, A158W' },
-        { val: 'console', it: 'Game Boy Moddato IPS', en: 'IPS Modded Game Boy', subIt: 'GBA SP, Game Boy Color, GBA', subEn: 'GBA SP, Game Boy Color, GBA' },
-        { val: '3d', it: 'Box 3D & Accessori Setup', en: '3D Boxes & Setup Prints', subIt: 'Custodie, display stand e box', subEn: 'Cases, display stands and boxes' },
+        { val: 'console', it: 'Game Boy Moddato o Solo Scocca', en: 'Modded Game Boy or Custom Shell', subIt: 'GBA SP, Color, Pocket, Advance', subEn: 'GBA SP, Color, Pocket, Advance' },
+        { val: '3d', it: 'Custodia 3D Su Misura (4 Colori / SVG)', en: 'Custom 3D Case (4 Colors / SVG)', subIt: 'Bambu A1 · Incisione SVG o grafica', subEn: 'Bambu A1 · SVG cut or artwork' },
       ],
     },
     {
@@ -1599,6 +1628,19 @@
           url: `${CONFIGURATOR_BASE}/console/gba-sp`,
         };
       }
+      if (vibe === 'stealth') {
+        return {
+          badgeIt: 'NUOVO MODELLO · GAME BOY POCKET',
+          badgeEn: 'NEW MODEL · GAME BOY POCKET',
+          titleIt: 'Game Boy Pocket — Scocca Custom o Mod',
+          titleEn: 'Game Boy Pocket — Custom Shell or Mod',
+          descIt: 'Il classico compatto del 1996: personalizza la scocca (anche solo shell o con display IPS e USB-C) lasciando intatto il display.',
+          descEn: 'The 1996 compact classic: customize the shell alone or go full IPS + USB-C with precision display masking.',
+          priceIt: 'GB Pocket · Console o Solo Scocca',
+          priceEn: 'GB Pocket · Full Mod or Shell Only',
+          url: `${CONFIGURATOR_BASE}/console/gb-pocket`,
+        };
+      }
       return {
         badgeIt: 'CONSIGLIO RETROAVIA · POCKET RETRO',
         badgeEn: 'RETROAVIA PICK · POCKET RETRO',
@@ -1614,15 +1656,15 @@
 
     if (category === '3d') {
       return {
-        badgeIt: 'CONSIGLIO RETROAVIA · STAMPA 3D',
-        badgeEn: 'RETROAVIA PICK · 3D PRINTING',
-        titleIt: 'Box & Custodie 3D Multicolore su Misura',
-        titleEn: 'Tailor-Made Multicolor 3D Boxes & Cases',
-        descIt: 'Scopri tutti i 16+ modelli in stampa 3D nella Galleria oppure abbina subito un Box 3D al tuo Casio nel Sandbox.',
-        descEn: 'Browse all 16+ 3D-printed models in the Gallery or pair a 3D collector box with a Casio in the Sandbox.',
-        priceIt: 'Stampa 3D · 16+ modelli in Galleria',
-        priceEn: '3D Print · 16+ Gallery models',
-        url: 'https://retroavia.github.io/Galleria/',
+        badgeIt: 'NOVITÀ SANDBOX · STAMPA BAMBU A1',
+        badgeEn: 'NEW SANDBOX · BAMBU A1 PRINT',
+        titleIt: 'Custodia 3D Personalizzata (4 Colori o SVG)',
+        titleEn: 'Custom 3D Case (4 Colors or SVG)',
+        descIt: 'Carica un’immagine (ridotta ai 4 colori AMS) oppure un file .SVG per taglio in incavo/rilievo con anteprima PLA dal vivo.',
+        descEn: 'Upload artwork (auto-mapped up to 4 AMS colors) or an .SVG file for recessed/raised engraving with live PLA tinting.',
+        priceIt: 'Custodie 3D · SP / Color / Pocket / GBA',
+        priceEn: '3D Cases · SP / Color / Pocket / GBA',
+        url: `${CONFIGURATOR_BASE}/custodie-3d/case-gba-sp`,
       };
     }
 
