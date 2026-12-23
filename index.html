@@ -71,7 +71,7 @@
       href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="./styles.css?v=20" />
+    <link rel="stylesheet" href="./styles.css?v=21" />
   </head>
   <body>
     <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
@@ -97,6 +97,47 @@
         </nav>
 
         <div class="header-actions">
+          <!-- Collector Discovery Passport (Header-anchored, zero hero/footer overlap) -->
+          <div class="passport-widget" id="passportWidget">
+            <button
+              type="button"
+              class="passport-pill"
+              id="passportPill"
+              aria-expanded="false"
+              aria-controls="passportDrawer"
+              aria-label="Passaporto Collezionista"
+            >
+              <span class="passport-dot" aria-hidden="true"></span>
+              <span class="passport-pill-label" data-i18n="passPillLabel">Scoperte</span>
+              <strong id="passportCount">0/5</strong>
+            </button>
+            <div class="passport-drawer glass-surface" id="passportDrawer" hidden>
+              <div class="passport-drawer-head">
+                <div>
+                  <p class="eyebrow" data-i18n="passEyebrow">Passaporto Collezionista</p>
+                  <h3 class="passport-drawer-title" data-i18n="passTitle">Esplora il banco da lavoro</h3>
+                </div>
+                <button type="button" class="passport-close" id="passportCloseBtn" aria-label="Chiudi">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+                </button>
+              </div>
+              <ul class="passport-list" id="passportList">
+                <li data-pass-key="gallery"><span class="pass-check" aria-hidden="true"></span><span data-i18n="passTaskGallery">Esplora i dettagli di una creazione</span></li>
+                <li data-pass-key="filter"><span class="pass-check" aria-hidden="true"></span><span data-i18n="passTaskFilter">Filtra l’archivio per categoria</span></li>
+                <li data-pass-key="random"><span class="pass-check" aria-hidden="true"></span><span data-i18n="passTaskRandom">Apri una creazione a sorpresa</span></li>
+                <li data-pass-key="cmd"><span class="pass-check" aria-hidden="true"></span><span data-i18n="passTaskCmd">Apri il navigatore rapido ⌘K</span></li>
+                <li data-pass-key="hub"><span class="pass-check" aria-hidden="true"></span><span data-i18n="passTaskHub">Usa il Quiz o vota il prossimo tema</span></li>
+              </ul>
+              <div class="passport-reward" id="passportReward" hidden>
+                <span class="passport-reward-label" data-i18n="passUnlocked">Badge Sbloccato (5/5):</span>
+                <div class="passport-reward-row">
+                  <code>AVIATORE-PRO</code>
+                  <button type="button" class="btn btn-primary btn-sm" id="copyPassportCodeBtn" data-i18n="konamiCopy">Copia badge</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
           <button type="button" class="cmd-trigger" id="cmdOpenBtn" aria-label="Cerca o apri comandi">
             <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <circle cx="11" cy="11" r="8" />
@@ -309,7 +350,7 @@
       </div>
 
       <!-- 2. Le 3 Linee del Laboratorio -->
-      <section class="section" id="creations">
+      <section class="section" id="creations" tabindex="-1">
         <div class="container">
           <div class="section-head reveal">
             <p class="eyebrow" data-i18n="linesEyebrow">Le mie passioni</p>
@@ -430,7 +471,7 @@
       </section>
 
       <!-- 4. Ecosystem & Collector Profiles (Zero P.IVA Commercial Wording) -->
-      <section class="section" id="tools">
+      <section class="section" id="tools" tabindex="-1">
         <div class="container">
           <div class="section-head reveal">
             <p class="eyebrow" data-i18n="ecoEyebrow">Sandbox, Gioco &amp; Archivi</p>
@@ -700,22 +741,46 @@
           <!-- Always-visible Official Channels Bar (fixes mobile carousel drop-off for eBay/Wallapop/Ko-fi/IG) -->
           <div class="official-channels-bar reveal" id="officialChannelsBar" aria-label="Canali ufficiali RetroAvia">
             <a href="https://www.ebay.it/usr/retroavia" target="_blank" rel="noopener noreferrer" class="channel-tile channel-tile--ebay" data-track-label="channels-bar-ebay">
-              <span class="channel-tile-kicker" data-i18n="chanEbayKicker">eBay · Privato</span>
+              <span class="channel-tile-top">
+                <span class="channel-tile-icon" aria-hidden="true">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+                </span>
+                <span class="channel-tile-kicker" data-i18n="chanEbayKicker">eBay · Privato</span>
+                <svg class="channel-tile-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+              </span>
               <strong class="channel-tile-title">@retroavia</strong>
               <span class="channel-tile-meta" data-i18n="chanEbayMeta">100% Feedback Positivi</span>
             </a>
             <a href="https://it.wallapop.com/user/retroa-445893284" target="_blank" rel="noopener noreferrer" class="channel-tile channel-tile--wallapop" data-track-label="channels-bar-wallapop">
-              <span class="channel-tile-kicker" data-i18n="chanWallapopKicker">Wallapop · Privato</span>
+              <span class="channel-tile-top">
+                <span class="channel-tile-icon" aria-hidden="true">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                </span>
+                <span class="channel-tile-kicker" data-i18n="chanWallapopKicker">Wallapop · Privato</span>
+                <svg class="channel-tile-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+              </span>
               <strong class="channel-tile-title" data-i18n="chanWallapopTitle">Bacheca Scambi</strong>
               <span class="channel-tile-meta" data-i18n="chanWallapopMeta">4,9★ · 100+ Scambi</span>
             </a>
             <a href="https://www.instagram.com/retroavia_/" target="_blank" rel="noopener noreferrer" class="channel-tile channel-tile--ig" data-track-label="channels-bar-instagram">
-              <span class="channel-tile-kicker" data-i18n="chanIgKicker">Instagram · DM</span>
+              <span class="channel-tile-top">
+                <span class="channel-tile-icon" aria-hidden="true">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+                </span>
+                <span class="channel-tile-kicker" data-i18n="chanIgKicker">Instagram · DM</span>
+                <svg class="channel-tile-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+              </span>
               <strong class="channel-tile-title">@retroavia_</strong>
               <span class="channel-tile-meta" data-i18n="chanIgMeta">Reel, WIP &amp; Consigli</span>
             </a>
             <a href="https://ko-fi.com/retroavia" target="_blank" rel="noopener noreferrer" class="channel-tile channel-tile--kofi" data-track-label="channels-bar-kofi">
-              <span class="channel-tile-kicker" data-i18n="chanKofiKicker">Ko-fi · Volontario</span>
+              <span class="channel-tile-top">
+                <span class="channel-tile-icon" aria-hidden="true">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v2"/><path d="M14 2v2"/><path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1"/><path d="M6 2v2"/></svg>
+                </span>
+                <span class="channel-tile-kicker" data-i18n="chanKofiKicker">Ko-fi · Volontario</span>
+                <svg class="channel-tile-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+              </span>
               <strong class="channel-tile-title" data-i18n="chanKofiTitle">Offri un caffè</strong>
               <span class="channel-tile-meta" data-i18n="chanKofiMeta">Sostieni il Sandbox gratis</span>
             </a>
@@ -724,7 +789,7 @@
       </section>
 
       <!-- 4b. Interactive Engagement Hub: Custom Finder Quiz + Community Theme Poll -->
-      <section class="section" id="lab-hub">
+      <section class="section" id="lab-hub" tabindex="-1">
         <div class="container">
           <div class="section-head reveal">
             <div class="hub-eyebrow-row">
@@ -851,7 +916,12 @@
 
             <!-- Phase 1: Submissions Form -->
             <div id="contestSubmissionsView">
-              <button type="button" class="btn btn-secondary btn-sm contest-toggle-btn" id="contestToggleBtn" aria-expanded="false" aria-controls="contestCollapsible">
+              <div class="contest-steps-mini" aria-label="Come funziona la Sfida">
+                <span class="contest-step-pill" data-i18n="contestStep1">1. Carica Concept</span>
+                <span class="contest-step-pill" data-i18n="contestStep2">2. Duelli Live</span>
+                <span class="contest-step-pill" data-i18n="contestStep3">3. Prototipo + Reel</span>
+              </div>
+              <button type="button" class="btn btn-primary btn-sm contest-toggle-btn" id="contestToggleBtn" aria-expanded="false" aria-controls="contestCollapsible">
                 <span>Partecipa alla Sfida (Apri modulo)</span>
                 <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
               </button>
@@ -879,7 +949,10 @@
                   </div>
 
                   <label class="contest-field">
-                    <span data-i18n="contestLblIdea">Descrivi la tua idea o grafica *</span>
+                    <span class="contest-field-head">
+                      <span data-i18n="contestLblIdea">Descrivi la tua idea o grafica *</span>
+                      <span class="contest-char-count" id="contestIdeaCount">0 / 1500</span>
+                    </span>
                     <textarea id="contestIdea" class="contest-textarea" rows="3" required maxlength="1500" placeholder="Colori, modello Casio o console consigliato, dettagli del quadrante/scocca o mood del Reel..."></textarea>
                   </label>
 
@@ -1078,7 +1151,7 @@
       </section>
 
       <!-- 5. Integrated Real Gallery + Filter + Random + Lightbox -->
-      <section class="section" id="gallery">
+      <section class="section" id="gallery" tabindex="-1">
         <div class="container">
           <div class="gallery-toolbar reveal">
             <div class="section-head">
@@ -1105,6 +1178,7 @@
 
           <div class="gallery-grid is-collapsed-mobile" id="galleryGrid" data-active-filter="all">
             <button type="button" class="gallery-card reveal" data-tilt data-category="casio" data-lightbox-index="0">
+              <span class="gallery-cat-badge" aria-hidden="true">Casio</span>
               <img src="./assets/gallery/casio-f91w-spiderman-watch.webp" alt="Casio A158W personalizzato con display a tema Spider-Man" width="400" height="500" loading="lazy" decoding="async" />
               <span class="gallery-expand glass-surface" aria-hidden="true">
                 <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m15 3 6 6" /><path d="M10 14 21 3" /><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg>
@@ -1113,6 +1187,7 @@
             </button>
 
             <button type="button" class="gallery-card reveal" data-tilt data-category="3d" data-lightbox-index="1">
+              <span class="gallery-cat-badge" aria-hidden="true">3D</span>
               <img src="./assets/gallery/box-3d-spiderman.webp" alt="Box 3D personalizzato Casio x Spider-Man" width="400" height="500" loading="lazy" decoding="async" />
               <span class="gallery-expand glass-surface" aria-hidden="true">
                 <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m15 3 6 6" /><path d="M10 14 21 3" /><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg>
@@ -1121,6 +1196,7 @@
             </button>
 
             <button type="button" class="gallery-card reveal" data-tilt data-category="gameboy" data-lightbox-index="2">
+              <span class="gallery-cat-badge" aria-hidden="true">Game Boy</span>
               <img src="./assets/gallery/gba-sp-gameboy-boot.webp" alt="Game Boy Advance SP con scocca viola trasparente" width="400" height="500" loading="lazy" decoding="async" />
               <span class="gallery-expand glass-surface" aria-hidden="true">
                 <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m15 3 6 6" /><path d="M10 14 21 3" /><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg>
@@ -1129,6 +1205,7 @@
             </button>
 
             <button type="button" class="gallery-card reveal" data-tilt data-category="gameboy" data-lightbox-index="3">
+              <span class="gallery-cat-badge" aria-hidden="true">Game Boy</span>
               <img src="./assets/gallery/gba-advance-dragonite.webp" alt="Game Boy personalizzato con grafica Dragonite Pokémon" width="400" height="500" loading="lazy" decoding="async" />
               <span class="gallery-expand glass-surface" aria-hidden="true">
                 <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m15 3 6 6" /><path d="M10 14 21 3" /><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg>
@@ -1137,6 +1214,7 @@
             </button>
 
             <button type="button" class="gallery-card reveal" data-tilt data-category="3d" data-lightbox-index="4">
+              <span class="gallery-cat-badge" aria-hidden="true">3D</span>
               <img src="./assets/gallery/pokemon-3d-cases-trio.webp" alt="Tre custodie stampate in 3D con incisioni Pokémon" width="400" height="500" loading="lazy" decoding="async" />
               <span class="gallery-expand glass-surface" aria-hidden="true">
                 <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m15 3 6 6" /><path d="M10 14 21 3" /><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg>
@@ -1145,6 +1223,7 @@
             </button>
 
             <button type="button" class="gallery-card reveal" data-tilt data-category="casio" data-lightbox-index="5">
+              <span class="gallery-cat-badge" aria-hidden="true">Casio</span>
               <img src="./assets/gallery/casio-zelda.webp" alt="Casio F-91W personalizzato a tema The Legend of Zelda" width="400" height="500" loading="lazy" />
               <span class="gallery-expand glass-surface" aria-hidden="true">
                 <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m15 3 6 6" /><path d="M10 14 21 3" /><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg>
@@ -1153,6 +1232,7 @@
             </button>
 
             <button type="button" class="gallery-card reveal" data-tilt data-category="casio" data-lightbox-index="6">
+              <span class="gallery-cat-badge" aria-hidden="true">Casio</span>
               <img src="./assets/gallery/casio-blastoise.webp" alt="Casio F-91W personalizzato a tema Pokémon Blastoise" width="400" height="500" loading="lazy" />
               <span class="gallery-expand glass-surface" aria-hidden="true">
                 <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m15 3 6 6" /><path d="M10 14 21 3" /><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg>
@@ -1161,6 +1241,7 @@
             </button>
 
             <button type="button" class="gallery-card reveal" data-tilt data-category="gameboy" data-lightbox-index="7">
+              <span class="gallery-cat-badge" aria-hidden="true">Game Boy</span>
               <img src="./assets/gallery/gba-sp-mega-charizard-x.webp" alt="Game Boy Advance SP IPS custom Mega Charizard X" width="400" height="500" loading="lazy" />
               <span class="gallery-expand glass-surface" aria-hidden="true">
                 <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m15 3 6 6" /><path d="M10 14 21 3" /><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg>
@@ -1169,6 +1250,7 @@
             </button>
 
             <button type="button" class="gallery-card reveal" data-tilt data-category="gameboy" data-lightbox-index="8">
+              <span class="gallery-cat-badge" aria-hidden="true">Game Boy</span>
               <img src="./assets/gallery/gba-sp-gengar.webp" alt="Game Boy Advance SP personalizzato a tema Gengar" width="400" height="500" loading="lazy" />
               <span class="gallery-expand glass-surface" aria-hidden="true">
                 <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m15 3 6 6" /><path d="M10 14 21 3" /><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg>
@@ -1177,6 +1259,7 @@
             </button>
 
             <button type="button" class="gallery-card reveal" data-tilt data-category="gameboy" data-lightbox-index="9">
+              <span class="gallery-cat-badge" aria-hidden="true">Game Boy</span>
               <img src="./assets/gallery/gbc-charizard.webp" alt="Game Boy Color custom a tema Charizard" width="400" height="500" loading="lazy" />
               <span class="gallery-expand glass-surface" aria-hidden="true">
                 <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m15 3 6 6" /><path d="M10 14 21 3" /><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg>
@@ -1185,6 +1268,7 @@
             </button>
 
             <button type="button" class="gallery-card reveal" data-tilt data-category="gameboy" data-lightbox-index="10">
+              <span class="gallery-cat-badge" aria-hidden="true">Game Boy</span>
               <img src="./assets/gallery/dsi-spiderman.webp" alt="Nintendo DSi custom a tema Spider-Man" width="400" height="500" loading="lazy" />
               <span class="gallery-expand glass-surface" aria-hidden="true">
                 <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m15 3 6 6" /><path d="M10 14 21 3" /><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg>
@@ -1193,6 +1277,7 @@
             </button>
 
             <button type="button" class="gallery-card reveal" data-tilt data-category="3d" data-lightbox-index="11">
+              <span class="gallery-cat-badge" aria-hidden="true">3D</span>
               <img src="./assets/gallery/custodia-3d-umbreon.webp" alt="Custodia protettiva stampata in 3D Umbreon VMAX per GBA SP" width="400" height="500" loading="lazy" />
               <span class="gallery-expand glass-surface" aria-hidden="true">
                 <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m15 3 6 6" /><path d="M10 14 21 3" /><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg>
@@ -1308,8 +1393,8 @@
         </div>
       </section>
 
-      <!-- 7. Accessible FAQ Accordion (Honest Hobbyist Clarity) -->
-      <section class="section" id="faq">
+      <!-- 7. Accessible Native FAQ Accordion (Honest Hobbyist Clarity) -->
+      <section class="section" id="faq" tabindex="-1">
         <div class="container" style="max-width: 52rem;">
           <div class="section-head reveal">
             <p class="eyebrow" data-i18n="faqEyebrow">Domande frequenti</p>
@@ -1317,71 +1402,61 @@
           </div>
 
           <div class="faq-list">
-            <div class="faq-item is-open">
-              <button type="button" class="faq-trigger" aria-expanded="true" aria-controls="faq-p1">
+            <details class="faq-item" open>
+              <summary class="faq-trigger">
                 <span data-i18n="faqQ1">RetroAvia è un negozio online o un progetto personale?</span>
                 <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-              </button>
-              <div class="faq-panel" id="faq-p1">
-                <div class="faq-panel-inner">
-                  <p data-i18n="faqA1">RetroAvia è il mio portfolio hobbistico e creativo dedicato a Casio custom, Game Boy e stampa 3D: non c’è alcun carrello né checkout sul sito, e alcuni pezzi della mia raccolta appaiono solo occasionalmente come scambi o cessioni tra privati.</p>
-                </div>
+              </summary>
+              <div class="faq-panel-inner">
+                <p data-i18n="faqA1">RetroAvia è il mio portfolio hobbistico e creativo dedicato a Casio custom, Game Boy e stampa 3D: non c’è alcun carrello né checkout sul sito, e alcuni pezzi della mia raccolta appaiono solo occasionalmente come scambi o cessioni tra privati.</p>
               </div>
-            </div>
+            </details>
 
-            <div class="faq-item">
-              <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-p2">
+            <details class="faq-item">
+              <summary class="faq-trigger">
                 <span data-i18n="faqQ2">Quanto tempo richiede una creazione nel tempo libero?</span>
                 <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-              </button>
-              <div class="faq-panel" id="faq-p2">
-                <div class="faq-panel-inner">
-                  <p data-i18n="faqA2">Essendo una passione coltivata al di fuori degli impegni quotidiani, servono indicativamente circa 1 settimana per un quadrante Casio e 4–5 settimane per un restauro completo Game Boy.</p>
-                </div>
+              </summary>
+              <div class="faq-panel-inner">
+                <p data-i18n="faqA2">Essendo una passione coltivata al di fuori degli impegni quotidiani, servono indicativamente circa 1 settimana per un quadrante Casio e 4–5 settimane per un restauro completo Game Boy.</p>
               </div>
-            </div>
+            </details>
 
-            <div class="faq-item">
-              <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-p3">
+            <details class="faq-item">
+              <summary class="faq-trigger">
                 <span data-i18n="faqQ3">Il Sandbox 2D online ha qualche costo o vincolo?</span>
                 <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-              </button>
-              <div class="faq-panel" id="faq-p3">
-                <div class="faq-panel-inner">
-                  <p data-i18n="faqA3">Assolutamente no: è uno strumento interattivo completamente gratuito e accessibile a tutti, senza carrello né pagamenti online. Le immagini restano nel tuo browser e i riepiloghi tecnici hanno solo scopo hobbistico e dimostrativo.</p>
-                </div>
+              </summary>
+              <div class="faq-panel-inner">
+                <p data-i18n="faqA3">Assolutamente no: è uno strumento interattivo completamente gratuito e accessibile a tutti, senza carrello né pagamenti online. Le immagini restano nel tuo browser e i riepiloghi tecnici hanno solo scopo hobbistico e dimostrativo.</p>
               </div>
-            </div>
+            </details>
 
-            <div class="faq-item">
-              <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-p4">
+            <details class="faq-item">
+              <summary class="faq-trigger">
                 <span data-i18n="faqQ4">Posso restaurare o personalizzare un mio Game Boy?</span>
                 <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-              </button>
-              <div class="faq-panel" id="faq-p4">
-                <div class="faq-panel-inner">
-                  <p data-i18n="faqA4">Sì! Nel Sandbox 2D puoi simulare una personalizzazione anche partendo da una console che possiedi già. Scrivimi in DM su Instagram per scambiare idee e dettagli tecnici tra appassionati.</p>
-                </div>
+              </summary>
+              <div class="faq-panel-inner">
+                <p data-i18n="faqA4">Sì! Nel Sandbox 2D puoi simulare una personalizzazione anche partendo da una console che possiedi già. Scrivimi in DM su Instagram per scambiare idee e dettagli tecnici tra appassionati.</p>
               </div>
-            </div>
+            </details>
 
-            <div class="faq-item">
-              <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-p5">
+            <details class="faq-item">
+              <summary class="faq-trigger">
                 <span data-i18n="faqQ5">Realizzi anche oggetti 3D o temi su ispirazione della community?</span>
                 <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-              </button>
-              <div class="faq-panel" id="faq-p5">
-                <div class="faq-panel-inner">
-                  <p data-i18n="faqA5">Volentieri: se hai in mente una stampa 3D creativa, una custodia o un tema particolare per un Casio o una console retro, raccontami l’idea su Instagram @retroavia_ o via email.</p>
-                </div>
+              </summary>
+              <div class="faq-panel-inner">
+                <p data-i18n="faqA5">Volentieri: se hai in mente una stampa 3D creativa, una custodia o un tema particolare per un Casio o una console retro, raccontami l’idea su Instagram @retroavia_ o via email.</p>
               </div>
-            </div>
+            </details>
           </div>
         </div>
       </section>
 
       <!-- 8. Contact Studio Card -->
-      <section class="section" id="contact">
+      <section class="section" id="contact" tabindex="-1">
         <div class="container" style="max-width: 54rem;">
           <div class="contact-card reveal">
             <p class="eyebrow" data-i18n="contactEyebrow">Parliamone tra appassionati</p>
@@ -1490,10 +1565,10 @@
       </div>
     </footer>
 
-    <!-- Lightbox Dialog -->
-    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle" hidden>
+    <!-- Native Lightbox Dialog -->
+    <dialog class="lightbox" id="lightbox" closedby="any" aria-labelledby="lightboxTitle">
       <div class="lightbox-dialog" id="lightboxDialog">
-        <div class="lightbox-media">
+        <div class="lightbox-media" id="lightboxMedia">
           <img id="lightboxImg" src="" alt="" />
           <button type="button" class="lightbox-ctrl lightbox-close glass-surface" id="lightboxClose" aria-label="Chiudi">
             <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
@@ -1507,7 +1582,11 @@
         </div>
         <div class="lightbox-footer">
           <div>
-            <p class="lightbox-counter" id="lightboxCounter">1 / 12</p>
+            <div class="lightbox-meta-row">
+              <p class="lightbox-counter" id="lightboxCounter">1 / 12</p>
+              <span class="lightbox-badge" id="lightboxBadge" hidden></span>
+              <span class="lightbox-kbd-hint" aria-hidden="true">← → · ESC</span>
+            </div>
             <p class="lightbox-title" id="lightboxTitle"></p>
           </div>
           <div class="lightbox-footer-actions">
@@ -1518,16 +1597,16 @@
               <span>Instagram</span>
             </a>
             <a href="https://configuratore-five.vercel.app" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" id="lightboxCta">
-              <span data-i18n="lightboxCta">Prova nel Sandbox 2D</span>
+              <span id="lightboxCtaLabel" data-i18n="lightboxCta">Prova nel Sandbox 2D</span>
               <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
             </a>
           </div>
         </div>
       </div>
-    </div>
+    </dialog>
 
-    <!-- Konami Secret Modal -->
-    <div class="konami-modal" id="konamiModal" role="dialog" aria-modal="true" aria-labelledby="konamiTitle" hidden>
+    <!-- Native Konami Secret Dialog -->
+    <dialog class="konami-modal" id="konamiModal" closedby="any" aria-labelledby="konamiTitle">
       <div class="konami-card">
         <p class="eyebrow" data-i18n="konamiEyebrow">Easter Egg Sbloccato</p>
         <h3 id="konamiTitle" style="margin-top: 0.4rem; font-size: 1.35rem; font-weight: 800;" data-i18n="konamiTitle">Club Segreto Aviatore!</h3>
@@ -1541,10 +1620,10 @@
           <button type="button" class="btn btn-secondary btn-sm" id="closeKonamiBtn" data-i18n="closeLabel">Chiudi</button>
         </div>
       </div>
-    </div>
+    </dialog>
 
-    <!-- Command Palette (Ctrl+K / Cmd+K) -->
-    <div class="cmd-palette" id="cmdPalette" role="dialog" aria-modal="true" aria-labelledby="cmdTitle" hidden>
+    <!-- Native Command Palette (Ctrl+K / Cmd+K) -->
+    <dialog class="cmd-palette" id="cmdPalette" closedby="any" aria-labelledby="cmdTitle">
       <div class="cmd-dialog glass-surface">
         <div class="cmd-head">
           <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1552,46 +1631,17 @@
             <path d="m21 21-4.3-4.3" />
           </svg>
           <span id="cmdTitle" class="sr-only">Ricerca rapida RetroAvia</span>
-          <input type="search" id="cmdInput" class="cmd-input" placeholder="Cerca creazioni, Casio, Game Boy, Sandbox, Galleria..." autocomplete="off" />
+          <input type="search" id="cmdInput" class="cmd-input" autofocus placeholder="Cerca creazioni, Casio, Game Boy, Sandbox, Galleria..." autocomplete="off" />
           <button type="button" class="cmd-close" id="cmdCloseBtn" aria-label="Chiudi">ESC</button>
         </div>
         <div class="cmd-list" id="cmdList" role="listbox"></div>
-      </div>
-    </div>
-
-    <!-- Collector Discovery Passport -->
-    <div class="passport-widget" id="passportWidget">
-      <div class="passport-drawer glass-surface" id="passportDrawer" hidden>
-        <div class="passport-drawer-head">
-          <div>
-            <p class="eyebrow" data-i18n="passEyebrow">Passaporto Collezionista</p>
-            <h3 class="passport-drawer-title" data-i18n="passTitle">Esplora il banco da lavoro</h3>
-          </div>
-          <button type="button" class="passport-close" id="passportCloseBtn" aria-label="Chiudi">
-            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
-          </button>
-        </div>
-        <ul class="passport-list" id="passportList">
-          <li data-pass-key="gallery"><span class="pass-check" aria-hidden="true"></span><span data-i18n="passTaskGallery">Esplora i dettagli di una creazione</span></li>
-          <li data-pass-key="filter"><span class="pass-check" aria-hidden="true"></span><span data-i18n="passTaskFilter">Filtra l’archivio per categoria</span></li>
-          <li data-pass-key="random"><span class="pass-check" aria-hidden="true"></span><span data-i18n="passTaskRandom">Apri una creazione a sorpresa</span></li>
-          <li data-pass-key="cmd"><span class="pass-check" aria-hidden="true"></span><span data-i18n="passTaskCmd">Apri il navigatore rapido ⌘K</span></li>
-          <li data-pass-key="hub"><span class="pass-check" aria-hidden="true"></span><span data-i18n="passTaskHub">Usa il Quiz o vota il prossimo tema</span></li>
-        </ul>
-        <div class="passport-reward" id="passportReward" hidden>
-          <span class="passport-reward-label" data-i18n="passUnlocked">Badge Sbloccato (5/5):</span>
-          <div class="passport-reward-row">
-            <code>AVIATORE-PRO</code>
-            <button type="button" class="btn btn-primary btn-sm" id="copyPassportCodeBtn" data-i18n="konamiCopy">Copia badge</button>
-          </div>
+        <div class="cmd-footer" aria-hidden="true">
+          <span><kbd>↑↓</kbd> <span data-i18n="cmdHintNav">Naviga</span></span>
+          <span><kbd>↵</kbd> <span data-i18n="cmdHintOpen">Apri</span></span>
+          <span><kbd>ESC</kbd> <span data-i18n="cmdHintClose">Chiudi</span></span>
         </div>
       </div>
-      <button type="button" class="passport-pill glass-surface" id="passportPill" aria-expanded="false">
-        <span class="passport-dot" aria-hidden="true"></span>
-        <span data-i18n="passPillLabel">Scoperte</span>
-        <strong id="passportCount">0/5</strong>
-      </button>
-    </div>
+    </dialog>
 
     <canvas class="confetti-canvas" id="confettiCanvas" width="1280" height="720" aria-hidden="true"></canvas>
 
@@ -1605,17 +1655,17 @@
           </div>
 
           <div class="studio-tabs" role="tablist" aria-label="Cambia area Studio">
-            <button type="button" class="studio-tab" data-studio-target="https://configuratore-five.vercel.app/">Home Lab</button>
-            <button type="button" class="studio-tab" data-studio-target="https://configuratore-five.vercel.app/orologi/casio-f91w">Casio F-91W</button>
-            <button type="button" class="studio-tab" data-studio-target="https://configuratore-five.vercel.app/orologi/casio-f91wb-1a">Casio Matte</button>
-            <button type="button" class="studio-tab" data-studio-target="https://configuratore-five.vercel.app/orologi/casio-f91ws-7">Casio Crystal</button>
-            <button type="button" class="studio-tab" data-studio-target="https://configuratore-five.vercel.app/orologi/casio-a158w">Casio A158W</button>
-            <button type="button" class="studio-tab" data-studio-target="https://configuratore-five.vercel.app/console/gba-sp">GBA SP</button>
-            <button type="button" class="studio-tab" data-studio-target="https://configuratore-five.vercel.app/console/gb-pocket">GB Pocket</button>
-            <button type="button" class="studio-tab" data-studio-target="https://configuratore-five.vercel.app/console/gba-advance">GBA</button>
-            <button type="button" class="studio-tab" data-studio-target="https://configuratore-five.vercel.app/console/gba-color">GBC</button>
-            <button type="button" class="studio-tab" data-studio-target="https://configuratore-five.vercel.app/custodie-3d/case-gba-sp">Custodie 3D</button>
-            <button type="button" class="studio-tab" data-studio-target="https://retroavia.github.io/Galleria/">Galleria (76)</button>
+            <button type="button" class="studio-tab" role="tab" aria-selected="false" data-studio-target="https://configuratore-five.vercel.app/">Home Lab</button>
+            <button type="button" class="studio-tab" role="tab" aria-selected="false" data-studio-target="https://configuratore-five.vercel.app/orologi/casio-f91w">Casio F-91W</button>
+            <button type="button" class="studio-tab" role="tab" aria-selected="false" data-studio-target="https://configuratore-five.vercel.app/orologi/casio-f91wb-1a">Casio Matte</button>
+            <button type="button" class="studio-tab" role="tab" aria-selected="false" data-studio-target="https://configuratore-five.vercel.app/orologi/casio-f91ws-7">Casio Crystal</button>
+            <button type="button" class="studio-tab" role="tab" aria-selected="false" data-studio-target="https://configuratore-five.vercel.app/orologi/casio-a158w">Casio A158W</button>
+            <button type="button" class="studio-tab" role="tab" aria-selected="false" data-studio-target="https://configuratore-five.vercel.app/console/gba-sp">GBA SP</button>
+            <button type="button" class="studio-tab" role="tab" aria-selected="false" data-studio-target="https://configuratore-five.vercel.app/console/gb-pocket">GB Pocket</button>
+            <button type="button" class="studio-tab" role="tab" aria-selected="false" data-studio-target="https://configuratore-five.vercel.app/console/gba-advance">GBA</button>
+            <button type="button" class="studio-tab" role="tab" aria-selected="false" data-studio-target="https://configuratore-five.vercel.app/console/gba-color">GBC</button>
+            <button type="button" class="studio-tab" role="tab" aria-selected="false" data-studio-target="https://configuratore-five.vercel.app/custodie-3d/case-gba-sp" data-i18n="studioTabCases">Custodie 3D</button>
+            <button type="button" class="studio-tab" role="tab" aria-selected="false" data-studio-target="https://retroavia.github.io/Galleria/" data-i18n="studioTabGallery">Galleria (76)</button>
           </div>
 
           <div class="studio-actions">
@@ -1634,6 +1684,7 @@
           <div class="studio-loader" id="studioLoader">
             <div class="studio-spinner" aria-hidden="true"></div>
             <span data-i18n="studioLoading">Caricamento RetroAvia Studio…</span>
+            <a id="studioLoaderExt" href="https://configuratore-five.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm" hidden data-i18n="studioOpenExternalHint">Apri in una nuova scheda</a>
           </div>
           <iframe id="studioFrame" class="studio-frame" title="RetroAvia Studio Workspace" allow="clipboard-write" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-downloads"></iframe>
         </div>
@@ -1677,6 +1728,6 @@
 
     <script src="./analytics.js?v=2" defer></script>
     <script src="./story-card.js?v=15" defer></script>
-    <script src="./app.js?v=20" defer></script>
+    <script src="./app.js?v=21" defer></script>
   </body>
 </html>

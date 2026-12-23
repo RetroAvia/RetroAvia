@@ -380,7 +380,7 @@
   function renderOptions(options, counts, totalVotes) {
     const box = document.getElementById('optionsContainer');
     if (!box) return;
-    box.innerHTML = '';
+    box.replaceChildren();
     options.forEach((opt) => {
       const votes = Number((counts && counts[opt.id]) || 0);
       box.appendChild(createOptionRow(opt, votes, totalVotes));
@@ -418,8 +418,8 @@
       const approved = allEntries.filter((e) => e.is_approved !== false);
       const approvedMap = new Map(approved.map((e) => [e.id, e]));
 
-      const defaultSortedIds = [...approved]
-        .sort((a, b) => {
+      const defaultSortedIds = approved
+        .toSorted((a, b) => {
           const diff = Number(b.jury_score ?? 7) - Number(a.jury_score ?? 7);
           if (Math.abs(diff) > 0.001) return diff;
           return new Date(a.created_at).getTime() - new Date(b.created_at).getTime();
@@ -827,7 +827,7 @@
       }</p>`;
       return;
     }
-    list.innerHTML = '';
+    list.replaceChildren();
     visible.forEach((item) => {
       const card = document.createElement('div');
       card.className = 'admin-entry-card';
@@ -950,7 +950,7 @@
         '<p style="color:var(--ink-muted); font-size:0.88rem;">Nessun campione archiviato finora. Si popolerà automaticamente al termine del primo torneo.</p>';
       return;
     }
-    box.innerHTML = '';
+    box.replaceChildren();
     list.forEach((h) => {
       const card = document.createElement('div');
       card.className = 'admin-entry-card';
@@ -1095,7 +1095,7 @@
   function renderReelsAdmin(reels) {
     const list = document.getElementById('reelsAdminList');
     if (!list) return;
-    list.innerHTML = '';
+    list.replaceChildren();
     (reels || []).forEach((r) => list.appendChild(createReelRow(r)));
   }
 
@@ -1745,7 +1745,7 @@
     if (errCard && errList) {
       if (!errGroups.length) {
         errCard.hidden = true;
-        errList.innerHTML = '';
+        errList.replaceChildren();
       } else {
         errCard.hidden = false;
         const totErr = errGroups.reduce((a, x) => a + Number(x.c || 0), 0);
@@ -1882,8 +1882,8 @@
       if (!clean.length) return '- Nessun dato';
       return clean.map((x) => `- ${mapFn(x.k)}: ${x.c} (${x.s} sessioni)`).join('\n');
     };
-    const topHours = [...(d.hours || [])]
-      .sort((a, b) => (b.pv || 0) - (a.pv || 0))
+    const topHours = (d.hours || [])
+      .toSorted((a, b) => (b.pv || 0) - (a.pv || 0))
       .slice(0, 4)
       .filter((x) => (x.pv || 0) > 0)
       .map((x) => `${String(x.h).padStart(2, '0')}:00 (${x.pv} viste)`)

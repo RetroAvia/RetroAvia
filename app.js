@@ -189,17 +189,6 @@
       chanKofiKicker: 'Ko-fi · Volontario',
       chanKofiTitle: 'Offri un caffè',
       chanKofiMeta: 'Sostieni il Sandbox gratis',
-      wbEyebrow: 'Esperienza Interattiva',
-      wbTitle: 'Esplora i dettagli in 3D',
-      wbSubtitle:
-        'Trascina la vetrina 3D per inclinare il pezzo sotto la luce del laboratorio, oppure scorri il cursore per confrontare base stock e risultato mod.',
-      wbHoloKicker: 'Vetrina 3D · Trascina per ruotare',
-      wbOrbit: 'Auto-Orbita',
-      wbCompareKicker: 'Prima / Dopo · Trascina lo slider',
-      wbStock: 'Base Stock',
-      wbModded: 'Mod RetroAvia',
-      wbCompareDesc:
-        'Dal modello classico di fabbrica a un pezzo unico curato su misura nei colori, nel quadrante e nei materiali.',
       ecoEyebrow: 'Sandbox, Gioco & Archivi',
       ecoTitle: 'Tutto l’ecosistema RetroAvia, collegato',
       ecoSubtitle:
@@ -352,6 +341,15 @@
       contestSentToast: 'Proposta inviata alla Sfida Creativa! In bocca al lupo!',
       contestToggleOpen: 'Partecipa alla Sfida (Apri modulo)',
       contestToggleClose: 'Nascondi modulo',
+      contestStep1: '1. Carica Concept',
+      contestStep2: '2. Duelli Live',
+      contestStep3: '3. Prototipo + Reel',
+      contestDeadlineDefault: 'Edizione aperta · Chiusura decisa dal laboratorio',
+      phNick: 'Es. Marco / PixelCollector',
+      phIg: '@tuoprofilo',
+      phTheme: 'Es. Casio F-91WS Cyber Gundam / Shell Gengar 3D',
+      phEmail: 'nome@email.it',
+      phIdea: 'Colori, modello Casio o console consigliato, dettagli del quadrante/scocca o mood del Reel...',
       tourneyLivePill: 'TORNEO LIVE',
       tourneyShareCta: 'Condividi Torneo',
       tourneyShareToast: 'Link al torneo copiato negli appunti!',
@@ -404,10 +402,24 @@
       passPillLabel: 'Scoperte',
       passBadgeCopied: 'Badge AVIATORE-PRO copiato!',
       cmdPlaceholder: 'Cerca creazioni, Casio, Game Boy, Sandbox, Galleria...',
+      cmdEmpty: 'Nessun risultato trovato. Prova con Casio, Game Boy o 3D.',
+      cmdHintNav: 'Naviga',
+      cmdHintOpen: 'Apri',
+      cmdHintClose: 'Chiudi',
       studioClose: 'Chiudi',
       studioOpenFull: 'Apri intero',
       studioLoading: 'Caricamento RetroAvia Studio…',
+      studioOpenExternalHint: 'Apri in una nuova scheda',
+      studioTabCases: 'Custodie 3D',
+      studioTabGallery: 'Galleria (76)',
       lightboxCta: 'Prova nel Sandbox 2D',
+      lightboxGalleryCta: 'Esplora in Galleria',
+      ariaCmdOpen: 'Cerca o apri comandi',
+      ariaLangToggle: 'Cambia lingua',
+      ariaMenuOpen: 'Apri menu',
+      ariaScrollTop: 'Torna in cima',
+      ariaPrev: 'Precedente',
+      ariaNext: 'Successivo',
       konamiEyebrow: 'Easter Egg Sbloccato',
       konamiTitle: 'Club Segreto Aviatore!',
       konamiDesc: 'Hai sbloccato il badge collezionista della community RetroAvia. Menziona questo codice segreto quando ci scrivi su Instagram:',
@@ -483,17 +495,6 @@
       chanKofiKicker: 'Ko-fi · Voluntary',
       chanKofiTitle: 'Buy a coffee',
       chanKofiMeta: 'Support free Sandbox',
-      wbEyebrow: 'Interactive Experience',
-      wbTitle: 'Inspect details in 3D',
-      wbSubtitle:
-        'Drag the 3D showcase to tilt each collector piece under studio light, or slide the bar to compare a factory stock unit against a RetroAvia mod.',
-      wbHoloKicker: '3D Showcase · Drag to tilt',
-      wbOrbit: 'Auto-Orbit',
-      wbCompareKicker: 'Before / After · Drag slider',
-      wbStock: 'Stock Base',
-      wbModded: 'RetroAvia Mod',
-      wbCompareDesc:
-        'From a classic factory unit to a bespoke collector piece dialed in across colors, dial insert, and hardware.',
       ecoEyebrow: 'Sandbox, Game & Archives',
       ecoTitle: 'The RetroAvia ecosystem, connected',
       ecoSubtitle:
@@ -636,7 +637,7 @@
         'I confirm I am 18+ (or have parental consent), own the rights to the uploaded artwork (granting free non-exclusive use for the tournament/@retroavia_), and accept the',
       contestLinkRules: 'Challenge Rules (Art. 6 D.P.R. 430/2001)',
       contestRuleTail: '.',
-      contestPrivacyLead: 'I have read the',
+      contestPrivacyLead: 'I have read the ',
       contestLinkPrivacy: 'Privacy & GDPR Notice',
       contestPrivacyTail: ' and consent to processing my entry and optional private email.',
       contestPrivacyHint:
@@ -646,6 +647,15 @@
       contestSentToast: 'Idea submitted to the Creative Challenge!',
       contestToggleOpen: 'Join the Challenge (Open form)',
       contestToggleClose: 'Hide form',
+      contestStep1: '1. Upload Concept',
+      contestStep2: '2. Live Bracket',
+      contestStep3: '3. Bench Build + Reel',
+      contestDeadlineDefault: 'Open edition · Closing date set by the lab',
+      phNick: 'e.g. Mark / PixelCollector',
+      phIg: '@yourhandle',
+      phTheme: 'e.g. Casio F-91WS Cyber Gundam / Gengar 3D Shell',
+      phEmail: 'name@email.com',
+      phIdea: 'Colors, recommended Casio or console model, dial/shell details or Reel mood...',
       tourneyLivePill: 'LIVE BRACKET',
       tourneyShareCta: 'Share Tournament',
       tourneyShareToast: 'Tournament link copied to clipboard!',
@@ -698,10 +708,24 @@
       passPillLabel: 'Discoveries',
       passBadgeCopied: 'Badge AVIATORE-PRO copied!',
       cmdPlaceholder: 'Search builds, Casio, Game Boy, Sandbox, Gallery...',
+      cmdEmpty: 'No matches found. Try Casio, Game Boy, or 3D.',
+      cmdHintNav: 'Navigate',
+      cmdHintOpen: 'Open',
+      cmdHintClose: 'Close',
       studioClose: 'Close',
       studioOpenFull: 'Open full page',
       studioLoading: 'Loading RetroAvia Studio…',
+      studioOpenExternalHint: 'Open in a new tab',
+      studioTabCases: '3D Cases',
+      studioTabGallery: 'Gallery (76)',
       lightboxCta: 'Try in 2D Sandbox',
+      lightboxGalleryCta: 'View in Gallery',
+      ariaCmdOpen: 'Search or open commands',
+      ariaLangToggle: 'Switch language',
+      ariaMenuOpen: 'Open menu',
+      ariaScrollTop: 'Back to top',
+      ariaPrev: 'Previous',
+      ariaNext: 'Next',
       konamiEyebrow: 'Easter Egg Unlocked',
       konamiTitle: 'Secret Aviator Club!',
       konamiDesc: 'You unlocked the RetroAvia community collector badge. Mention this secret code when messaging on Instagram:',
@@ -765,6 +789,32 @@
     });
     const cmdInputEl = document.getElementById('cmdInput');
     if (cmdInputEl && dict.cmdPlaceholder) cmdInputEl.placeholder = dict.cmdPlaceholder;
+    const phMap = {
+      contestNickname: dict.phNick,
+      contestInstagram: dict.phIg,
+      contestThemeTitle: dict.phTheme,
+      contestEmail: dict.phEmail,
+      contestIdea: dict.phIdea,
+    };
+    Object.entries(phMap).forEach(([id, text]) => {
+      const el = document.getElementById(id);
+      if (el && text) el.placeholder = text;
+    });
+    const ariaMap = {
+      cmdOpenBtn: dict.ariaCmdOpen,
+      langToggle: dict.ariaLangToggle,
+      mobileMenuBtn: dict.ariaMenuOpen,
+      scrollTop: dict.ariaScrollTop,
+      lightboxClose: dict.closeLabel,
+      lightboxPrev: dict.ariaPrev,
+      lightboxNext: dict.ariaNext,
+      cmdCloseBtn: dict.closeLabel,
+      passportCloseBtn: dict.closeLabel,
+    };
+    Object.entries(ariaMap).forEach(([id, text]) => {
+      const el = document.getElementById(id);
+      if (el && text) el.setAttribute('aria-label', text);
+    });
     if (typeof renderFinder === 'function') renderFinder();
     if (typeof renderWorkbench === 'function') renderWorkbench();
     if (typeof renderPoll === 'function') renderPoll();
@@ -810,12 +860,11 @@
   let resumeHeroParticles = null;
   function isAnyModalOpen() {
     const so = document.getElementById('studioOverlay');
-    const lb = document.getElementById('lightbox');
-    const cp = document.getElementById('cmdPalette');
     return Boolean(
-      (so && !so.hasAttribute('hidden')) ||
-      (lb && !lb.hasAttribute('hidden')) ||
-      (cp && !cp.hasAttribute('hidden')),
+      lightbox?.open ||
+      cmdPalette?.open ||
+      konamiModal?.open ||
+      (so && !so.hasAttribute('hidden')),
     );
   }
 
@@ -1099,9 +1148,16 @@
       passportPill.setAttribute('aria-expanded', 'false');
     }
   });
-  document.getElementById('passportCloseBtn')?.addEventListener('click', () => {
+  function closePassportDrawer() {
     passportDrawer?.setAttribute('hidden', '');
     passportPill?.setAttribute('aria-expanded', 'false');
+  }
+  document.getElementById('passportCloseBtn')?.addEventListener('click', closePassportDrawer);
+  document.addEventListener('pointerdown', (e) => {
+    if (!passportDrawer || passportDrawer.hasAttribute('hidden')) return;
+    if (passportWidget && !passportWidget.contains(e.target)) {
+      closePassportDrawer();
+    }
   });
   document.getElementById('copyPassportCodeBtn')?.addEventListener('click', async () => {
     if (await copyText('AVIATORE-PRO')) {
@@ -1125,10 +1181,17 @@
         galleryExpandMobileBtn.hidden = filter !== 'all' || expanded;
       }
       document.querySelectorAll('.filter-pill').forEach((b) => b.classList.toggle('is-active', b === btn));
-      document.querySelectorAll('.gallery-card').forEach((card) => {
-        const cat = card.getAttribute('data-category');
-        card.toggleAttribute('hidden', filter !== 'all' && cat !== filter);
-      });
+      const applyFilter = () => {
+        document.querySelectorAll('.gallery-card').forEach((card) => {
+          const cat = card.getAttribute('data-category');
+          card.toggleAttribute('hidden', filter !== 'all' && cat !== filter);
+        });
+      };
+      if (typeof document.startViewTransition === 'function' && !prefersReduced) {
+        document.startViewTransition(applyFilter);
+      } else {
+        applyFilter();
+      }
     });
   });
 
@@ -1145,9 +1208,29 @@
     openLightbox(rand);
   });
 
-  // Lightbox (Gallery + Custom Poll/Tournament Artwork)
+  // Lightbox (Native <dialog> for Gallery + Custom Poll/Tournament Artwork)
   const lightboxPrevBtn = document.getElementById('lightboxPrev');
   const lightboxNextBtn = document.getElementById('lightboxNext');
+  const lightboxBadge = document.getElementById('lightboxBadge');
+  const lightboxCtaLabel = document.getElementById('lightboxCtaLabel');
+  const lightboxMedia = document.getElementById('lightboxMedia');
+
+  // Modern Web Guidance fallback for browsers lacking <dialog closedby="any">
+  if (typeof HTMLDialogElement !== 'undefined' && !('closedBy' in HTMLDialogElement.prototype)) {
+    const isOutsideDialog = (e, dialog) => {
+      const r = dialog.getBoundingClientRect();
+      return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+    };
+    document.querySelectorAll('dialog[closedby="any"]').forEach((dialog) => {
+      let pressedOutside = false;
+      dialog.addEventListener('pointerdown', (e) => {
+        pressedOutside = isOutsideDialog(e, dialog);
+      });
+      dialog.addEventListener('pointerup', (e) => {
+        if (pressedOutside && isOutsideDialog(e, dialog)) dialog.close();
+      });
+    });
+  }
 
   function setLightboxGalleryControls(visible) {
     if (lightboxPrevBtn) lightboxPrevBtn.hidden = !visible;
@@ -1164,6 +1247,18 @@
     lightboxTitle.textContent = currentLang === 'en' ? item.capEn : item.capIt;
     lightboxCounter.textContent = `${index + 1} / ${GALLERY_DATA.length}`;
     lightboxCta.href = item.url;
+    if (lightboxCtaLabel) {
+      lightboxCtaLabel.textContent = item.url.includes('/Galleria')
+        ? I18N[currentLang].lightboxGalleryCta
+        : I18N[currentLang].lightboxCta;
+    }
+    if (lightboxBadge) {
+      const cardEl = document.querySelector(`.gallery-card[data-lightbox-index="${index}"]`);
+      const cat = cardEl?.getAttribute('data-category') || '';
+      const badgeMap = { casio: 'Casio', '3d': '3D', gameboy: 'Game Boy' };
+      lightboxBadge.textContent = badgeMap[cat] || '';
+      lightboxBadge.hidden = !badgeMap[cat];
+    }
   }
 
   function openLightbox(index) {
@@ -1172,7 +1267,7 @@
     activeLightboxIndex = ((index % GALLERY_DATA.length) + GALLERY_DATA.length) % GALLERY_DATA.length;
     track('gallery_open', undefined, { item: (GALLERY_DATA[activeLightboxIndex]?.src || '').split('/').pop() });
     renderLightbox(activeLightboxIndex);
-    lightbox.removeAttribute('hidden');
+    if (!lightbox.open) lightbox.showModal();
   }
 
   function openCustomLightbox({ src, title, badge }) {
@@ -1185,15 +1280,38 @@
     lightboxImg.alt = title || 'RetroAvia Artwork';
     lightboxTitle.textContent = title || '';
     lightboxCounter.textContent = badge || 'HD Preview';
-    lightbox.removeAttribute('hidden');
+    if (lightboxBadge) lightboxBadge.hidden = true;
+    if (!lightbox.open) lightbox.showModal();
   }
 
   function closeLightbox() {
-    if (!lightbox) return;
+    if (lightbox?.open) lightbox.close();
+  }
+
+  lightbox?.addEventListener('close', () => {
     activeLightboxIndex = null;
     setLightboxGalleryControls(true);
-    lightbox.setAttribute('hidden', '');
+    if (lightboxBadge) lightboxBadge.hidden = true;
     resumeHeroParticles?.();
+  });
+
+  // Touch/pointer swipe inside gallery Lightbox
+  if (lightboxMedia) {
+    let swipeStartX = 0;
+    let swipeActive = false;
+    lightboxMedia.addEventListener('pointerdown', (e) => {
+      if (activeLightboxIndex === null || e.target.closest('button')) return;
+      swipeStartX = e.clientX;
+      swipeActive = true;
+    }, { passive: true });
+    lightboxMedia.addEventListener('pointerup', (e) => {
+      if (!swipeActive || activeLightboxIndex === null) return;
+      swipeActive = false;
+      const dx = e.clientX - swipeStartX;
+      if (Math.abs(dx) >= 48) {
+        openLightbox(activeLightboxIndex + (dx < 0 ? 1 : -1));
+      }
+    }, { passive: true });
   }
 
   document.querySelectorAll('[data-lightbox-index]').forEach((el) => {
@@ -1209,24 +1327,6 @@
   document.getElementById('lightboxNext')?.addEventListener('click', () => {
     if (activeLightboxIndex !== null) openLightbox(activeLightboxIndex + 1);
   });
-  lightbox?.addEventListener('click', (e) => {
-    if (e.target === lightbox) closeLightbox();
-  });
-
-  // FAQ accordion
-  document.querySelectorAll('.faq-trigger').forEach((trigger) => {
-    trigger.addEventListener('click', () => {
-      const item = trigger.closest('.faq-item');
-      if (!item) return;
-      const willOpen = !item.classList.contains('is-open');
-      document.querySelectorAll('.faq-item').forEach((other) => {
-        other.classList.remove('is-open');
-        other.querySelector('.faq-trigger')?.setAttribute('aria-expanded', 'false');
-      });
-      item.classList.toggle('is-open', willOpen);
-      trigger.setAttribute('aria-expanded', String(willOpen));
-    });
-  });
 
   // Copy email
   document.getElementById('copyEmailBtn')?.addEventListener('click', async () => {
@@ -1236,7 +1336,8 @@
     }
   });
 
-  // Passive scroll listener: progress bar + header + circular scroll-to-top ring
+  // Passive scroll listener: GPU fallback progress bar + header + circular scroll-to-top ring
+  const supportsNativeScrollProgress = Boolean(window.CSS?.supports?.('animation-timeline: scroll()'));
   const scrollRingCircle = document.getElementById('scrollRingCircle');
   const scrollRingCircumference = 119.38;
   let scrollTicking = false;
@@ -1252,10 +1353,11 @@
   function updateScrollState() {
     const y = window.scrollY;
     const pct = Math.min(1, Math.max(0, y / cachedMaxScroll));
-    if (scrollProgress) scrollProgress.style.width = `${(pct * 100).toFixed(2)}%`;
+    if (scrollProgress && !supportsNativeScrollProgress) {
+      scrollProgress.style.transform = `scaleX(${pct.toFixed(4)})`;
+    }
     if (scrollRingCircle) scrollRingCircle.style.strokeDashoffset = String((scrollRingCircumference * (1 - pct)).toFixed(2));
     header?.classList.toggle('is-scrolled', y > 36);
-    passportWidget?.classList.toggle('is-scrolled', y > 180);
     scrollTopBtn?.classList.toggle('is-visible', y > 320);
     scrollTicking = false;
   }
@@ -1306,21 +1408,63 @@
     revealEls.forEach((el) => observer.observe(el));
 
     const navLinks = document.querySelectorAll('.nav-desktop a[href^="#"]');
+    const dockLinks = document.querySelectorAll('.mobile-dock a[data-dock-target]');
     const spySections = ['creations', 'tools', 'lab-hub', 'gallery', 'faq', 'contact']
       .map((id) => document.getElementById(id))
       .filter(Boolean);
-    const spyObserver = new IntersectionObserver(
+    const supportsScrollTargetGroup = Boolean(window.CSS?.supports?.('scroll-target-group: auto'));
+
+    const syncDockActive = (activeId) => {
+      dockLinks.forEach((dl) => {
+        const t = dl.getAttribute('data-dock-target');
+        const match =
+          (activeId === 'home' && t === 'top') ||
+          (activeId === 'tools' && t === 'sandboxCard') ||
+          t === activeId;
+        dl.classList.toggle('is-active', Boolean(match));
+      });
+    };
+
+    if (supportsScrollTargetGroup) {
+      const syncAriaCurrent = () => {
+        const currentLink = document.querySelector('.nav-desktop a:target-current');
+        navLinks.forEach((a) => {
+          a.setAttribute('aria-current', a === currentLink ? 'location' : 'false');
+        });
+      };
+      syncAriaCurrent();
+      document.addEventListener('scrollend', syncAriaCurrent, { passive: true });
+    } else {
+      const spyObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              const id = entry.target.id;
+              navLinks.forEach((a) => {
+                const isAct = a.getAttribute('href') === `#${id}`;
+                a.classList.toggle('is-active', isAct);
+                a.setAttribute('aria-current', isAct ? 'location' : 'false');
+              });
+            }
+          });
+        },
+        { rootMargin: '-40% 0px -50% 0px' },
+      );
+      spySections.forEach((sec) => spyObserver.observe(sec));
+    }
+
+    const dockSpySections = ['home', 'tools', 'lab-hub', 'gallery']
+      .map((id) => document.getElementById(id))
+      .filter(Boolean);
+    const dockObserver = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            const id = entry.target.id;
-            navLinks.forEach((a) => a.classList.toggle('is-active', a.getAttribute('href') === `#${id}`));
-          }
+          if (entry.isIntersecting) syncDockActive(entry.target.id);
         });
       },
-      { rootMargin: '-40% 0px -50% 0px' },
+      { rootMargin: '-38% 0px -52% 0px' },
     );
-    spySections.forEach((sec) => spyObserver.observe(sec));
+    dockSpySections.forEach((sec) => dockObserver.observe(sec));
   } else {
     revealEls.forEach((el) => el.classList.add('is-visible'));
   }
@@ -1349,6 +1493,8 @@
   }
 
   let studioLoadSeq = 0;
+  let studioSlowTimer = null;
+  const studioLoaderExt = document.getElementById('studioLoaderExt');
 
   function openStudio(rawUrl) {
     if (!studioOverlay || !studioFrame) return;
@@ -1358,6 +1504,14 @@
     const embedUrl = embedObj.toString();
 
     if (studioExternalLink) studioExternalLink.href = cleanUrl;
+    if (studioLoaderExt) {
+      studioLoaderExt.href = cleanUrl;
+      studioLoaderExt.hidden = true;
+    }
+    if (studioSlowTimer) {
+      clearTimeout(studioSlowTimer);
+      studioSlowTimer = null;
+    }
     document.querySelectorAll('.studio-tab').forEach((tab) => {
       const target = tab.getAttribute('data-studio-target') || '';
       const cleanPath = cleanUrl.replace(/\/+$/, '');
@@ -1367,17 +1521,27 @@
           ? cleanPath === CONFIGURATOR_BASE
           : cleanPath === targetPath;
       tab.classList.toggle('is-active', active);
+      tab.setAttribute('aria-selected', String(active));
     });
 
     if (studioLoader) studioLoader.hidden = false;
     studioFrame.onload = () => {
+      if (studioSlowTimer) {
+        clearTimeout(studioSlowTimer);
+        studioSlowTimer = null;
+      }
       if (studioLoader) studioLoader.hidden = true;
     };
+    studioSlowTimer = setTimeout(() => {
+      if (studioLoader && !studioLoader.hidden && studioLoaderExt) {
+        studioLoaderExt.hidden = false;
+      }
+    }, 4500);
     studioOverlay.removeAttribute('hidden');
     track('studio_open', undefined, { target: cleanUrl.replace(CONFIGURATOR_BASE, '') || '/' });
     document.body.style.overflow = 'hidden';
     setDrawerOpen(false);
-    if (activeLightboxIndex !== null) closeLightbox();
+    if (lightbox?.open) closeLightbox();
 
     const seq = ++studioLoadSeq;
     requestAnimationFrame(() => {
@@ -1391,6 +1555,10 @@
   function closeStudio() {
     if (!studioOverlay) return;
     studioLoadSeq += 1;
+    if (studioSlowTimer) {
+      clearTimeout(studioSlowTimer);
+      studioSlowTimer = null;
+    }
     studioOverlay.setAttribute('hidden', '');
     document.body.style.overflow = '';
     if (studioFrame) studioFrame.src = 'about:blank';
@@ -1453,6 +1621,10 @@
       { title: isEn ? 'Interactive — Quiz & Theme Vote' : 'Interattivo — Quiz & Voto Prossimo Tema', tag: 'Lab Hub', run: () => document.getElementById('lab-hub')?.scrollIntoView({ behavior: 'smooth' }) },
       { title: isEn ? 'Full Archive Gallery (76 projects)' : 'Galleria Archivio Completa (76 progetti)', tag: 'Galleria', run: () => openStudio('https://retroavia.github.io/Galleria/') },
       { title: 'The Dark Chronicles (v4.2.0)', tag: 'Gioco', run: () => window.open('https://thedarkchronicles.vercel.app/', '_blank', 'noopener') },
+      { title: isEn ? 'Official Channels (eBay / Wallapop / IG / Ko-fi)' : 'Canali Ufficiali (eBay / Wallapop / IG / Ko-fi)', tag: 'Canali', run: () => document.getElementById('officialChannelsBar')?.scrollIntoView({ behavior: 'smooth', block: 'center' }) },
+      { title: isEn ? 'Copy Email: retroaviaofficial@gmail.com' : 'Copia Email: retroaviaofficial@gmail.com', tag: 'Email', run: async () => { if (await copyText(EMAIL)) { track('copy_email'); showToast(I18N[currentLang].emailCopiedToast); } } },
+      { title: isEn ? 'Privacy & Cookie Notice (GDPR)' : 'Informativa Privacy & Cookie (GDPR)', tag: 'Legale', run: () => { window.location.href = './privacy.html'; } },
+      { title: isEn ? 'Legal Notice & Challenge Rules' : 'Note Legali & Regolamento Sfida', tag: 'Legale', run: () => { window.location.href = './note-legali.html'; } },
       { title: isEn ? 'Switch Language: Italiano / English' : 'Cambia Lingua: English / Italiano', tag: 'IT / EN', run: () => applyLanguage(currentLang === 'it' ? 'en' : 'it') },
       ...GALLERY_DATA.map((g, idx) => ({
         title: isEn ? g.capEn : g.capIt,
@@ -1470,7 +1642,14 @@
     const all = buildCommandItems();
     filteredCmds = q ? all.filter((i) => i.title.toLowerCase().includes(q) || i.tag.toLowerCase().includes(q)) : all.slice(0, 10);
     cmdSelectedIdx = Math.min(cmdSelectedIdx, Math.max(0, filteredCmds.length - 1));
-    cmdList.innerHTML = '';
+    cmdList.replaceChildren();
+    if (!filteredCmds.length) {
+      const empty = document.createElement('div');
+      empty.className = 'cmd-empty';
+      empty.textContent = I18N[currentLang].cmdEmpty;
+      cmdList.appendChild(empty);
+      return;
+    }
     filteredCmds.forEach((item, idx) => {
       const btn = document.createElement('button');
       btn.type = 'button';
@@ -1491,22 +1670,23 @@
     if (!cmdPalette) return;
     unlockPassport('cmd');
     track('cmd_palette_open');
-    cmdPalette.removeAttribute('hidden');
-    if (cmdInput) { cmdInput.value = ''; cmdInput.focus(); }
+    if (cmdInput) cmdInput.value = '';
     cmdSelectedIdx = 0;
     renderCommandList('');
+    if (!cmdPalette.open) cmdPalette.showModal();
+    cmdInput?.focus();
   }
 
   function closeCmdPalette() {
-    cmdPalette?.setAttribute('hidden', '');
-    resumeHeroParticles?.();
+    if (cmdPalette?.open) cmdPalette.close();
   }
+
+  cmdPalette?.addEventListener('close', () => {
+    resumeHeroParticles?.();
+  });
 
   document.getElementById('cmdOpenBtn')?.addEventListener('click', openCmdPalette);
   document.getElementById('cmdCloseBtn')?.addEventListener('click', closeCmdPalette);
-  cmdPalette?.addEventListener('click', (e) => {
-    if (e.target === cmdPalette) closeCmdPalette();
-  });
   cmdInput?.addEventListener('input', () => {
     cmdSelectedIdx = 0;
     renderCommandList(cmdInput.value);
@@ -1519,13 +1699,12 @@
   document.addEventListener('keydown', (e) => {
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
       e.preventDefault();
-      if (cmdPalette && !cmdPalette.hasAttribute('hidden')) closeCmdPalette();
+      if (cmdPalette?.open) closeCmdPalette();
       else openCmdPalette();
       return;
     }
 
-    if (cmdPalette && !cmdPalette.hasAttribute('hidden')) {
-      if (e.key === 'Escape') { closeCmdPalette(); return; }
+    if (cmdPalette?.open) {
       if (e.key === 'ArrowDown' && filteredCmds.length) {
         e.preventDefault();
         cmdSelectedIdx = (cmdSelectedIdx + 1) % filteredCmds.length;
@@ -1545,14 +1724,14 @@
         chosen.run();
         return;
       }
+      return;
     }
 
     if (e.key === 'Escape') {
+      if (passportDrawer && !passportDrawer.hasAttribute('hidden')) closePassportDrawer();
       if (studioOverlay && !studioOverlay.hasAttribute('hidden')) closeStudio();
-      if (activeLightboxIndex !== null) closeLightbox();
-      if (konamiModal && !konamiModal.hasAttribute('hidden')) konamiModal.setAttribute('hidden', '');
       setDrawerOpen(false);
-    } else if (activeLightboxIndex !== null) {
+    } else if (lightbox?.open && activeLightboxIndex !== null) {
       if (e.key === 'ArrowRight') openLightbox(activeLightboxIndex + 1);
       if (e.key === 'ArrowLeft') openLightbox(activeLightboxIndex - 1);
     }
@@ -1561,13 +1740,13 @@
     if (keyBuffer.length > KONAMI.length) keyBuffer.shift();
     if (keyBuffer.join(',') === KONAMI.join(',')) {
       keyBuffer.length = 0;
-      konamiModal?.removeAttribute('hidden');
+      if (konamiModal && !konamiModal.open) konamiModal.showModal();
     }
   });
 
-  document.getElementById('closeKonamiBtn')?.addEventListener('click', () => konamiModal?.setAttribute('hidden', ''));
-  konamiModal?.addEventListener('click', (e) => {
-    if (e.target === konamiModal) konamiModal.setAttribute('hidden', '');
+  document.getElementById('closeKonamiBtn')?.addEventListener('click', () => konamiModal?.close());
+  konamiModal?.addEventListener('close', () => {
+    resumeHeroParticles?.();
   });
   document.getElementById('copyKonamiBtn')?.addEventListener('click', async () => {
     if (await copyText('KONAMI10')) {
@@ -1754,7 +1933,7 @@
       if (stepPill) stepPill.textContent = `${finderStep + 1} / ${FINDER_QUESTIONS.length}`;
       if (progressBar) progressBar.style.width = `${Math.round(((finderStep + 1) / FINDER_QUESTIONS.length) * 100)}%`;
       questionEl.textContent = isEn ? q.en : q.it;
-      optionsEl.innerHTML = '';
+      optionsEl.replaceChildren();
       q.options.forEach((opt) => {
         const btn = document.createElement('button');
         btn.type = 'button';
@@ -1851,6 +2030,9 @@
   }
 
   async function fetchWithTimeout(url, options = {}, timeoutMs = 20000) {
+    if (typeof AbortSignal !== 'undefined' && typeof AbortSignal.timeout === 'function' && !options.signal) {
+      return fetch(url, { ...options, signal: AbortSignal.timeout(timeoutMs) });
+    }
     const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
     const timer = ctrl ? setTimeout(() => ctrl.abort(), timeoutMs) : null;
     try {
@@ -2050,7 +2232,7 @@
 
     const total = Number(p.total_votes || 0);
     const opts = Array.isArray(p.options) ? p.options : [];
-    listEl.innerHTML = '';
+    listEl.replaceChildren();
 
     opts.forEach((opt) => {
       const count = Number((p.counts && p.counts[opt.id]) || 0);
@@ -2374,7 +2556,7 @@
         `;
       } else {
         byeStripEl.hidden = true;
-        byeStripEl.innerHTML = '';
+        byeStripEl.replaceChildren();
       }
     }
 
@@ -2496,7 +2678,17 @@
       } else if (status === 'completed') {
         deadlineEl.textContent = isEn ? 'Edition Completed · Winner Crowned' : 'Edizione Conclusa · Campione Eletto';
       } else {
-        deadlineEl.textContent = c.deadline_text || (isEn ? 'Open round' : 'Edizione aperta');
+        const rawDeadline = String(c.deadline_text || '').trim();
+        const deadlineEn = String(c.deadline_text_en || '').trim();
+        if (isEn) {
+          deadlineEl.textContent =
+            deadlineEn ||
+            (!rawDeadline || /^edizione aperta/i.test(rawDeadline)
+              ? I18N.en.contestDeadlineDefault
+              : rawDeadline);
+        } else {
+          deadlineEl.textContent = rawDeadline || I18N.it.contestDeadlineDefault;
+        }
       }
     }
     if (countBadge) {
@@ -2710,7 +2902,7 @@
     const entries = tdcLeaderboardCache?.entries || [];
     if (!entries.length) {
       strip.innerHTML = `
-        <div class="tdc-lb-head"><span>${escapeHtml(I18N[currentLang].lbTitle)}</span><span>LIVE</span></div>
+        <div class="tdc-lb-head"><span>${escapeHtml(I18N[currentLang].lbTitle)}</span><span>${tdcLeaderboardCache?.offline ? 'ARENA' : 'LIVE'}</span></div>
         <div style="font-size:0.74rem; color:var(--ink-muted);">${escapeHtml(I18N[currentLang].lbEmpty)}</div>
       `;
       return;
@@ -2734,7 +2926,12 @@
   async function loadDarkChroniclesTop3() {
     renderTdcLeaderboard();
     try {
-      const res = await fetch('https://thedarkchronicles.vercel.app/api/leaderboard?level=1');
+      const res = await fetchWithTimeout('https://thedarkchronicles.vercel.app/api/leaderboard?level=1', {}, 8000);
+      if (res.status >= 500) {
+        tdcLeaderboardCache = { offline: true, entries: [] };
+        renderTdcLeaderboard();
+        return;
+      }
       if (res.ok) {
         const data = await res.json();
         if (Array.isArray(data.entries) && data.entries.length > 0) {
@@ -2743,7 +2940,7 @@
           return;
         }
       }
-      const hallRes = await fetch('https://thedarkchronicles.vercel.app/api/leaderboard?hall=1');
+      const hallRes = await fetchWithTimeout('https://thedarkchronicles.vercel.app/api/leaderboard?hall=1', {}, 8000);
       if (hallRes.ok) {
         const hData = await hallRes.json();
         const latest = Array.isArray(hData.weeks) ? hData.weeks[0] : null;
@@ -2753,7 +2950,8 @@
         }
       }
     } catch {
-      /* keep graceful empty/open leaderboard state */
+      tdcLeaderboardCache = { offline: true, entries: [] };
+      renderTdcLeaderboard();
     }
   }
 
@@ -3141,7 +3339,19 @@
     champObs.observe(champViewEl);
   }
 
-  // Collapsible Contest Form on Mobile + Sticky Bottom Mobile Dock
+  // Live character counter on Contest idea textarea
+  const contestIdeaEl = document.getElementById('contestIdea');
+  const contestIdeaCountEl = document.getElementById('contestIdeaCount');
+  const updateIdeaCount = () => {
+    if (!contestIdeaEl || !contestIdeaCountEl) return;
+    contestIdeaCountEl.textContent = `${contestIdeaEl.value.length} / 1500`;
+  };
+  contestIdeaEl?.addEventListener('input', updateIdeaCount);
+  document.getElementById('contestForm')?.addEventListener('reset', () => {
+    setTimeout(updateIdeaCount, 0);
+  });
+
+  // Collapsible Contest Form on Desktop + Mobile + Sticky Bottom Mobile Dock
   const contestCollapsible = document.getElementById('contestCollapsible');
   const contestToggleBtn = document.getElementById('contestToggleBtn');
   function syncContestToggleText() {
