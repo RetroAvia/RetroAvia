@@ -1414,13 +1414,17 @@
       .filter(Boolean);
     const supportsScrollTargetGroup = Boolean(window.CSS?.supports?.('scroll-target-group: auto'));
 
+    const dockSpySections = ['home', 'tools', 'lab-hub', 'gallery', 'process', 'faq', 'contact']
+      .map((id) => document.getElementById(id))
+      .filter(Boolean);
     const syncDockActive = (activeId) => {
+      const normalized = ['process', 'faq', 'contact'].includes(activeId) ? 'gallery' : activeId;
       dockLinks.forEach((dl) => {
         const t = dl.getAttribute('data-dock-target');
         const match =
-          (activeId === 'home' && t === 'top') ||
-          (activeId === 'tools' && t === 'sandboxCard') ||
-          t === activeId;
+          (normalized === 'home' && t === 'top') ||
+          (normalized === 'tools' && t === 'sandboxCard') ||
+          t === normalized;
         dl.classList.toggle('is-active', Boolean(match));
       });
     };
@@ -1453,16 +1457,13 @@
       spySections.forEach((sec) => spyObserver.observe(sec));
     }
 
-    const dockSpySections = ['home', 'tools', 'lab-hub', 'gallery']
-      .map((id) => document.getElementById(id))
-      .filter(Boolean);
     const dockObserver = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) syncDockActive(entry.target.id);
         });
       },
-      { rootMargin: '-38% 0px -52% 0px' },
+      { rootMargin: '-25% 0px -65% 0px' },
     );
     dockSpySections.forEach((sec) => dockObserver.observe(sec));
   } else {
