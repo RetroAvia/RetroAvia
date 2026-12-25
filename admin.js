@@ -77,6 +77,9 @@
   }
 
   async function fetchWithTimeout(url, options = {}, timeoutMs = 20000) {
+    if (typeof AbortSignal !== 'undefined' && typeof AbortSignal.timeout === 'function' && !options.signal) {
+      return fetch(url, { ...options, signal: AbortSignal.timeout(timeoutMs) });
+    }
     const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
     const timer = ctrl ? setTimeout(() => ctrl.abort(), timeoutMs) : null;
     try {

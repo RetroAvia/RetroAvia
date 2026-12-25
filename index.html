@@ -51,6 +51,8 @@
           "https://thedarkchronicles.vercel.app/",
           "https://www.instagram.com/retroavia_/",
           "https://www.tiktok.com/@retroavia8",
+          "https://www.youtube.com/@RetroAvia-Official",
+          "https://ko-fi.com/retroavia",
           "https://www.ebay.it/usr/retroavia",
           "https://it.wallapop.com/user/retroa-445893284"
         ]
@@ -71,7 +73,7 @@
       href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="./styles.css?v=22" />
+    <link rel="stylesheet" href="./styles.css?v=23" />
   </head>
   <body>
     <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
@@ -189,7 +191,7 @@
     </header>
 
     <!-- Mobile Navigation Drawer -->
-    <div class="mobile-drawer glass-surface" id="mobileDrawer" aria-hidden="true">
+    <div class="mobile-drawer glass-surface" id="mobileDrawer" aria-hidden="true" inert>
       <a href="#creations" data-i18n="navCreations">Creazioni</a>
       <a href="#tools" data-i18n="navEcosystem">Sandbox &amp; Archivi</a>
       <a href="#lab-hub" data-i18n="navCommunity">Community</a>
@@ -383,11 +385,11 @@
               <span class="line-tag" data-i18n="line1Tag">8 Modelli · F-91W / WB / WS / A158W</span>
               <h3 class="line-title" data-i18n="line1Title">Orologi Casio Mod</h3>
               <p class="line-desc" data-i18n="line1Desc">
-                Quadranti personalizzati con grafiche iconiche sulle versioni classiche F-91W/A158W e sulle nuove varianti Matte e Crystal, con leggibilità LCD preservata e box coordinati.
+                Quadranti personalizzati con grafiche iconiche sulle versioni classiche F-91W/A158W e sulle nuove varianti Matte e Crystal, con leggibilità LCD preservata e Kit Collector 4 accessori (Box Sleeve 3 lati, Scheda Collector, Stand &amp; Hang Tag).
               </p>
               <ul class="line-specs">
                 <li data-i18n="line1Spec1">8 modelli Casio (F-91W · A158W · Matte · Crystal)</li>
-                <li data-i18n="line1Spec2">Box Carta o 3D</li>
+                <li data-i18n="line1Spec2">Kit 4 Accessori o Box 3D</li>
                 <li data-i18n="line1Spec3">Cura hobbistica</li>
               </ul>
               <a href="https://configuratore-five.vercel.app/orologi/casio-f91w" data-studio-url="https://configuratore-five.vercel.app/orologi/casio-f91w" target="_blank" rel="noopener noreferrer" class="line-cta">
@@ -818,7 +820,13 @@
                     <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" />
                   </svg>
                 </div>
-                <span class="eco-pill" id="finderStepPill">1 / 3</span>
+                <div class="finder-head-right">
+                  <button type="button" class="finder-back-btn" id="finderBackBtn" hidden>
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+                    <span data-i18n="finderBackCta">Indietro</span>
+                  </button>
+                  <span class="eco-pill" id="finderStepPill">1 / 3</span>
+                </div>
               </div>
 
               <h3 class="hub-title" data-i18n="finderTitle">Trova il tuo Custom in 15 secondi</h3>
@@ -832,8 +840,13 @@
               </div>
 
               <div class="finder-result" id="finderResult" hidden>
-                <span class="finder-result-badge" id="finderResultBadge"></span>
-                <h4 class="finder-result-title" id="finderResultTitle"></h4>
+                <div class="finder-result-head">
+                  <img id="finderResultThumb" class="finder-result-thumb" src="./assets/products/casio-f91w-thumb.webp" alt="" width="64" height="64" loading="lazy" />
+                  <div class="finder-result-heading">
+                    <span class="finder-result-badge" id="finderResultBadge"></span>
+                    <h4 class="finder-result-title" id="finderResultTitle"></h4>
+                  </div>
+                </div>
                 <p class="finder-result-desc" id="finderResultDesc"></p>
                 <div class="finder-result-meta">
                   <span class="finder-result-price" id="finderResultPrice"></span>
@@ -1161,10 +1174,10 @@
 
             <div class="gallery-controls-right">
               <div class="filter-pills" role="group" aria-label="Filtra galleria">
-                <button type="button" class="filter-pill is-active" data-filter="all"><span data-i18n="filterAll">Tutti</span><span class="filter-pill-count">12</span></button>
-                <button type="button" class="filter-pill" data-filter="casio"><span data-i18n="filterCasio">Casio</span><span class="filter-pill-count">3</span></button>
-                <button type="button" class="filter-pill" data-filter="3d"><span data-i18n="filter3d">Stampa 3D</span><span class="filter-pill-count">3</span></button>
-                <button type="button" class="filter-pill" data-filter="gameboy"><span data-i18n="filterGb">Game Boy</span><span class="filter-pill-count">6</span></button>
+                <button type="button" class="filter-pill is-active" data-filter="all" aria-pressed="true"><span data-i18n="filterAll">Tutti</span><span class="filter-pill-count">12</span></button>
+                <button type="button" class="filter-pill" data-filter="casio" aria-pressed="false"><span data-i18n="filterCasio">Casio</span><span class="filter-pill-count">3</span></button>
+                <button type="button" class="filter-pill" data-filter="3d" aria-pressed="false"><span data-i18n="filter3d">Stampa 3D</span><span class="filter-pill-count">3</span></button>
+                <button type="button" class="filter-pill" data-filter="gameboy" aria-pressed="false"><span data-i18n="filterGb">Game Boy</span><span class="filter-pill-count">6</span></button>
               </div>
 
               <button type="button" class="btn btn-secondary btn-sm" id="randomWorkBtn">
@@ -1590,6 +1603,10 @@
             <p class="lightbox-title" id="lightboxTitle"></p>
           </div>
           <div class="lightbox-footer-actions">
+            <button type="button" class="btn btn-secondary btn-sm" id="lightboxShareBtn" aria-label="Condividi creazione">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/></svg>
+              <span data-i18n="lightboxShare">Condividi</span>
+            </button>
             <a href="https://it.wallapop.com/user/retroa-445893284" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm" data-track-label="lightbox-wallapop">
               <span>Wallapop</span>
             </a>
@@ -1645,8 +1662,8 @@
 
     <canvas class="confetti-canvas" id="confettiCanvas" width="1280" height="720" aria-hidden="true"></canvas>
 
-    <!-- Integrated Studio Overlay (Sandbox 2D & Galleria in-page) -->
-    <div class="studio-overlay" id="studioOverlay" role="dialog" aria-modal="true" aria-labelledby="studioTitle" hidden>
+    <!-- Integrated Full-Screen Studio Overlay (Native Top-Layer <dialog>) -->
+    <dialog class="studio-overlay" id="studioOverlay" closedby="closerequest" aria-labelledby="studioTitle">
       <div class="studio-shell">
         <div class="studio-topbar glass-surface">
           <div class="studio-brand">
@@ -1689,11 +1706,11 @@
           <iframe id="studioFrame" class="studio-frame" title="RetroAvia Studio Workspace" allow="clipboard-write" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-downloads"></iframe>
         </div>
       </div>
-    </div>
+    </dialog>
 
     <!-- Sticky Mobile Quick Navigation Dock -->
     <nav class="mobile-dock glass-surface" id="mobileDock" aria-label="Navigazione rapida mobile">
-      <a href="#top" data-dock-target="top" class="mobile-dock-item">
+      <a href="#home" data-dock-target="top" class="mobile-dock-item">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
         <span data-i18n="dockHome">Top</span>
       </a>
@@ -1728,6 +1745,6 @@
 
     <script src="./analytics.js?v=2" defer></script>
     <script src="./story-card.js?v=15" defer></script>
-    <script src="./app.js?v=22" defer></script>
+    <script src="./app.js?v=23" defer></script>
   </body>
 </html>

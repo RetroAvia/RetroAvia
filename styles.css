@@ -430,13 +430,15 @@ main > .section:nth-of-type(n + 2) {
   flex-direction: column;
   gap: 0.75rem;
   opacity: 0;
+  visibility: hidden;
   pointer-events: none;
   transform: translateY(-8px);
-  transition: opacity 0.25s var(--ease-fluid), transform 0.25s var(--ease-fluid);
+  transition: opacity 0.25s var(--ease-fluid), transform 0.25s var(--ease-fluid), visibility 0.25s ease;
 }
 
 .mobile-drawer.is-open {
   opacity: 1;
+  visibility: visible;
   pointer-events: auto;
   transform: translateY(0);
 }
@@ -1332,29 +1334,21 @@ main > .section:nth-of-type(n + 2) {
   border-radius: var(--radius-pill);
   border: 1px solid rgba(255, 255, 255, 0.16);
   opacity: 0;
-  transition: opacity 0.25s ease;
+  transform: scale(0.92);
+  transition: opacity 0.22s ease, transform 0.22s var(--ease-fluid);
 }
 
 .gallery-card:hover .gallery-expand,
-.gallery-card:focus-visible .gallery-cat-badge {
-  position: absolute;
-  top: 0.65rem;
-  left: 0.65rem;
-  z-index: 2;
-  padding: 0.18rem 0.52rem;
-  border-radius: var(--radius-pill);
-  border: 1px solid rgba(242, 188, 82, 0.34);
-  background: rgba(8, 6, 6, 0.78);
-  font-family: var(--font-mono);
-  font-size: 0.62rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--accent);
+.gallery-card:focus-visible .gallery-expand {
+  opacity: 1;
+  transform: scale(1);
 }
 
-.gallery-expand {
-  opacity: 1;
+@media (hover: none) {
+  .gallery-expand {
+    opacity: 0.9;
+    transform: none;
+  }
 }
 
 .gallery-caption {
@@ -2441,8 +2435,36 @@ dialog.cmd-palette {
   display: flex;
   align-items: center;
   gap: 0.55rem;
+  padding: 0.38rem 0.5rem;
+  margin-inline: -0.5rem;
+  border-radius: 0.6rem;
+  border: 1px solid transparent;
   font-size: 0.8rem;
   color: var(--ink-muted);
+  cursor: pointer;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+
+.passport-list li:hover,
+.passport-list li:focus-visible {
+  background: rgba(242, 188, 82, 0.08);
+  border-color: rgba(242, 188, 82, 0.28);
+  color: var(--ink);
+}
+
+.passport-list li:not(.is-done)::after {
+  content: '→';
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--accent);
+  opacity: 0.6;
+  transition: transform 0.18s var(--ease-fluid), opacity 0.18s ease;
+}
+
+.passport-list li:not(.is-done):hover::after {
+  transform: translateX(2px);
+  opacity: 1;
 }
 
 .passport-list li.is-done {
@@ -2504,20 +2526,38 @@ dialog.cmd-palette {
   pointer-events: none;
 }
 
-/* Integrated Full-Screen Studio Overlay */
-.studio-overlay {
+/* Integrated Full-Screen Studio Overlay (Native Top-Layer <dialog>) */
+dialog.studio-overlay {
+  padding: 0;
+  border: 0;
+  margin: 0;
+  max-width: none;
+  max-height: none;
+  background: transparent;
+  color: inherit;
+  overflow: visible;
+}
+
+dialog.studio-overlay[open] {
   position: fixed;
   inset: 0;
-  z-index: 160;
-  background: rgba(12, 9, 8, 0.86);
-  backdrop-filter: blur(10px);
+  width: 100vw;
+  height: 100dvh;
   display: grid;
   place-items: center;
   padding: 0;
 }
 
+dialog.studio-overlay::backdrop {
+  background: rgba(12, 9, 8, 0.86);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
 @media (min-width: 900px) {
-  .studio-overlay {
+  dialog.studio-overlay[open] {
     padding: 0.9rem;
   }
 }
@@ -2872,6 +2912,38 @@ dialog.cmd-palette {
   margin-top: 0.15rem;
 }
 
+.finder-head-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-shrink: 0;
+}
+
+.finder-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.24rem 0.62rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+  transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+}
+
+.finder-back-btn .icon {
+  width: 0.82rem;
+  height: 0.82rem;
+}
+
+.finder-back-btn:hover {
+  border-color: rgba(242, 188, 82, 0.6);
+  color: var(--ink);
+  background: rgba(242, 188, 82, 0.1);
+}
+
 .finder-result {
   display: flex;
   flex-direction: column;
@@ -2881,6 +2953,35 @@ dialog.cmd-palette {
   border: 1px solid rgba(232, 176, 75, 0.42);
   background: linear-gradient(135deg, rgba(193, 39, 45, 0.14), rgba(232, 176, 75, 0.08)), var(--surface-2);
   animation: hubFadeIn 0.3s var(--ease-fluid);
+}
+
+.finder-result-head {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.finder-result-thumb {
+  width: 4rem;
+  height: 4rem;
+  border-radius: 0.85rem;
+  object-fit: contain;
+  background: rgba(255, 244, 224, 0.06);
+  border: 1px solid rgba(242, 188, 82, 0.3);
+  padding: 0.25rem;
+  flex-shrink: 0;
+}
+
+.finder-result-thumb.is-cover {
+  padding: 0;
+  object-fit: cover;
+}
+
+.finder-result-heading {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  min-width: 0;
 }
 
 .finder-result-badge {
@@ -4527,8 +4628,23 @@ dialog.cmd-palette {
 
 @media (prefers-reduced-motion: reduce) {
   .hub-live-dot,
-  .champion-cup-svg {
-    animation: none;
+  .champion-cup-svg,
+  .bento-tile,
+  .hero-glow::before,
+  .hero-glow::after,
+  .text-shimmer,
+  .marquee-track {
+    animation: none !important;
+  }
+
+  .marquee-wrap {
+    overflow-x: auto;
+  }
+
+  .reveal {
+    transition: none;
+    opacity: 1;
+    transform: none;
   }
 }
 

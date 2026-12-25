@@ -23,6 +23,7 @@
 
   const GALLERY_DATA = [
     {
+      slug: 'casio-spiderman',
       src: './assets/gallery/casio-f91w-spiderman-watch.webp',
       altIt: 'Casio A158W personalizzato con display a tema Spider-Man',
       altEn: 'Casio A158W customized with a Spider-Man themed display',
@@ -31,6 +32,7 @@
       url: `${CONFIGURATOR_BASE}/orologi/casio-a158w`,
     },
     {
+      slug: 'box-3d-spiderman',
       src: './assets/gallery/box-3d-spiderman.webp',
       altIt: 'Box 3D personalizzato Casio x Spider-Man',
       altEn: 'Custom 3D box, Casio x Spider-Man',
@@ -39,6 +41,7 @@
       url: `${CONFIGURATOR_BASE}/orologi/casio-f91w`,
     },
     {
+      slug: 'gba-sp-clear',
       src: './assets/gallery/gba-sp-gameboy-boot.webp',
       altIt: 'Game Boy Advance SP con scocca viola trasparente',
       altEn: 'Game Boy Advance SP with a clear purple shell',
@@ -47,6 +50,7 @@
       url: `${CONFIGURATOR_BASE}/console/gba-sp`,
     },
     {
+      slug: 'gba-dragonite',
       src: './assets/gallery/gba-advance-dragonite.webp',
       altIt: 'Game Boy personalizzato con grafica Dragonite Pokémon',
       altEn: 'Game Boy customized with Pokémon Dragonite artwork',
@@ -55,6 +59,7 @@
       url: `${CONFIGURATOR_BASE}/console/gba-advance`,
     },
     {
+      slug: 'custodie-3d-pokemon',
       src: './assets/gallery/pokemon-3d-cases-trio.webp',
       altIt: 'Tre custodie stampate in 3D con incisioni Pokémon',
       altEn: 'Three 3D-printed cases with Pokémon engravings',
@@ -63,6 +68,7 @@
       url: `${CONFIGURATOR_BASE}/custodie-3d/case-gba-sp`,
     },
     {
+      slug: 'casio-zelda',
       src: './assets/gallery/casio-zelda.webp',
       altIt: 'Casio F-91W personalizzato a tema The Legend of Zelda',
       altEn: 'Custom The Legend of Zelda Casio F-91W',
@@ -71,6 +77,7 @@
       url: `${CONFIGURATOR_BASE}/orologi/casio-f91w`,
     },
     {
+      slug: 'casio-blastoise',
       src: './assets/gallery/casio-blastoise.webp',
       altIt: 'Casio F-91W personalizzato a tema Pokémon Blastoise',
       altEn: 'Custom Pokémon Blastoise Casio F-91W',
@@ -79,6 +86,7 @@
       url: `${CONFIGURATOR_BASE}/orologi/casio-f91w`,
     },
     {
+      slug: 'gba-sp-charizard-x',
       src: './assets/gallery/gba-sp-mega-charizard-x.webp',
       altIt: 'Game Boy Advance SP IPS custom Mega Charizard X',
       altEn: 'Custom Mega Charizard X IPS Game Boy Advance SP',
@@ -87,6 +95,7 @@
       url: `${CONFIGURATOR_BASE}/console/gba-sp`,
     },
     {
+      slug: 'gba-sp-gengar',
       src: './assets/gallery/gba-sp-gengar.webp',
       altIt: 'Game Boy Advance SP personalizzato a tema Gengar',
       altEn: 'Custom Gengar IPS Game Boy Advance SP',
@@ -95,6 +104,7 @@
       url: `${CONFIGURATOR_BASE}/console/gba-sp`,
     },
     {
+      slug: 'gbc-charizard',
       src: './assets/gallery/gbc-charizard.webp',
       altIt: 'Game Boy Color custom a tema Charizard',
       altEn: 'Custom Charizard Game Boy Color',
@@ -103,6 +113,7 @@
       url: `${CONFIGURATOR_BASE}/console/gba-color`,
     },
     {
+      slug: 'dsi-spiderman',
       src: './assets/gallery/dsi-spiderman.webp',
       altIt: 'Nintendo DSi custom a tema Spider-Man',
       altEn: 'Custom Spider-Man Nintendo DSi',
@@ -111,6 +122,7 @@
       url: 'https://retroavia.github.io/Galleria/',
     },
     {
+      slug: 'custodia-3d-umbreon',
       src: './assets/gallery/custodia-3d-umbreon.webp',
       altIt: 'Custodia protettiva stampata in 3D Umbreon VMAX per GBA SP',
       altEn: 'Umbreon VMAX 3D-printed protective case for GBA SP',
@@ -154,9 +166,9 @@
       line1Tag: '8 Modelli · F-91W / WB / WS / A158W',
       line1Title: 'Orologi Casio Mod',
       line1Desc:
-        'Quadranti personalizzati con grafiche iconiche sulle versioni classiche F-91W/A158W e sulle nuove varianti Matte e Crystal, con leggibilità LCD preservata e box coordinati.',
+        'Quadranti personalizzati con grafiche iconiche sulle versioni classiche F-91W/A158W e sulle nuove varianti Matte e Crystal, con leggibilità LCD preservata e Kit Collector 4 accessori (Box Sleeve 3 lati, Scheda Collector, Stand & Hang Tag).',
       line1Spec1: '8 modelli Casio (F-91W · A158W · Matte · Crystal)',
-      line1Spec2: 'Box Carta o 3D',
+      line1Spec2: 'Kit 4 Accessori o Box 3D',
       line1Spec3: 'Cura hobbistica',
       line1Cta: 'Prova nel Sandbox Casio',
       line2Tag: 'Custodie 3D · Box · Desk Setup',
@@ -299,6 +311,7 @@
         'Rispondi a 3 domande lampo per lanciare il modello giusto nel Sandbox 2D oppure vota la prossima grafica Casio che vedrai nascere al banco.',
       finderTitle: 'Trova il tuo Custom in 15 secondi',
       finderLaunchCta: 'Aprilo nel Sandbox 2D',
+      finderBackCta: 'Indietro',
       finderResetCta: 'Ricomincia',
       pollPill: 'Community · Live',
       pollTitle: 'Vota il Prossimo Tema Casio',
@@ -414,6 +427,9 @@
       studioTabGallery: 'Galleria (76)',
       lightboxCta: 'Prova nel Sandbox 2D',
       lightboxGalleryCta: 'Esplora in Galleria',
+      lightboxShare: 'Condividi',
+      lightboxCopiedToast: 'Link alla creazione copiato!',
+      ariaLightboxShare: 'Condividi creazione',
       ariaCmdOpen: 'Cerca o apri comandi',
       ariaLangToggle: 'Cambia lingua',
       ariaMenuOpen: 'Apri menu',
@@ -460,9 +476,9 @@
       line1Tag: '8 Models · F-91W / WB / WS / A158W',
       line1Title: 'Custom Casio Watches',
       line1Desc:
-        'Custom dials featuring iconic artwork on classic F-91W/A158W and the new Matte & Crystal editions, with full LCD digit legibility preserved plus matching boxes.',
+        'Custom dials featuring iconic artwork on classic F-91W/A158W and the new Matte & Crystal editions, with full LCD digit legibility preserved plus the 4-piece Collector Kit (3-side Box Sleeve, Collector Card, Stand & Hang Tag).',
       line1Spec1: '8 Casio models (F-91W · A158W · Matte · Crystal)',
-      line1Spec2: 'Paper or 3D Box',
+      line1Spec2: '4-Piece Collector Kit or 3D Box',
       line1Spec3: 'Hobbyist craft',
       line1Cta: 'Try Casio Sandbox',
       line2Tag: '3D Cases · Boxes · Desk Setup',
@@ -605,6 +621,7 @@
         'Answer 3 quick prompts to jump straight to your best-fit model in the 2D Sandbox, or vote which Casio artwork hits the workbench next.',
       finderTitle: 'Find Your Custom in 15 Seconds',
       finderLaunchCta: 'Open in 2D Sandbox',
+      finderBackCta: 'Back',
       finderResetCta: 'Start over',
       pollPill: 'Community · Live',
       pollTitle: 'Vote the Next Casio Theme',
@@ -720,6 +737,9 @@
       studioTabGallery: 'Gallery (76)',
       lightboxCta: 'Try in 2D Sandbox',
       lightboxGalleryCta: 'View in Gallery',
+      lightboxShare: 'Share',
+      lightboxCopiedToast: 'Build link copied to clipboard!',
+      ariaLightboxShare: 'Share creation',
       ariaCmdOpen: 'Search or open commands',
       ariaLangToggle: 'Switch language',
       ariaMenuOpen: 'Open menu',
@@ -808,6 +828,7 @@
       lightboxClose: dict.closeLabel,
       lightboxPrev: dict.ariaPrev,
       lightboxNext: dict.ariaNext,
+      lightboxShareBtn: dict.ariaLightboxShare,
       cmdCloseBtn: dict.closeLabel,
       passportCloseBtn: dict.closeLabel,
     };
@@ -840,6 +861,7 @@
     if (!mobileDrawer || !mobileMenuBtn) return;
     mobileDrawer.classList.toggle('is-open', open);
     mobileDrawer.setAttribute('aria-hidden', String(!open));
+    mobileDrawer.inert = !open;
     mobileMenuBtn.setAttribute('aria-expanded', String(open));
     if (menuOpenIcon && menuCloseIcon) {
       menuOpenIcon.toggleAttribute('hidden', open);
@@ -848,11 +870,18 @@
   }
 
   if (mobileMenuBtn && mobileDrawer) {
+    mobileDrawer.inert = true;
     mobileMenuBtn.addEventListener('click', () => {
       setDrawerOpen(!mobileDrawer.classList.contains('is-open'));
     });
     mobileDrawer.querySelectorAll('a').forEach((link) => {
       link.addEventListener('click', () => setDrawerOpen(false));
+    });
+    document.addEventListener('pointerdown', (e) => {
+      if (!mobileDrawer.classList.contains('is-open')) return;
+      if (!mobileDrawer.contains(e.target) && !header?.contains(e.target)) {
+        setDrawerOpen(false);
+      }
     });
   }
 
@@ -864,7 +893,7 @@
       lightbox?.open ||
       cmdPalette?.open ||
       konamiModal?.open ||
-      (so && !so.hasAttribute('hidden')),
+      so?.open,
     );
   }
 
@@ -1164,6 +1193,35 @@
       showToast(I18N[currentLang].passBadgeCopied);
     }
   });
+  const passportTaskActions = {
+    gallery: () => openLightbox(0),
+    filter: () => {
+      const target = document.getElementById('gallery');
+      target?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      const casioBtn = document.querySelector('.filter-pill[data-filter="casio"]');
+      setTimeout(() => casioBtn?.focus({ preventScroll: true }), 420);
+    },
+    random: () => document.getElementById('randomWorkBtn')?.click(),
+    cmd: () => openCmdPalette(),
+    hub: () => document.getElementById('lab-hub')?.scrollIntoView({ behavior: 'smooth', block: 'start' }),
+  };
+  document.querySelectorAll('#passportList li[data-pass-key]').forEach((li) => {
+    const key = li.getAttribute('data-pass-key');
+    if (!key || !passportTaskActions[key]) return;
+    li.setAttribute('tabindex', '0');
+    li.setAttribute('role', 'button');
+    const triggerTask = () => {
+      closePassportDrawer();
+      passportTaskActions[key]();
+    };
+    li.addEventListener('click', triggerTask);
+    li.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        triggerTask();
+      }
+    });
+  });
   renderPassport();
 
   // Gallery filter + Mobile 6-card collapse + Surprise Me Random Picker
@@ -1180,7 +1238,11 @@
         const expanded = galleryGridEl && !galleryGridEl.classList.contains('is-collapsed-mobile');
         galleryExpandMobileBtn.hidden = filter !== 'all' || expanded;
       }
-      document.querySelectorAll('.filter-pill').forEach((b) => b.classList.toggle('is-active', b === btn));
+      document.querySelectorAll('.filter-pill').forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-pressed', String(active));
+      });
       const applyFilter = () => {
         document.querySelectorAll('.gallery-card').forEach((card) => {
           const cat = card.getAttribute('data-category');
@@ -1211,6 +1273,7 @@
   // Lightbox (Native <dialog> for Gallery + Custom Poll/Tournament Artwork)
   const lightboxPrevBtn = document.getElementById('lightboxPrev');
   const lightboxNextBtn = document.getElementById('lightboxNext');
+  const lightboxShareBtn = document.getElementById('lightboxShareBtn');
   const lightboxBadge = document.getElementById('lightboxBadge');
   const lightboxCtaLabel = document.getElementById('lightboxCtaLabel');
   const lightboxMedia = document.getElementById('lightboxMedia');
@@ -1235,6 +1298,7 @@
   function setLightboxGalleryControls(visible) {
     if (lightboxPrevBtn) lightboxPrevBtn.hidden = !visible;
     if (lightboxNextBtn) lightboxNextBtn.hidden = !visible;
+    if (lightboxShareBtn) lightboxShareBtn.hidden = !visible;
     if (lightboxCta) lightboxCta.hidden = !visible;
   }
 
@@ -1259,6 +1323,13 @@
       lightboxBadge.textContent = badgeMap[cat] || '';
       lightboxBadge.hidden = !badgeMap[cat];
     }
+    const len = GALLERY_DATA.length;
+    [GALLERY_DATA[(index + 1) % len], GALLERY_DATA[(index - 1 + len) % len]].forEach((adj) => {
+      if (adj?.src) {
+        const pre = new Image();
+        pre.src = adj.src;
+      }
+    });
   }
 
   function openLightbox(index) {
@@ -1326,6 +1397,28 @@
   });
   document.getElementById('lightboxNext')?.addEventListener('click', () => {
     if (activeLightboxIndex !== null) openLightbox(activeLightboxIndex + 1);
+  });
+  lightboxShareBtn?.addEventListener('click', async () => {
+    if (activeLightboxIndex === null) return;
+    const item = GALLERY_DATA[activeLightboxIndex];
+    if (!item) return;
+    const url = new URL(window.location.href);
+    url.searchParams.set('item', item.slug || String(activeLightboxIndex));
+    url.hash = 'gallery';
+    const shareUrl = url.toString();
+    const shareTitle = currentLang === 'en' ? item.capEn : item.capIt;
+    track('gallery_share', undefined, { item: item.slug || String(activeLightboxIndex) });
+    if (navigator.share) {
+      try {
+        await navigator.share({ title: shareTitle, url: shareUrl });
+        return;
+      } catch {
+        /* fallback to clipboard */
+      }
+    }
+    if (await copyText(shareUrl)) {
+      showToast(I18N[currentLang].lightboxCopiedToast);
+    }
   });
 
   // Copy email
@@ -1538,16 +1631,16 @@
         studioLoaderExt.hidden = false;
       }
     }, 4500);
-    studioOverlay.removeAttribute('hidden');
+    studioOverlay.setAttribute('data-open', 'true');
+    if (!studioOverlay.open) studioOverlay.showModal();
     track('studio_open', undefined, { target: cleanUrl.replace(CONFIGURATOR_BASE, '') || '/' });
-    document.body.style.overflow = 'hidden';
     setDrawerOpen(false);
     if (lightbox?.open) closeLightbox();
 
     const seq = ++studioLoadSeq;
     requestAnimationFrame(() => {
       requestAnimationFrame(() => {
-        if (seq !== studioLoadSeq || studioOverlay.hasAttribute('hidden')) return;
+        if (seq !== studioLoadSeq || !studioOverlay.open) return;
         studioFrame.src = embedUrl;
       });
     });
@@ -1555,16 +1648,19 @@
 
   function closeStudio() {
     if (!studioOverlay) return;
+    if (studioOverlay.open) studioOverlay.close();
+  }
+
+  studioOverlay?.addEventListener('close', () => {
     studioLoadSeq += 1;
     if (studioSlowTimer) {
       clearTimeout(studioSlowTimer);
       studioSlowTimer = null;
     }
-    studioOverlay.setAttribute('hidden', '');
-    document.body.style.overflow = '';
+    studioOverlay.removeAttribute('data-open');
     if (studioFrame) studioFrame.src = 'about:blank';
     resumeHeroParticles?.();
-  }
+  });
 
   document.getElementById('studioCloseBtn')?.addEventListener('click', closeStudio);
   studioOverlay?.addEventListener('click', (e) => {
@@ -1641,7 +1737,7 @@
     if (!cmdList) return;
     const q = query.trim().toLowerCase();
     const all = buildCommandItems();
-    filteredCmds = q ? all.filter((i) => i.title.toLowerCase().includes(q) || i.tag.toLowerCase().includes(q)) : all.slice(0, 10);
+    filteredCmds = q ? all.filter((i) => i.title.toLowerCase().includes(q) || i.tag.toLowerCase().includes(q)) : all.slice(0, 16);
     cmdSelectedIdx = Math.min(cmdSelectedIdx, Math.max(0, filteredCmds.length - 1));
     cmdList.replaceChildren();
     if (!filteredCmds.length) {
@@ -1652,10 +1748,12 @@
       return;
     }
     filteredCmds.forEach((item, idx) => {
+      const isSelected = idx === cmdSelectedIdx;
       const btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = `cmd-item${idx === cmdSelectedIdx ? ' is-selected' : ''}`;
+      btn.className = `cmd-item${isSelected ? ' is-selected' : ''}`;
       btn.setAttribute('role', 'option');
+      btn.setAttribute('aria-selected', String(isSelected));
       btn.innerHTML = `<span class="cmd-item-title"></span><span class="cmd-item-tag"></span>`;
       btn.querySelector('.cmd-item-title').textContent = item.title;
       btn.querySelector('.cmd-item-tag').textContent = item.tag;
@@ -1665,6 +1763,7 @@
       });
       cmdList.appendChild(btn);
     });
+    cmdList.querySelector('.cmd-item.is-selected')?.scrollIntoView({ block: 'nearest' });
   }
 
   function openCmdPalette() {
@@ -1730,7 +1829,6 @@
 
     if (e.key === 'Escape') {
       if (passportDrawer && !passportDrawer.hasAttribute('hidden')) closePassportDrawer();
-      if (studioOverlay && !studioOverlay.hasAttribute('hidden')) closeStudio();
       setDrawerOpen(false);
     } else if (lightbox?.open && activeLightboxIndex !== null) {
       if (e.key === 'ArrowRight') openLightbox(activeLightboxIndex + 1);
@@ -1805,6 +1903,7 @@
           descEn: 'Workbench favorite: high-brightness IPS panel, translucent or themed shell, and optional donor-console mode.',
           priceIt: 'GBA SP · Modalità IPS V3 / Console tua',
           priceEn: 'GBA SP · IPS V3 / Own-Unit Mode',
+          thumb: './assets/products/gba-sp-thumb.webp',
           url: `${CONFIGURATOR_BASE}/console/gba-sp`,
         };
       }
@@ -1818,6 +1917,7 @@
           descEn: 'The 1996 compact classic: customize the shell alone or go full IPS + USB-C with precision display masking.',
           priceIt: 'GB Pocket · Console o Solo Scocca',
           priceEn: 'GB Pocket · Full Mod or Shell Only',
+          thumb: './assets/products/gb-pocket-thumb.webp',
           url: `${CONFIGURATOR_BASE}/console/gb-pocket`,
         };
       }
@@ -1830,6 +1930,7 @@
         descEn: 'Compact and iconic with vivid anime/Pokémon artwork and crisp laminated IPS screen.',
         priceIt: 'GBC · Sandbox Shell & Display',
         priceEn: 'GBC · Shell & Display Sandbox',
+        thumb: './assets/products/gba-color-thumb.webp',
         url: `${CONFIGURATOR_BASE}/console/gba-color`,
       };
     }
@@ -1844,6 +1945,8 @@
         descEn: 'Upload artwork (auto-mapped up to 4 AMS colors) or an .SVG file for recessed/raised engraving with live PLA tinting.',
         priceIt: 'Custodie 3D · SP / Color / Pocket / GBA',
         priceEn: '3D Cases · SP / Color / Pocket / GBA',
+        thumb: './assets/gallery/pokemon-3d-cases-trio.webp',
+        cover: true,
         url: `${CONFIGURATOR_BASE}/custodie-3d/case-gba-sp`,
       };
     }
@@ -1858,6 +1961,8 @@
         descEn: 'Translucent resin case & strap highlighting luminous custom dials with an unmistakable ice aesthetic.',
         priceIt: 'F-91WS-7 · Sandbox + Box 3D',
         priceEn: 'F-91WS-7 · Sandbox + 3D Box',
+        thumb: './assets/gallery/casio-zelda.webp',
+        cover: true,
         url: `${CONFIGURATOR_BASE}/orologi/casio-f91ws-7`,
       };
     }
@@ -1872,6 +1977,7 @@
         descEn: 'Stainless steel bracelet and custom dial with crisp LCD readability, ideal paired with a matching 3D Box.',
         priceIt: 'A158WA-1 · Serie Acciaio 2D/3D',
         priceEn: 'A158WA-1 · Steel Series 2D/3D',
+        thumb: './assets/products/casio-a158w-thumb.webp',
         url: `${CONFIGURATOR_BASE}/orologi/casio-a158w`,
       };
     }
@@ -1886,6 +1992,7 @@
         descEn: 'Clean minimalist bezel that frames dark artwork like Doctor Doom or stealth themes cleanly.',
         priceIt: 'F-91WB-1A · Sandbox Matte Black',
         priceEn: 'F-91WB-1A · Matte Black Sandbox',
+        thumb: './assets/products/casio-f91w-thumb.webp',
         url: `${CONFIGURATOR_BASE}/orologi/casio-f91wb-1a`,
       };
     }
@@ -1900,6 +2007,7 @@
         descEn: 'The 90s icon: lightweight, timeless, and ready to preview your artwork or custom caption in the 2D Sandbox.',
         priceIt: 'F-91W-1 · Sandbox 2D Gratis',
         priceEn: 'F-91W-1 · Free 2D Sandbox',
+        thumb: './assets/products/casio-f91w-thumb.webp',
         url: `${CONFIGURATOR_BASE}/orologi/casio-f91w`,
       };
     }
@@ -1913,12 +2021,14 @@
       descEn: 'Bold matte blue finish tailored for Pokémon, Spider-Man, or One Piece dial builds.',
       priceIt: 'F-91WB-2A1 · Sandbox Matte Pop',
       priceEn: 'F-91WB-2A1 · Matte Pop Sandbox',
+      thumb: './assets/products/casio-f91w-thumb.webp',
       url: `${CONFIGURATOR_BASE}/orologi/casio-f91wb-2a1`,
     };
   }
 
   function renderFinder() {
     const stepPill = document.getElementById('finderStepPill');
+    const backBtn = document.getElementById('finderBackBtn');
     const progressBar = document.getElementById('finderProgressBar');
     const questionEl = document.getElementById('finderQuestion');
     const optionsEl = document.getElementById('finderOptions');
@@ -1927,6 +2037,7 @@
     if (!questionEl || !optionsEl || !bodyEl || !resultEl) return;
 
     const isEn = currentLang === 'en';
+    if (backBtn) backBtn.hidden = !(finderStep > 0 && finderStep < FINDER_QUESTIONS.length);
     if (finderStep < FINDER_QUESTIONS.length) {
       const q = FINDER_QUESTIONS[finderStep];
       bodyEl.hidden = false;
@@ -1963,6 +2074,12 @@
       const descEl = document.getElementById('finderResultDesc');
       const priceEl = document.getElementById('finderResultPrice');
       const launchEl = document.getElementById('finderLaunchBtn');
+      const thumbEl = document.getElementById('finderResultThumb');
+      if (thumbEl && res.thumb) {
+        thumbEl.src = res.thumb;
+        thumbEl.alt = isEn ? res.titleEn : res.titleIt;
+        thumbEl.classList.toggle('is-cover', Boolean(res.cover));
+      }
       if (badgeEl) badgeEl.textContent = isEn ? res.badgeEn : res.badgeIt;
       if (titleEl) titleEl.textContent = isEn ? res.titleEn : res.titleIt;
       if (descEl) descEl.textContent = isEn ? res.descEn : res.descIt;
@@ -1974,6 +2091,12 @@
     }
   }
 
+  document.getElementById('finderBackBtn')?.addEventListener('click', () => {
+    if (finderStep > 0) {
+      finderStep -= 1;
+      renderFinder();
+    }
+  });
   document.getElementById('finderResetBtn')?.addEventListener('click', () => {
     finderStep = 0;
     finderAnswers = {};
@@ -3398,4 +3521,24 @@
   renderReelsStrip();
   loadHubState();
   loadDarkChroniclesTop3();
+
+  // Lightbox deep-link support (?item=<slug-or-index>#gallery)
+  try {
+    const params = new URLSearchParams(window.location.search);
+    const rawItem = params.get('item');
+    if (rawItem) {
+      const idx = GALLERY_DATA.findIndex((g) => g.slug === rawItem);
+      const numericIdx = /^\d+$/.test(rawItem) ? Number(rawItem) : -1;
+      const targetIdx = idx >= 0 ? idx : (numericIdx >= 0 && numericIdx < GALLERY_DATA.length ? numericIdx : -1);
+      if (targetIdx >= 0) {
+        params.delete('item');
+        const qs = params.toString();
+        const cleanHref = `${window.location.pathname}${qs ? `?${qs}` : ''}${window.location.hash}`;
+        window.history.replaceState(null, '', cleanHref);
+        openLightbox(targetIdx);
+      }
+    }
+  } catch {
+    /* ignore malformed query */
+  }
 })();
