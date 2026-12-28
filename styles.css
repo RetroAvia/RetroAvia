@@ -178,7 +178,7 @@ img {
 
 main > .section:nth-of-type(n + 2) {
   content-visibility: auto;
-  contain-intrinsic-size: auto 600px;
+  contain-intrinsic-size: auto none auto 480px;
 }
 
 @media (min-width: 768px) {
@@ -3163,22 +3163,6 @@ dialog.studio-overlay::backdrop {
   color: #ff6b6b;
   background: rgba(255, 94, 91, 0.14);
   border: 1px solid rgba(255, 94, 91, 0.34);
-}
-
-.support-kofi-tag {
-  display: inline-flex;
-  align-items: center;
-  white-space: nowrap;
-  flex-shrink: 0;
-  padding: 0.2rem 0.58rem;
-  border-radius: var(--radius-pill);
-  font-family: var(--font-mono);
-  font-size: 0.66rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  color: #fff6f6;
-  background: linear-gradient(135deg, #ff5e5b, #d92d34);
-  border: 1px solid rgba(255, 130, 130, 0.45);
 }
 
 .poll-total {
