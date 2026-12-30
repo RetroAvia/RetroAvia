@@ -12,9 +12,10 @@
     <meta name="theme-color" content="#080606" />
     <title>RetroAvia Admin — Control Center</title>
     <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
-    <link rel="stylesheet" href="./styles.css?v=24" />
+    <link rel="stylesheet" href="./styles.css?v=25" />
     <script src="./story-card.js?v=15" defer></script>
-    <script src="./admin.js?v=6" defer></script>
+    <script src="./js/qr-lite.js?v=1" defer></script>
+    <script src="./admin.js?v=7" defer></script>
     <style>
       .admin-shell {
         width: min(100%, 70rem);
@@ -943,6 +944,182 @@
         color: var(--ink-muted);
       }
       .st-onboard strong { color: var(--ink); }
+      .admin-kbd-pill {
+        padding: 0.25rem 0.6rem;
+        border-radius: var(--radius-pill);
+        border: 1px solid rgba(255, 236, 204, 0.14);
+        background: rgba(255, 255, 255, 0.03);
+        font-family: var(--font-mono);
+        font-size: 0.66rem;
+        color: var(--ink-muted);
+      }
+      @media (max-width: 720px) { .admin-kbd-pill { display: none; } }
+      /* Diagnostics & Health Score */
+      .st-diag-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.85rem;
+      }
+      .st-score-wrap {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+      }
+      .st-score-badge {
+        display: grid;
+        place-items: center;
+        width: 3.4rem;
+        height: 3.4rem;
+        border-radius: 50%;
+        font-family: var(--font-display);
+        font-size: 1.2rem;
+        font-weight: 800;
+        border: 2.5px solid var(--accent);
+        background: rgba(242, 188, 82, 0.12);
+        color: #fff6df;
+        flex-shrink: 0;
+      }
+      .st-score-badge.is-good { border-color: #34d399; background: rgba(52, 211, 153, 0.14); color: #6ee7b7; }
+      .st-score-badge.is-warn { border-color: #f2bc52; background: rgba(242, 188, 82, 0.14); color: #fcd34d; }
+      .st-score-badge.is-bad { border-color: #d92d34; background: rgba(217, 45, 52, 0.16); color: #fca5a5; }
+      .st-pillars {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.45rem;
+      }
+      .st-pillar {
+        padding: 0.28rem 0.65rem;
+        border-radius: var(--radius-pill);
+        border: 1px solid rgba(255, 236, 204, 0.14);
+        font-family: var(--font-mono);
+        font-size: 0.68rem;
+        font-weight: 700;
+        color: var(--ink-muted);
+      }
+      .st-pillar.is-good { border-color: rgba(52, 211, 153, 0.45); color: #6ee7b7; background: rgba(52, 211, 153, 0.08); }
+      .st-pillar.is-warn { border-color: rgba(242, 188, 82, 0.5); color: #fcd34d; background: rgba(242, 188, 82, 0.08); }
+      .st-pillar.is-bad { border-color: rgba(217, 45, 52, 0.55); color: #fca5a5; background: rgba(217, 45, 52, 0.1); }
+      .st-diag-list {
+        display: grid;
+        gap: 0.45rem;
+        margin-top: 0.85rem;
+      }
+      .st-diag-row {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.55rem;
+        padding: 0.58rem 0.78rem;
+        border-radius: 0.75rem;
+        border: 1px solid rgba(255, 236, 204, 0.1);
+        background: rgba(8, 6, 6, 0.45);
+        font-size: 0.8rem;
+        line-height: 1.45;
+        color: var(--ink-muted);
+      }
+      .st-diag-row strong { color: var(--ink); }
+      .st-diag-dot {
+        width: 0.5rem;
+        height: 0.5rem;
+        border-radius: 50%;
+        margin-top: 0.36rem;
+        flex-shrink: 0;
+        background: #34d399;
+      }
+      .st-diag-row.is-warn .st-diag-dot { background: #f2bc52; }
+      .st-diag-row.is-bad .st-diag-dot { background: #d92d34; }
+      /* UTM & QR Studio */
+      .utm-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+      @media (min-width: 820px) {
+        .utm-grid { grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr); }
+      }
+      .utm-presets {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.4rem;
+      }
+      .utm-preset-btn {
+        padding: 0.34rem 0.7rem;
+        border-radius: var(--radius-pill);
+        border: 1px solid rgba(255, 236, 204, 0.16);
+        background: rgba(16, 12, 11, 0.85);
+        color: var(--ink-muted);
+        font-size: 0.74rem;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .utm-preset-btn.is-active,
+      .utm-preset-btn:hover {
+        border-color: rgba(242, 188, 82, 0.65);
+        color: var(--accent);
+        background: rgba(242, 188, 82, 0.1);
+      }
+      .utm-url-box {
+        padding: 0.62rem 0.78rem;
+        border-radius: 0.75rem;
+        border: 1px solid rgba(242, 188, 82, 0.28);
+        background: rgba(8, 6, 6, 0.82);
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        color: #fff6df;
+        word-break: break-all;
+      }
+      .utm-qr-box {
+        display: grid;
+        place-items: center;
+        gap: 0.65rem;
+        padding: 1rem;
+        border-radius: 0.95rem;
+        border: 1px solid rgba(242, 188, 82, 0.28);
+        background: rgba(8, 6, 6, 0.65);
+        text-align: center;
+      }
+      .utm-qr-svg {
+        width: 172px;
+        height: 172px;
+        padding: 0.45rem;
+        border-radius: 0.75rem;
+        background: #fcf7f0;
+        display: grid;
+        place-items: center;
+      }
+      .utm-qr-svg svg { width: 100%; height: 100%; display: block; }
+      .utm-tiktok-warn {
+        font-size: 0.7rem;
+        color: #fcd34d;
+        background: rgba(242, 188, 82, 0.1);
+        border: 1px solid rgba(242, 188, 82, 0.35);
+        border-radius: 0.6rem;
+        padding: 0.38rem 0.6rem;
+      }
+      .utm-history {
+        display: grid;
+        gap: 0.35rem;
+        margin-top: 0.85rem;
+      }
+      .utm-hist-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.6rem;
+        padding: 0.44rem 0.65rem;
+        border-radius: 0.6rem;
+        border: 1px solid rgba(255, 236, 204, 0.08);
+        background: rgba(255, 255, 255, 0.02);
+        font-size: 0.72rem;
+      }
+      .utm-hist-row code {
+        font-family: var(--font-mono);
+        color: var(--ink-muted);
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
     </style>
   </head>
   <body>
@@ -953,6 +1130,7 @@
           <span>Retro<span class="brand-accent">Avia</span> Admin</span>
         </a>
         <div class="admin-topbar-actions">
+          <span class="admin-kbd-pill" title="Scorciatoie tastiera quando sei loggato">1–6 Tab · R Aggiorna · L Blocca</span>
           <button type="button" id="refreshAdminBtn" class="btn btn-secondary btn-sm" hidden>
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
             <span>Aggiorna</span>
@@ -1076,9 +1254,10 @@
                 </select>
                 <label class="contest-check-row" style="font-size:0.76rem;">
                   <input type="checkbox" id="stAutoRefresh" />
-                  <span>Auto 60s</span>
+                  <span id="stAutoRefreshLabel">Auto 60s</span>
                 </label>
                 <button type="button" id="stRefreshBtn" class="btn btn-secondary btn-sm">Aggiorna</button>
+                <button type="button" id="stCopyQuickBtn" class="btn btn-secondary btn-sm">Copia Sintesi Rapida</button>
                 <button type="button" id="stCopyAiBtn" class="btn btn-primary btn-sm">Copia Report per Antigravity</button>
                 <button type="button" id="stExportBtn" class="btn btn-secondary btn-sm">Esporta CSV</button>
               </div>
@@ -1100,6 +1279,21 @@
               <div class="st-kpis" id="stKpis"></div>
               <div class="st-kpis" id="stFunnel"></div>
               <div class="st-insights" id="stInsights"></div>
+
+              <!-- Auto-Diagnostics & Health Score Card -->
+              <div class="st-card st-section-gap" id="stDiagnosticsCard">
+                <div class="st-diag-head">
+                  <div class="st-score-wrap">
+                    <div class="st-score-badge" id="stHealthScore">—</div>
+                    <div>
+                      <h3 style="font-size:0.96rem;">Diagnostica Automatica &amp; Health Score</h3>
+                      <span style="font-size:0.74rem; color:var(--ink-muted);" id="stHealthSummary">Analisi funnel, conversioni, Core Web Vitals ed errori reali.</span>
+                    </div>
+                  </div>
+                  <div class="st-pillars" id="stHealthPillars"></div>
+                </div>
+                <div class="st-diag-list" id="stDiagnosticsList"></div>
+              </div>
 
               <div class="st-card">
                 <div class="st-card-head">
@@ -1152,6 +1346,65 @@
               <div class="st-card st-section-gap">
                 <div class="st-card-head"><h3>Attività recente</h3><span>ultimi 25 eventi</span></div>
                 <div class="st-feed" id="stFeed"></div>
+              </div>
+
+              <!-- UTM Campaign Link & QR Studio -->
+              <div class="st-card st-section-gap" id="stUtmBuilderCard">
+                <div class="st-card-head">
+                  <h3>UTM Campaign &amp; QR Studio</h3>
+                  <span>Link tracciati · QR locale offline</span>
+                </div>
+                <div class="utm-grid">
+                  <div style="display:grid; gap:0.72rem; align-content:start;">
+                    <div class="utm-presets" id="utmPresetBar" role="group" aria-label="Preset canale">
+                      <button type="button" class="utm-preset-btn is-active" data-utm-preset="ig_bio">Instagram Bio</button>
+                      <button type="button" class="utm-preset-btn" data-utm-preset="ig_reel">IG Story / Reel</button>
+                      <button type="button" class="utm-preset-btn" data-utm-preset="pinterest">Pinterest Pin</button>
+                      <button type="button" class="utm-preset-btn" data-utm-preset="tiktok">TikTok Bio</button>
+                      <button type="button" class="utm-preset-btn" data-utm-preset="youtube">YouTube</button>
+                      <button type="button" class="utm-preset-btn" data-utm-preset="card_qr">Card / Box QR</button>
+                    </div>
+                    <div class="admin-grid-2">
+                      <label class="contest-field">
+                        <span>Destinazione</span>
+                        <select id="utmDestSelect" class="contest-input">
+                          <option value="https://retroavia.github.io/RetroAvia/">Home Hub</option>
+                          <option value="https://retroavia.github.io/RetroAvia/#gallery">Galleria Reale</option>
+                          <option value="https://retroavia.github.io/RetroAvia/?item=casio-spiderman#gallery">Casio Spider-Man</option>
+                          <option value="https://retroavia.github.io/RetroAvia/?item=casio-zelda#gallery">Casio Zelda</option>
+                          <option value="https://retroavia.github.io/RetroAvia/?item=gba-sp-charizard-x#gallery">GBA SP Charizard X</option>
+                          <option value="https://retroavia.github.io/RetroAvia/?item=custodie-3d-pokemon#gallery">Custodie 3D Pokémon</option>
+                          <option value="https://retroavia.github.io/RetroAvia/#lab-hub">Community &amp; Torneo</option>
+                          <option value="https://configuratore-five.vercel.app/">Sandbox 2D/3D</option>
+                        </select>
+                      </label>
+                      <label class="contest-field">
+                        <span>Campagna (utm_campaign)</span>
+                        <input type="text" id="utmCampaignInput" class="contest-input" maxlength="64" placeholder="es. reel_spiderman_gen" value="bio_main" />
+                      </label>
+                    </div>
+                    <div class="admin-grid-2">
+                      <label class="contest-field">
+                        <span>Sorgente (utm_source)</span>
+                        <input type="text" id="utmSourceInput" class="contest-input" maxlength="40" value="instagram" />
+                      </label>
+                      <label class="contest-field">
+                        <span>Mezzo (utm_medium)</span>
+                        <input type="text" id="utmMediumInput" class="contest-input" maxlength="40" value="bio" />
+                      </label>
+                    </div>
+                    <div class="utm-url-box" id="utmUrlPreview">https://retroavia.github.io/RetroAvia/</div>
+                    <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
+                      <button type="button" id="utmCopyBtn" class="btn btn-primary btn-sm">Copia Link UTM</button>
+                      <button type="button" id="utmDownloadQrBtn" class="btn btn-secondary btn-sm">Scarica QR PNG</button>
+                    </div>
+                  </div>
+                  <div class="utm-qr-box">
+                    <div class="utm-qr-svg" id="utmQrPreview"></div>
+                    <span class="utm-tiktok-warn">Attenzione: non inquadrare mai QR code leggibili nei video o caroselli TikTok.</span>
+                  </div>
+                </div>
+                <div class="utm-history" id="utmHistoryList"></div>
               </div>
 
               <div class="admin-subbox st-section-gap" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem;">

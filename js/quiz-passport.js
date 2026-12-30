@@ -1,6 +1,6 @@
-import { FINDER_QUESTIONS, resolveFinderResult } from './catalog-data.js?v=24';
-import { I18N } from './i18n.js?v=24';
-import { launchConfetti } from './effects.js?v=24';
+import { FINDER_QUESTIONS, getFinderText, resolveFinderResult } from './catalog-data.js?v=25';
+import { I18N } from './i18n.js?v=25';
+import { launchConfetti } from './effects.js?v=25';
 
 const PASSPORT_KEYS = ['gallery', 'filter', 'random', 'cmd', 'hub'];
 
@@ -114,6 +114,7 @@ export function initQuizPassport({ getLang, track, showToast, copyText, openLigh
   // Interactive 15s Finder Quiz (#finderCard)
   let finderStep = 0;
   let finderAnswers = {};
+  let lastQuizTitle = '';
 
   function renderFinder() {
     const stepPill = document.getElementById('finderStepPill');
@@ -125,7 +126,13 @@ export function initQuizPassport({ getLang, track, showToast, copyText, openLigh
     const resultEl = document.getElementById('finderResult');
     if (!questionEl || !optionsEl || !bodyEl || !resultEl) return;
 
-    const isEn = getLang() === 'en';
+    const lang = getLang();
+    const pickOpt = (opt, base) => opt[lang] || opt.en || opt.it || base || '';
+    const pickSub = (opt) => {
+      const key = `sub${lang.charAt(0).toUpperCase()}${lang.slice(1)}`;
+      return opt[key] || opt.subEn || opt.subIt || '';
+    };
+
     if (backBtn) backBtn.hidden = !(finderStep > 0 && finderStep < FINDER_QUESTIONS.length);
     if (finderStep < FINDER_QUESTIONS.length) {
       const q = FINDER_QUESTIONS[finderStep];
@@ -133,13 +140,15 @@ export function initQuizPassport({ getLang, track, showToast, copyText, openLigh
       resultEl.hidden = true;
       if (stepPill) stepPill.textContent = `${finderStep + 1} / ${FINDER_QUESTIONS.length}`;
       if (progressBar) progressBar.style.width = `${Math.round(((finderStep + 1) / FINDER_QUESTIONS.length) * 100)}%`;
-      questionEl.textContent = isEn ? q.en : q.it;
+      questionEl.textContent = q[lang] || q.en || q.it;
       const frag = document.createDocumentFragment();
       q.options.forEach((opt) => {
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'finder-opt-btn';
-        btn.innerHTML = `<span><strong>${isEn ? opt.en : opt.it}</strong><span class="finder-opt-sub">${isEn ? opt.subEn : opt.subIt}</span></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>`;
+        btn.innerHTML = `<span><strong></strong><span class="finder-opt-sub"></span></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>`;
+        btn.querySelector('strong').textContent = pickOpt(opt);
+        btn.querySelector('.finder-opt-sub').textContent = pickSub(opt);
         btn.addEventListener('click', () => {
           finderAnswers[q.key] = opt.val;
           finderStep += 1;
@@ -153,6 +162,7 @@ export function initQuizPassport({ getLang, track, showToast, copyText, openLigh
       optionsEl.replaceChildren(frag);
     } else {
       const res = resolveFinderResult(finderAnswers);
+      lastQuizTitle = getFinderText(res, 'title', lang);
       const quizKey = `${finderAnswers.category}-${finderAnswers.vibe}-${finderAnswers.goal}`;
       track('quiz_complete', undefined, { result: quizKey }, `quiz:${quizKey}`);
       bodyEl.hidden = true;
@@ -167,13 +177,13 @@ export function initQuizPassport({ getLang, track, showToast, copyText, openLigh
       const thumbEl = document.getElementById('finderResultThumb');
       if (thumbEl && res.thumb) {
         thumbEl.src = res.thumb;
-        thumbEl.alt = isEn ? res.titleEn : res.titleIt;
+        thumbEl.alt = lastQuizTitle;
         thumbEl.classList.toggle('is-cover', Boolean(res.cover));
       }
-      if (badgeEl) badgeEl.textContent = isEn ? res.badgeEn : res.badgeIt;
-      if (titleEl) titleEl.textContent = isEn ? res.titleEn : res.titleIt;
-      if (descEl) descEl.textContent = isEn ? res.descEn : res.descIt;
-      if (priceEl) priceEl.textContent = isEn ? res.priceEn : res.priceIt;
+      if (badgeEl) badgeEl.textContent = getFinderText(res, 'badge', lang);
+      if (titleEl) titleEl.textContent = lastQuizTitle;
+      if (descEl) descEl.textContent = getFinderText(res, 'desc', lang);
+      if (priceEl) priceEl.textContent = getFinderText(res, 'price', lang);
       if (launchEl) {
         launchEl.href = res.url;
         launchEl.setAttribute('data-studio-url', res.url);
@@ -198,5 +208,6 @@ export function initQuizPassport({ getLang, track, showToast, copyText, openLigh
     closePassportDrawer,
     isPassportDrawerOpen,
     renderFinder,
+    getLastQuizResult: () => lastQuizTitle,
   };
 }

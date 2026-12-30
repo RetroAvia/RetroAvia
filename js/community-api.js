@@ -6,9 +6,9 @@ import {
   safeReelUrl,
   getCategoryMeta,
   getRoundLabel,
-} from './catalog-data.js?v=24';
-import { I18N } from './i18n.js?v=24';
-import { launchConfetti } from './effects.js?v=24';
+} from './catalog-data.js?v=25';
+import { I18N } from './i18n.js?v=25';
+import { launchConfetti } from './effects.js?v=25';
 
 function escapeHtml(str) {
   return String(str ?? '')
@@ -148,6 +148,7 @@ export function initCommunityHub({ getLang, track, showToast, copyText, unlockPa
   const contestFormBootTs = Date.now();
   const voterId = getOrCreateVoterId();
 
+  const getDict = (l) => I18N[l || getLang()] || I18N.en;
   const hubState = {
     poll: {
       id: null,
@@ -194,7 +195,7 @@ export function initCommunityHub({ getLang, track, showToast, copyText, unlockPa
 
     const lang = getLang();
     const p = hubState.poll;
-    const isEn = lang === 'en';
+    const isEn = lang !== 'it';
     if (titleEl) titleEl.textContent = (isEn ? p.title_en : p.title_it) || p.title_it;
     if (descEl) descEl.textContent = (isEn ? p.subtitle_en : p.subtitle_it) || p.subtitle_it;
 
@@ -286,15 +287,17 @@ export function initCommunityHub({ getLang, track, showToast, copyText, unlockPa
     }
   }
 
-  function renderBracketTreeHtml(t, isEn) {
+  function renderBracketTreeHtml(t, isEnArg) {
     if (!t || !Array.isArray(t.matches) || !t.matches.length) {
       return `<p class="hub-desc">${isEn ? 'Bracket not yet generated.' : 'Tabellone non ancora generato.'}</p>`;
     }
     const totalRounds = Math.max(1, Number(t.total_rounds || 1));
+    const isEn = typeof isEnArg === 'string' ? isEnArg !== 'it' : Boolean(isEnArg);
+    const lCode = typeof isEnArg === 'string' ? isEnArg : (isEn ? 'en' : 'it');
     let colsHtml = '';
     for (let r = 1; r <= totalRounds; r++) {
       const roundMatches = t.matches.filter((m) => Number(m.round_number) === r);
-      const rTitle = getRoundLabel(r, totalRounds, isEn);
+      const rTitle = getRoundLabel(r, totalRounds, lCode);
       const matchesHtml = roundMatches
         .map((m) => {
           const a = m.entry_a;
@@ -380,7 +383,7 @@ export function initCommunityHub({ getLang, track, showToast, copyText, unlockPa
   }
 
   function renderTournamentView(c, t, lang) {
-    const isEn = lang === 'en';
+    const isEn = lang !== 'it';
     const stepperEl = document.getElementById('tourneyStepper');
     const formulaEl = document.getElementById('tourneyFormulaPill');
     const votesEl = document.getElementById('tourneyVotesPill');
@@ -399,7 +402,7 @@ export function initCommunityHub({ getLang, track, showToast, copyText, unlockPa
     let stepHtml = '';
     for (let r = 1; r <= totalRounds; r++) {
       const cls = r < currentRound ? 'is-done' : r === currentRound ? 'is-current' : '';
-      stepHtml += `<span class="tourney-step ${cls}">${escapeHtml(getRoundLabel(r, totalRounds, isEn))}</span>`;
+      stepHtml += `<span class="tourney-step ${cls}">${escapeHtml(getRoundLabel(r, totalRounds, lang))}</span>`;
     }
     stepHtml += `<span class="tourney-step">${isEn ? 'Cup' : 'Coppa'}</span>`;
     stepperEl.innerHTML = stepHtml;
@@ -436,12 +439,12 @@ export function initCommunityHub({ getLang, track, showToast, copyText, unlockPa
         return `
           <article class="tourney-duel-card">
             <div class="tourney-duel-head">
-              <span class="tourney-duel-title">${escapeHtml(getRoundLabel(currentRound, totalRounds, isEn))} · ${isEn ? 'Match' : 'Sfida'} ${idx + 1}</span>
+              <span class="tourney-duel-title">${escapeHtml(getRoundLabel(currentRound, totalRounds, lang))} · ${isEn ? 'Match' : 'Sfida'} ${idx + 1}</span>
               <div class="tourney-duel-actions">
                 <span class="eco-pill">${Number(m.votes_a || 0) + Number(m.votes_b || 0)} ${isEn ? 'votes' : 'voti'}</span>
                 <button type="button" class="btn btn-secondary btn-sm tourney-story-btn" data-match-id="${escapeHtml(m.id)}">
                   <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="12" height="20" x="6" y="2" rx="2"/><path d="M12 18h.01"/></svg>
-                  <span>${escapeHtml(I18N[lang].storyBtnCta)}</span>
+                  <span>${escapeHtml(getDict(lang).storyBtnCta)}</span>
                 </button>
               </div>
             </div>
@@ -474,7 +477,7 @@ export function initCommunityHub({ getLang, track, showToast, copyText, unlockPa
         try {
           const cdEl = document.getElementById('tourneyCountdownPill');
           await window.RetroAviaStoryCard.downloadMatchStory({
-            roundLabel: getRoundLabel(currentRound, totalRounds, isEn),
+            roundLabel: getRoundLabel(currentRound, totalRounds, lang),
             title: `${m.entry_a?.theme_title || ''} vs ${m.entry_b?.theme_title || ''}`,
             entryA: m.entry_a,
             entryB: m.entry_b,
@@ -487,7 +490,7 @@ export function initCommunityHub({ getLang, track, showToast, copyText, unlockPa
             communityWeight: commW,
             countdownText: cdEl && !cdEl.hidden ? cdEl.textContent : '',
           });
-          showToast(I18N[getLang()].storySavedToast);
+          showToast(getDict().storySavedToast);
         } finally {
           btn.disabled = false;
         }
@@ -595,7 +598,7 @@ export function initCommunityHub({ getLang, track, showToast, copyText, unlockPa
           <div class="runnerup-left">
             ${ruImg ? `<img src="${escapeHtml(ruImg)}" alt="${escapeHtml(ru.theme_title)}" class="runnerup-thumb" loading="lazy" decoding="async" />` : ''}
             <div>
-              <span class="eco-pill" style="margin-bottom:0.3rem;">${escapeHtml(I18N[lang].runnerUpBadge)}</span>
+              <span class="eco-pill" style="margin-bottom:0.3rem;">${escapeHtml(getDict(lang).runnerUpBadge)}</span>
               <div style="font-weight:800; font-size:0.95rem;">${escapeHtml(ru.theme_title)}</div>
               <div style="font-size:0.78rem; color:var(--ink-muted);">${escapeHtml(ruAuthor)}</div>
             </div>
@@ -663,7 +666,7 @@ export function initCommunityHub({ getLang, track, showToast, copyText, unlockPa
       return;
     }
     card.removeAttribute('hidden');
-    const isEn = lang === 'en';
+    const isEn = lang !== 'it';
     const titleEl = document.getElementById('contestTitleEl');
     const descEl = document.getElementById('contestDescEl');
     const recEl = document.getElementById('contestRecognitionEl');
@@ -682,7 +685,7 @@ export function initCommunityHub({ getLang, track, showToast, copyText, unlockPa
 
     if (deadlineEl) {
       if (status === 'tournament' && hubState.tournament) {
-        const rName = getRoundLabel(hubState.tournament.current_round, hubState.tournament.total_rounds, isEn);
+        const rName = getRoundLabel(hubState.tournament.current_round, hubState.tournament.total_rounds, lang);
         deadlineEl.textContent = isEn ? `Live Tournament · ${rName}` : `Torneo Live · ${rName}`;
       } else if (status === 'completed') {
         deadlineEl.textContent = isEn ? 'Edition Completed · Winner Crowned' : 'Edizione Conclusa · Campione Eletto';
@@ -738,7 +741,7 @@ export function initCommunityHub({ getLang, track, showToast, copyText, unlockPa
       return;
     }
     const lang = getLang();
-    const isEn = lang === 'en';
+    const isEn = lang !== 'it';
     const cat = getCategoryMeta(wb.category || 'casio', lang);
     const title = (isEn ? wb.title_en : wb.title_it) || wb.title_it;
     const note = (isEn ? wb.status_note_en : wb.status_note_it) || wb.status_note_it;
@@ -756,7 +759,7 @@ export function initCommunityHub({ getLang, track, showToast, copyText, unlockPa
       <div class="workbench-body">
         <div class="workbench-top">
           <div class="tourney-duel-actions">
-            <span class="hub-live-beacon"><span class="hub-live-dot" aria-hidden="true"></span><span>${escapeHtml(I18N[lang].wbLivePill)}</span></span>
+            <span class="hub-live-beacon"><span class="hub-live-dot" aria-hidden="true"></span><span>${escapeHtml(getDict(lang).wbLivePill)}</span></span>
             <span class="tourney-cat-pill">${cat.svg}<span>${escapeHtml(cat.label)}</span></span>
           </div>
           <span class="eco-pill">${escapeHtml(eta)}</span>
@@ -770,7 +773,7 @@ export function initCommunityHub({ getLang, track, showToast, copyText, unlockPa
       </div>
     `;
     document.getElementById('workbenchZoomBox')?.addEventListener('click', () => {
-      openCustomLightbox({ src: imgUrl, title, badge: I18N[getLang()].wbLivePill });
+      openCustomLightbox({ src: imgUrl, title, badge: getDict().wbLivePill });
     });
   }
 
@@ -786,7 +789,7 @@ export function initCommunityHub({ getLang, track, showToast, copyText, unlockPa
     }
     sec.hidden = false;
     const lang = getLang();
-    const isEn = lang === 'en';
+    const isEn = lang !== 'it';
     if (countPill) {
       countPill.textContent = isEn ? `${list.length} editions` : `${list.length} ${list.length === 1 ? 'edizione' : 'edizioni'}`;
     }
@@ -849,7 +852,7 @@ export function initCommunityHub({ getLang, track, showToast, copyText, unlockPa
       return;
     }
     sec.hidden = false;
-    const isEn = getLang() === 'en';
+    const isEn = getLang() !== 'it';
     strip.innerHTML = list
       .map((r) => {
         const img = safeImageUrl(r.cover_url, true);
@@ -878,13 +881,13 @@ export function initCommunityHub({ getLang, track, showToast, copyText, unlockPa
     const entries = tdcLeaderboardCache?.entries || [];
     if (!entries.length) {
       strip.innerHTML = `
-        <div class="tdc-lb-head"><span>${escapeHtml(I18N[lang].lbTitle)}</span><span>${tdcLeaderboardCache?.offline ? 'ARENA' : 'LIVE'}</span></div>
-        <div style="font-size:0.74rem; color:var(--ink-muted);">${escapeHtml(I18N[lang].lbEmpty)}</div>
+        <div class="tdc-lb-head"><span>${escapeHtml(getDict(lang).lbTitle)}</span><span>${tdcLeaderboardCache?.offline ? 'ARENA' : 'LIVE'}</span></div>
+        <div style="font-size:0.74rem; color:var(--ink-muted);">${escapeHtml(getDict(lang).lbEmpty)}</div>
       `;
       return;
     }
     strip.innerHTML = `
-      <div class="tdc-lb-head"><span>${escapeHtml(tdcLeaderboardCache.label || I18N[lang].lbTitle)}</span><span>TOP 3</span></div>
+      <div class="tdc-lb-head"><span>${escapeHtml(tdcLeaderboardCache.label || getDict(lang).lbTitle)}</span><span>TOP 3</span></div>
       <div class="tdc-lb-list">
         ${entries.slice(0, 3).map((e, i) => `
           <div class="tdc-lb-row">
@@ -999,7 +1002,7 @@ export function initCommunityHub({ getLang, track, showToast, copyText, unlockPa
         try { sessionStorage.removeItem(HUB_CACHE_KEY); } catch { /* ignore */ }
         unlockPassport('hub');
         track('poll_vote', undefined, { option: String(optionId).slice(0, 40) });
-        showToast(I18N[getLang()].pollVotedToast);
+        showToast(getDict().pollVotedToast);
       }
     } catch (err) {
       showToast(err.message || (getLang() === 'en' ? 'Vote error, please try again.' : 'Errore durante il voto, riprova.'));
@@ -1024,7 +1027,7 @@ export function initCommunityHub({ getLang, track, showToast, copyText, unlockPa
       try { sessionStorage.removeItem(HUB_CACHE_KEY); } catch { /* ignore */ }
       unlockPassport('hub');
       track('tournament_vote');
-      showToast(I18N[getLang()].tourneyVotedToast);
+      showToast(getDict().tourneyVotedToast);
     } catch (err) {
       showToast(err.message || 'Errore voto');
     } finally {
@@ -1130,7 +1133,7 @@ export function initCommunityHub({ getLang, track, showToast, copyText, unlockPa
     const hpVal = document.getElementById('contestWebsiteHp')?.value || '';
     if (hpVal.trim().length > 0 || Date.now() - contestFormBootTs < 2500) {
       if (feedback) {
-        feedback.textContent = I18N[lang].contestSentToast;
+        feedback.textContent = getDict(lang).contestSentToast;
         feedback.classList.remove('is-error');
       }
       e.target.reset();
@@ -1142,7 +1145,7 @@ export function initCommunityHub({ getLang, track, showToast, copyText, unlockPa
       const lastTs = Number(localStorage.getItem(CONTEST_LAST_SUBMIT_KEY) || 0);
       if (lastTs && Date.now() - lastTs < CONTEST_COOLDOWN_MS) {
         if (feedback) {
-          feedback.textContent = I18N[lang].contestCooldown;
+          feedback.textContent = getDict(lang).contestCooldown;
           feedback.classList.add('is-error');
         }
         return;
@@ -1166,7 +1169,7 @@ export function initCommunityHub({ getLang, track, showToast, copyText, unlockPa
       !validIg
     ) {
       if (feedback) {
-        feedback.textContent = I18N[lang].contestInvalidFields;
+        feedback.textContent = getDict(lang).contestInvalidFields;
         feedback.classList.add('is-error');
       }
       return;
@@ -1176,14 +1179,14 @@ export function initCommunityHub({ getLang, track, showToast, copyText, unlockPa
     const privacyOk = document.getElementById('contestPrivacyCheck')?.checked;
     if (!ruleOk || !privacyOk) {
       if (feedback) {
-        feedback.textContent = I18N[lang].contestNeedConsent;
+        feedback.textContent = getDict(lang).contestNeedConsent;
         feedback.classList.add('is-error');
       }
       return;
     }
     if (!pendingContestUpload?.blob) {
       if (feedback) {
-        feedback.textContent = I18N[lang].contestNeedImg;
+        feedback.textContent = getDict(lang).contestNeedImg;
         feedback.classList.add('is-error');
       }
       uploadZone?.focus();
@@ -1192,7 +1195,7 @@ export function initCommunityHub({ getLang, track, showToast, copyText, unlockPa
 
     if (btn) btn.disabled = true;
     if (feedback) {
-      feedback.textContent = I18N[lang].contestUploading;
+      feedback.textContent = getDict(lang).contestUploading;
       feedback.classList.remove('is-error');
     }
 
@@ -1215,8 +1218,8 @@ export function initCommunityHub({ getLang, track, showToast, copyText, unlockPa
       renderContest();
       unlockPassport('hub');
       track('contest_submit', undefined, { category: String(category || '').slice(0, 20) });
-      if (feedback) feedback.textContent = I18N[lang].contestSentToast;
-      showToast(I18N[lang].contestSentToast);
+      if (feedback) feedback.textContent = getDict(lang).contestSentToast;
+      showToast(getDict(lang).contestSentToast);
     } catch (err) {
       if (feedback) {
         feedback.textContent = err.message || 'Connessione non riuscita, riprova tra poco.';
@@ -1251,10 +1254,10 @@ export function initCommunityHub({ getLang, track, showToast, copyText, unlockPa
   }
 
   document.getElementById('tourneyShareBtn')?.addEventListener('click', () => {
-    shareHubAnchor(I18N[getLang()].tourneyShareToast);
+    shareHubAnchor(getDict().tourneyShareToast);
   });
   document.getElementById('championShareBtn')?.addEventListener('click', () => {
-    shareHubAnchor(I18N[getLang()].champShareToast);
+    shareHubAnchor(getDict().champShareToast);
   });
   document.getElementById('championStoryBtn')?.addEventListener('click', async () => {
     const t = hubState.tournament;
@@ -1279,7 +1282,7 @@ export function initCommunityHub({ getLang, track, showToast, copyText, unlockPa
         commPct,
         juryScore: t.champion.jury_score,
       });
-      showToast(I18N[getLang()].storySavedToast);
+      showToast(getDict().storySavedToast);
     } finally {
       if (btn) btn.disabled = false;
     }
@@ -1297,7 +1300,7 @@ export function initCommunityHub({ getLang, track, showToast, copyText, unlockPa
     const span = btn.querySelector('span');
     if (span) {
       const lang = getLang();
-      span.textContent = willShow ? I18N[lang].champHideBracket : I18N[lang].champReviewBracket;
+      span.textContent = willShow ? getDict(lang).champHideBracket : getDict(lang).champReviewBracket;
     }
   });
 
@@ -1332,7 +1335,7 @@ export function initCommunityHub({ getLang, track, showToast, copyText, unlockPa
   function syncContestToggleText() {
     if (!contestToggleBtn || !contestCollapsible) return;
     const isOpen = contestCollapsible.classList.contains('is-open');
-    const dict = I18N[getLang()] || I18N.it;
+    const dict = getDict();
     const span = contestToggleBtn.querySelector('span');
     if (span) span.textContent = isOpen ? dict.contestToggleClose : dict.contestToggleOpen;
     contestToggleBtn.setAttribute('aria-expanded', String(isOpen));

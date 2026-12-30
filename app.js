@@ -1,9 +1,10 @@
-import { EMAIL, GALLERY_DATA, SUPPORT_URL } from './js/catalog-data.js?v=24';
-import { applyStaticTranslations, getInitialLang } from './js/i18n.js?v=24';
-import { initEffects } from './js/effects.js?v=24';
-import { initQuizPassport } from './js/quiz-passport.js?v=24';
-import { initCommunityHub } from './js/community-api.js?v=24';
-import { copyText, initUiModals, showToast } from './js/ui-modals.js?v=24';
+import { EMAIL, GALLERY_DATA, SUPPORT_URL } from './js/catalog-data.js?v=25';
+import { applyStaticTranslations, getInitialLang } from './js/i18n.js?v=25';
+import { initEffects } from './js/effects.js?v=25';
+import { initQuizPassport } from './js/quiz-passport.js?v=25';
+import { initCommunityHub } from './js/community-api.js?v=25';
+import { initAutomations } from './js/automations.js?v=25';
+import { copyText, initUiModals, showToast } from './js/ui-modals.js?v=25';
 
 const trackedOnce = new Set();
 function track(name, value, meta, onceKey) {
@@ -19,20 +20,20 @@ function track(name, value, meta, onceKey) {
 }
 
 let currentLang = getInitialLang();
-const langToggle = document.getElementById('langToggle');
 const langCodeEl = document.getElementById('langCode');
 
 let uiModals = null;
 let quizPassport = null;
 let communityHub = null;
+let automations = null;
 
 const effects = initEffects({
   isAnyModalOpen: () => uiModals?.isAnyModalOpen() ?? false,
 });
 
-function applyLanguage(lang) {
+async function applyLanguage(lang) {
   currentLang = lang;
-  applyStaticTranslations(lang, langCodeEl);
+  await applyStaticTranslations(lang, langCodeEl);
   quizPassport?.renderFinder();
   communityHub?.renderWorkbench();
   communityHub?.renderPoll();
@@ -41,6 +42,7 @@ function applyLanguage(lang) {
   communityHub?.renderReelsStrip();
   communityHub?.renderTdcLeaderboard();
   communityHub?.syncContestToggleText();
+  automations?.renderLanguage();
   const lbIdx = uiModals?.getActiveLightboxIndex();
   if (lbIdx !== null && lbIdx !== undefined) {
     uiModals.renderLightbox(lbIdx);
@@ -49,10 +51,15 @@ function applyLanguage(lang) {
 
 uiModals = initUiModals({
   getLang: () => currentLang,
+  setLanguage: async (nextLang) => {
+    await applyLanguage(nextLang);
+    track('lang_switch', undefined, { to: currentLang });
+  },
   toggleLanguage: () => applyLanguage(currentLang === 'it' ? 'en' : 'it'),
   track,
   prefersReduced: effects.prefersReduced,
   getPassportApi: () => quizPassport,
+  getAutomationsApi: () => automations,
   resumeHeroParticles: effects.resumeHeroParticles,
 });
 
@@ -65,6 +72,16 @@ quizPassport = initQuizPassport({
   openCmdPalette: uiModals.openCmdPalette,
 });
 
+automations = initAutomations({
+  getLang: () => currentLang,
+  track,
+  showToast,
+  copyText,
+  openStudio: uiModals.openStudio,
+  openLightbox: uiModals.openLightbox,
+  getLastQuizResult: quizPassport.getLastQuizResult,
+});
+
 communityHub = initCommunityHub({
   getLang: () => currentLang,
   track,
@@ -74,17 +91,10 @@ communityHub = initCommunityHub({
   openCustomLightbox: uiModals.openCustomLightbox,
 });
 
-if (langToggle) {
-  langToggle.addEventListener('click', () => {
-    applyLanguage(currentLang === 'it' ? 'en' : 'it');
-    track('lang_switch', undefined, { to: currentLang });
-  });
-}
-
 document.getElementById('copyEmailBtn')?.addEventListener('click', async () => {
   if (await copyText(EMAIL)) {
     track('copy_email');
-    showToast(currentLang === 'en' ? 'Email copied to clipboard!' : 'Email copiata negli appunti!');
+    showToast(currentLang === 'en' ? 'Email copied to clipboard!' : currentLang === 'es' ? '¡Email copiado al portapapeles!' : currentLang === 'fr' ? 'Email copié dans le presse-papiers !' : 'Email copiata negli appunti!');
   }
 });
 

@@ -1,5 +1,5 @@
-import { CONFIGURATOR_BASE, EMAIL, GALLERY_DATA, safeImageUrl } from './catalog-data.js?v=24';
-import { I18N } from './i18n.js?v=24';
+import { CONFIGURATOR_BASE, EMAIL, GALLERY_DATA, getGalleryText, safeImageUrl } from './catalog-data.js?v=25';
+import { I18N } from './i18n.js?v=25';
 
 export function showToast(message) {
   const toastEl = document.getElementById('toast');
@@ -21,10 +21,12 @@ export async function copyText(text) {
 
 export function initUiModals({
   getLang,
+  setLanguage,
   toggleLanguage,
   track,
   prefersReduced,
   getPassportApi,
+  getAutomationsApi,
   resumeHeroParticles,
 }) {
   let activeLightboxIndex = null;
@@ -87,9 +89,76 @@ export function initUiModals({
     }, { passive: true });
   }
 
-  // Gallery filter + Mobile 6-card collapse + Surprise Me Random Picker
+  // 4-Language Native Popover (with manual fallback + Anchor Positioning fallback)
+  const langToggleBtn = document.getElementById('langToggle');
+  const langPopover = document.getElementById('langPopover');
+  const supportsPopover = typeof HTMLElement !== 'undefined' && 'popover' in HTMLElement.prototype;
+  const supportsAnchorPos = Boolean(window.CSS?.supports?.('position-area: bottom'));
+
+  const positionLangPopover = () => {
+    if (!langToggleBtn || !langPopover || supportsAnchorPos) return;
+    const r = langToggleBtn.getBoundingClientRect();
+    langPopover.style.position = 'fixed';
+    langPopover.style.top = `${Math.round(r.bottom + 8)}px`;
+    langPopover.style.right = `${Math.max(12, Math.round(window.innerWidth - r.right))}px`;
+    langPopover.style.left = 'auto';
+  };
+
+  if (langPopover && langToggleBtn) {
+    if (supportsPopover) {
+      langPopover.addEventListener('beforetoggle', (e) => {
+        if (e.newState === 'open') positionLangPopover();
+      });
+    } else {
+      langPopover.hidden = true;
+      langToggleBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const willOpen = langPopover.hidden;
+        if (willOpen) positionLangPopover();
+        langPopover.hidden = !willOpen;
+        langPopover.classList.toggle('is-open-fallback', willOpen);
+      });
+      document.addEventListener('pointerdown', (e) => {
+        if (!langPopover.hidden && !langPopover.contains(e.target) && !langToggleBtn.contains(e.target)) {
+          langPopover.hidden = true;
+          langPopover.classList.remove('is-open-fallback');
+        }
+      }, { passive: true });
+    }
+
+    langPopover.querySelectorAll('[data-lang]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const nextLang = btn.getAttribute('data-lang');
+        if (supportsPopover) {
+          try { langPopover.hidePopover(); } catch { /* ignore */ }
+        } else {
+          langPopover.hidden = true;
+          langPopover.classList.remove('is-open-fallback');
+        }
+        if (nextLang && typeof setLanguage === 'function') {
+          await setLanguage(nextLang);
+        }
+      });
+    });
+  }
+
+  // Gallery filter + Saved filter + Mobile 6-card collapse + Surprise Me Random Picker
   const galleryGridEl = document.getElementById('galleryGrid');
   const galleryExpandMobileBtn = document.getElementById('galleryExpandMobileBtn');
+
+  function applyGalleryFilter(filter) {
+    const favSet = new Set(getAutomationsApi?.()?.getFavorites?.() || []);
+    document.querySelectorAll('.gallery-card').forEach((card) => {
+      const cat = card.getAttribute('data-category');
+      const idx = Number(card.getAttribute('data-lightbox-index') || -1);
+      const slug = GALLERY_DATA[idx]?.slug || '';
+      const hide =
+        filter === 'saved'
+          ? !favSet.has(slug)
+          : filter !== 'all' && cat !== filter;
+      card.toggleAttribute('hidden', hide);
+    });
+  }
 
   document.querySelectorAll('.filter-pill').forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -106,16 +175,11 @@ export function initUiModals({
         b.classList.toggle('is-active', active);
         b.setAttribute('aria-pressed', String(active));
       });
-      const applyFilter = () => {
-        document.querySelectorAll('.gallery-card').forEach((card) => {
-          const cat = card.getAttribute('data-category');
-          card.toggleAttribute('hidden', filter !== 'all' && cat !== filter);
-        });
-      };
-      if (typeof document.startViewTransition === 'function' && !prefersReduced) {
-        document.startViewTransition(applyFilter);
+      const canViewTransition = typeof document.startViewTransition === 'function' && !prefersReduced && window.innerWidth > 768;
+      if (canViewTransition) {
+        document.startViewTransition(() => applyGalleryFilter(filter));
       } else {
-        applyFilter();
+        applyGalleryFilter(filter);
       }
     });
   });
@@ -133,13 +197,42 @@ export function initUiModals({
     openLightbox(rand);
   });
 
-  // Lightbox (Native <dialog> for Gallery + Custom Poll/Tournament Artwork)
+  // Lightbox 2.0 (Native <dialog> for Gallery + Specs + Filmstrip + Save + Custom Artwork)
   const lightboxPrevBtn = document.getElementById('lightboxPrev');
   const lightboxNextBtn = document.getElementById('lightboxNext');
   const lightboxShareBtn = document.getElementById('lightboxShareBtn');
+  const lightboxFavBtn = document.getElementById('lightboxFavBtn');
+  const lightboxFavLabel = document.getElementById('lightboxFavLabel');
   const lightboxBadge = document.getElementById('lightboxBadge');
+  const lightboxModel = document.getElementById('lightboxModel');
+  const lightboxSpecs = document.getElementById('lightboxSpecs');
+  const lightboxFilmstrip = document.getElementById('lightboxFilmstrip');
+  const lightboxEbayBtn = document.getElementById('lightboxEbayBtn');
   const lightboxCtaLabel = document.getElementById('lightboxCtaLabel');
   const lightboxMedia = document.getElementById('lightboxMedia');
+
+  // Build Lightbox filmstrip once
+  if (lightboxFilmstrip) {
+    const stripFrag = document.createDocumentFragment();
+    GALLERY_DATA.forEach((item, idx) => {
+      const thumb = document.createElement('button');
+      thumb.type = 'button';
+      thumb.className = 'lightbox-thumb';
+      thumb.setAttribute('data-lb-idx', String(idx));
+      thumb.setAttribute('aria-label', item.capIt);
+      const img = document.createElement('img');
+      img.src = item.src;
+      img.alt = '';
+      img.width = 56;
+      img.height = 56;
+      img.loading = 'lazy';
+      img.decoding = 'async';
+      thumb.appendChild(img);
+      thumb.addEventListener('click', () => openLightbox(idx));
+      stripFrag.appendChild(thumb);
+    });
+    lightboxFilmstrip.replaceChildren(stripFrag);
+  }
 
   // Modern Web Guidance fallback for browsers lacking <dialog closedby="any">
   if (typeof HTMLDialogElement !== 'undefined' && !('closedBy' in HTMLDialogElement.prototype)) {
@@ -162,31 +255,73 @@ export function initUiModals({
     if (lightboxPrevBtn) lightboxPrevBtn.hidden = !visible;
     if (lightboxNextBtn) lightboxNextBtn.hidden = !visible;
     if (lightboxShareBtn) lightboxShareBtn.hidden = !visible;
+    if (lightboxFavBtn) lightboxFavBtn.hidden = !visible;
+    if (lightboxEbayBtn) lightboxEbayBtn.hidden = !visible;
     if (lightboxCta) lightboxCta.hidden = !visible;
+    if (lightboxSpecs) lightboxSpecs.hidden = !visible;
+    if (lightboxModel) lightboxModel.hidden = !visible;
+    if (lightboxFilmstrip) lightboxFilmstrip.hidden = !visible;
+  }
+
+  function syncLightboxFavBtn(slug) {
+    if (!lightboxFavBtn) return;
+    const saved = Boolean(getAutomationsApi?.()?.isFavorite?.(slug));
+    const dict = I18N[getLang()] || I18N.en;
+    lightboxFavBtn.classList.toggle('is-saved', saved);
+    lightboxFavBtn.setAttribute('aria-pressed', String(saved));
+    if (lightboxFavLabel) {
+      lightboxFavLabel.textContent = saved ? (dict.lightboxSaved || 'Salvato') : (dict.lightboxSave || 'Salva');
+    }
   }
 
   function renderLightbox(index) {
     const item = GALLERY_DATA[index];
     if (!item || !lightboxImg || !lightboxTitle || !lightboxCounter || !lightboxCta) return;
     const lang = getLang();
+    const dict = I18N[lang] || I18N.en;
     setLightboxGalleryControls(true);
     lightboxImg.src = item.src;
-    lightboxImg.alt = lang === 'en' ? item.altEn : item.altIt;
-    lightboxTitle.textContent = lang === 'en' ? item.capEn : item.capIt;
+    lightboxImg.alt = getGalleryText(item, 'alt', lang);
+    lightboxTitle.textContent = getGalleryText(item, 'cap', lang);
     lightboxCounter.textContent = `${index + 1} / ${GALLERY_DATA.length}`;
     lightboxCta.href = item.url;
     if (lightboxCtaLabel) {
       lightboxCtaLabel.textContent = item.url.includes('/Galleria')
-        ? I18N[lang].lightboxGalleryCta
-        : I18N[lang].lightboxCta;
+        ? (dict.lightboxGalleryCta || I18N.en.lightboxGalleryCta)
+        : (dict.lightboxCta || I18N.en.lightboxCta);
     }
     if (lightboxBadge) {
-      const cardEl = document.querySelector(`.gallery-card[data-lightbox-index="${index}"]`);
-      const cat = cardEl?.getAttribute('data-category') || '';
       const badgeMap = { casio: 'Casio', '3d': '3D', gameboy: 'Game Boy' };
-      lightboxBadge.textContent = badgeMap[cat] || '';
-      lightboxBadge.hidden = !badgeMap[cat];
+      lightboxBadge.textContent = badgeMap[item.category] || '';
+      lightboxBadge.hidden = !badgeMap[item.category];
     }
+    if (lightboxModel) {
+      lightboxModel.textContent = item.model || '';
+      lightboxModel.hidden = !item.model;
+    }
+    if (lightboxSpecs) {
+      const specs = getGalleryText(item, 'specs', lang);
+      lightboxSpecs.replaceChildren(
+        ...specs.map((s) => {
+          const chip = document.createElement('span');
+          chip.className = 'lightbox-spec-chip';
+          chip.textContent = s;
+          return chip;
+        }),
+      );
+      lightboxSpecs.hidden = !specs.length;
+    }
+    syncLightboxFavBtn(item.slug);
+
+    if (lightboxFilmstrip) {
+      lightboxFilmstrip.querySelectorAll('.lightbox-thumb').forEach((btn, i) => {
+        const active = i === index;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-current', active ? 'true' : 'false');
+        if (active) btn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+      });
+    }
+
     const len = GALLERY_DATA.length;
     [GALLERY_DATA[(index + 1) % len], GALLERY_DATA[(index - 1 + len) % len]].forEach((adj) => {
       if (adj?.src) {
@@ -200,7 +335,9 @@ export function initUiModals({
     if (!lightbox) return;
     getPassportApi()?.unlockPassport('gallery');
     activeLightboxIndex = ((index % GALLERY_DATA.length) + GALLERY_DATA.length) % GALLERY_DATA.length;
-    track('gallery_open', undefined, { item: (GALLERY_DATA[activeLightboxIndex]?.src || '').split('/').pop() });
+    const item = GALLERY_DATA[activeLightboxIndex];
+    getAutomationsApi?.()?.onGalleryZoom?.(item?.category);
+    track('gallery_open', undefined, { item: (item?.src || '').split('/').pop() });
     renderLightbox(activeLightboxIndex);
     if (!lightbox.open) lightbox.showModal();
   }
@@ -224,10 +361,22 @@ export function initUiModals({
   }
 
   lightbox?.addEventListener('close', () => {
+    const wasGallery = activeLightboxIndex !== null;
     activeLightboxIndex = null;
     setLightboxGalleryControls(true);
     if (lightboxBadge) lightboxBadge.hidden = true;
     resumeHeroParticles?.();
+    if (wasGallery) getAutomationsApi?.()?.onLightboxClose?.();
+  });
+
+  lightboxFavBtn?.addEventListener('click', () => {
+    if (activeLightboxIndex === null) return;
+    const item = GALLERY_DATA[activeLightboxIndex];
+    if (!item) return;
+    getAutomationsApi?.()?.toggleFavorite?.(item.slug);
+    syncLightboxFavBtn(item.slug);
+    const activeFilter = galleryGridEl?.getAttribute('data-active-filter');
+    if (activeFilter === 'saved') applyGalleryFilter('saved');
   });
 
   if (lightboxMedia) {
@@ -433,7 +582,9 @@ export function initUiModals({
       { title: isEn ? 'Full Archive Gallery (76 projects)' : 'Galleria Archivio Completa (76 progetti)', tag: 'Galleria', run: () => openStudio('https://retroavia.github.io/Galleria/') },
       { title: 'The Dark Chronicles (v4.2.0)', tag: 'Gioco', run: () => window.open('https://thedarkchronicles.vercel.app/', '_blank', 'noopener') },
       { title: isEn ? 'Official Channels (eBay / Wallapop / IG / Ko-fi)' : 'Canali Ufficiali (eBay / Wallapop / IG / Ko-fi)', tag: 'Canali', run: () => document.getElementById('officialChannelsBar')?.scrollIntoView({ behavior: 'smooth', block: 'center' }) },
-      { title: 'Email: retroaviaofficial@gmail.com', tag: 'Email', run: async () => { if (await copyText(EMAIL)) { track('copy_email'); showToast(I18N[getLang()].emailCopiedToast); } } },
+      { title: isEn ? 'Casio 4-Piece Collector Kit' : 'Kit Collector Casio 4 Accessori', tag: 'Casio', run: () => document.getElementById('collectorKitStrip')?.scrollIntoView({ behavior: 'smooth', block: 'center' }) },
+      { title: isEn ? 'Saved Ideas & Collector Brief' : 'Idee Salvate & Scheda IG DM', tag: 'Salvati', run: () => getAutomationsApi?.()?.openFavorites?.() },
+      { title: 'Email: retroaviaofficial@gmail.com', tag: 'Email', run: async () => { if (await copyText(EMAIL)) { track('copy_email'); showToast((I18N[getLang()] || I18N.en).emailCopiedToast); } } },
       { title: isEn ? 'Privacy & Cookie Notice (GDPR)' : 'Informativa Privacy & Cookie (GDPR)', tag: 'Legale', run: () => { window.location.href = './privacy.html'; } },
       { title: isEn ? 'Legal Notice & Challenge Rules' : 'Note Legali & Regolamento Sfida', tag: 'Legale', run: () => { window.location.href = './note-legali.html'; } },
       { title: isEn ? 'Switch Language: Italiano / English' : 'Cambia Lingua: English / Italiano', tag: 'IT / EN', run: () => toggleLanguage() },
@@ -573,6 +724,7 @@ export function initUiModals({
     openLightbox,
     openCustomLightbox,
     renderLightbox,
+    openStudio,
     openCmdPalette,
     getActiveLightboxIndex: () => activeLightboxIndex,
   };

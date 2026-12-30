@@ -92,11 +92,14 @@
 
   const REF_MAP = {
     'com.pinterest': 'pinterest.com',
+    'pin.it': 'pinterest.com',
     'com.instagram.android': 'instagram.com',
     'com.google.android.googlequicksearchbox': 'google.com',
+    'com.zhiliaoapp.musically': 'tiktok.com',
     'm.facebook.com': 'facebook.com',
     'lm.facebook.com': 'facebook.com',
     'l.facebook.com': 'facebook.com',
+    'l.instagram.com': 'instagram.com',
     't.co': 'x.com',
   };
 
@@ -105,7 +108,13 @@
       if (!document.referrer) return '';
       const h = new URL(document.referrer).hostname.replace(/^www\./, '').replace(/^l\.|^lm\.|^m\./, '').toLowerCase();
       if (h === location.hostname.toLowerCase()) return '';
-      return REF_MAP[h] || h;
+      if (REF_MAP[h]) return REF_MAP[h];
+      if (/(^|\.)pinterest\.[a-z.]+$/i.test(h)) return 'pinterest.com';
+      if (/(^|\.)instagram\.com$/i.test(h)) return 'instagram.com';
+      if (/(^|\.)facebook\.com$/i.test(h)) return 'facebook.com';
+      if (/(^|\.)tiktok\.com$/i.test(h)) return 'tiktok.com';
+      if (/(^|\.)google\.[a-z.]+$/i.test(h)) return 'google.com';
+      return h;
     } catch {
       return '';
     }
@@ -383,7 +392,11 @@
     const m = String(msg || '').trim();
     const f = String(filename || '').trim();
     if (!m || /^script error\.?$/i.test(m)) return true;
-    if (/navigation_performance_logger|Java object is gone|webkit\.messageHandlers|__gCrWeb|fb_xd_fragment|instantSearchSDK|ResizeObserver loop/i.test(m)) {
+    if (
+      /navigation_performance_logger|Java object is gone|Error invoking postMessage|_AutofillCallbackHandler|webkit\.messageHandlers|__gCrWeb|fb_xd_fragment|instantSearchSDK|ResizeObserver loop/i.test(
+        m,
+      )
+    ) {
       return true;
     }
     if (/^(chrome|moz|safari|ms-browser)-extension:\/\//i.test(f)) return true;
@@ -447,6 +460,9 @@
 
   window.RetroAviaAnalytics = {
     enabled: true,
+    getContext() {
+      return { ref: ctx.ref, us: ctx.us, uc: ctx.uc, dev: ctx.dev, br: ctx.br };
+    },
     track(name, value, meta) {
       if (!name) return;
       push('custom', String(name).replace(/[^a-zA-Z0-9_:.-]/g, '_').slice(0, 60), typeof value === 'number' ? value : undefined, meta);

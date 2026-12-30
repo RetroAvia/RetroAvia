@@ -73,7 +73,7 @@
       href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="./styles.css?v=24" />
+    <link rel="stylesheet" href="./styles.css?v=25" />
   </head>
   <body>
     <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
@@ -89,10 +89,10 @@
 
         <nav aria-label="Navigazione principale">
           <div class="nav-desktop">
+            <a href="#gallery" data-i18n="navGallery">Galleria</a>
             <a href="#creations" data-i18n="navCreations">Creazioni</a>
             <a href="#tools" data-i18n="navEcosystem">Sandbox &amp; Archivi</a>
             <a href="#lab-hub" data-i18n="navCommunity">Community</a>
-            <a href="#gallery" data-i18n="navGallery">Galleria</a>
             <a href="#faq" data-i18n="navFaq">FAQ</a>
             <a href="#contact" data-i18n="navContact">Contatti</a>
           </div>
@@ -148,14 +148,28 @@
             <span class="cmd-trigger-label" data-i18n="cmdTriggerLabel">Cerca</span>
             <kbd class="cmd-kbd">⌘K</kbd>
           </button>
-          <button type="button" class="lang-btn" id="langToggle" aria-label="Cambia lingua">
-            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="12" cy="12" r="10" />
-              <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
-              <path d="M2 12h20" />
+          <button type="button" class="fav-trigger-btn" id="favOpenBtn" aria-label="Idee salvate" aria-haspopup="dialog" aria-controls="favoritesDialog">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z" />
             </svg>
-            <span id="langCode">IT</span>
+            <strong id="favCountBadge">0</strong>
           </button>
+          <div class="lang-switcher-wrap">
+            <button type="button" class="lang-btn" id="langToggle" popovertarget="langPopover" aria-label="Cambia lingua" aria-haspopup="menu" aria-controls="langPopover">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10" />
+                <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
+                <path d="M2 12h20" />
+              </svg>
+              <span id="langCode">IT</span>
+            </button>
+            <div id="langPopover" popover="auto" class="lang-popover glass-surface" role="menu" aria-label="Language selector">
+              <button type="button" class="lang-option is-active" data-lang="it" aria-pressed="true"><span>IT</span><small>Italiano</small></button>
+              <button type="button" class="lang-option" data-lang="en" aria-pressed="false"><span>EN</span><small>English</small></button>
+              <button type="button" class="lang-option" data-lang="es" aria-pressed="false"><span>ES</span><small>Español</small></button>
+              <button type="button" class="lang-option" data-lang="fr" aria-pressed="false"><span>FR</span><small>Français</small></button>
+            </div>
+          </div>
 
           <a
             href="https://configuratore-five.vercel.app/"
@@ -192,10 +206,10 @@
 
     <!-- Mobile Navigation Drawer -->
     <div class="mobile-drawer glass-surface" id="mobileDrawer" aria-hidden="true" inert>
+      <a href="#gallery" data-i18n="navGallery">Galleria</a>
       <a href="#creations" data-i18n="navCreations">Creazioni</a>
       <a href="#tools" data-i18n="navEcosystem">Sandbox &amp; Archivi</a>
       <a href="#lab-hub" data-i18n="navCommunity">Community</a>
-      <a href="#gallery" data-i18n="navGallery">Galleria</a>
       <a href="#faq" data-i18n="navFaq">FAQ</a>
       <a href="#contact" data-i18n="navContact">Contatti</a>
       <a href="https://configuratore-five.vercel.app/" data-studio-url="https://configuratore-five.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn btn-primary" data-i18n="navConfigure">
@@ -219,7 +233,7 @@
 
             <h1 class="hero-title">
               <span data-i18n="heroTitlePrefix">Oggetti iconici,</span><br />
-              <span class="text-gradient text-shimmer" data-i18n="heroTitleAccent">resi pezzi unici</span>
+              <span class="text-gradient" data-i18n="heroTitleAccent">resi pezzi unici</span>
               <span class="serif-flourish" data-i18n="heroTitleFlourish">al banco</span>
             </h1>
 
@@ -255,6 +269,15 @@
                 <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
                 <span data-i18n="quickChannels">Canali Ufficiali</span>
               </a>
+            </div>
+
+            <div class="smart-welcome-pill" id="smartWelcomePill" hidden role="status" aria-live="polite">
+              <span class="smart-welcome-dot" aria-hidden="true"></span>
+              <span class="smart-welcome-text" id="smartWelcomeText"></span>
+              <button type="button" class="smart-welcome-cta" id="smartWelcomeCta"></button>
+              <button type="button" class="smart-welcome-close" id="smartWelcomeClose" aria-label="Chiudi">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+              </button>
             </div>
 
             <div class="hero-trust">
@@ -350,6 +373,263 @@
           </div>
         </div>
       </div>
+
+      <!-- 5. Integrated Real Gallery + Filter + Random + Lightbox -->
+      <section class="section" id="gallery" tabindex="-1">
+        <div class="container">
+          <div class="gallery-toolbar reveal">
+            <div class="section-head">
+              <p class="eyebrow" data-i18n="galleryEyebrow">Archivio del banco</p>
+              <h2 class="section-title" data-i18n="galleryTitle">Creazioni reali, foto senza filtri</h2>
+            </div>
+
+            <div class="gallery-controls-right">
+              <div class="filter-pills" role="group" aria-label="Filtra galleria">
+                <button type="button" class="filter-pill is-active" data-filter="all" aria-pressed="true"><span data-i18n="filterAll">Tutti</span><span class="filter-pill-count">12</span></button>
+                <button type="button" class="filter-pill" data-filter="casio" aria-pressed="false"><span data-i18n="filterCasio">Casio</span><span class="filter-pill-count">3</span></button>
+                <button type="button" class="filter-pill" data-filter="3d" aria-pressed="false"><span data-i18n="filter3d">Stampa 3D</span><span class="filter-pill-count">3</span></button>
+                <button type="button" class="filter-pill" data-filter="gameboy" aria-pressed="false"><span data-i18n="filterGb">Game Boy</span><span class="filter-pill-count">6</span></button>
+                <button type="button" class="filter-pill filter-pill--saved" data-filter="saved" aria-pressed="false" hidden><span data-i18n="favFilterLabel">Salvati</span><span class="filter-pill-count" id="favFilterCount">0</span></button>
+              </div>
+
+              <button type="button" class="btn btn-secondary btn-sm" id="randomWorkBtn">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z" />
+                </svg>
+                <span data-i18n="randomCta">Sorprendimi!</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="gallery-grid is-collapsed-mobile" id="galleryGrid" data-active-filter="all">
+            <button type="button" class="gallery-card reveal" data-tilt data-category="casio" data-lightbox-index="0">
+              <span class="gallery-cat-badge" aria-hidden="true">Casio</span>
+              <span class="gallery-saved-dot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg></span>
+              <img src="./assets/gallery/casio-f91w-spiderman-watch.webp" alt="Casio A158W personalizzato con display a tema Spider-Man" width="400" height="500" loading="lazy" decoding="async" />
+              <span class="gallery-expand glass-surface" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m15 3 6 6" /><path d="M10 14 21 3" /><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg>
+              </span>
+              <span class="gallery-caption" data-i18n="galCap0">Casio A158W — tema Spider-Man</span>
+            </button>
+
+            <button type="button" class="gallery-card reveal" data-tilt data-category="3d" data-lightbox-index="1">
+              <span class="gallery-cat-badge" aria-hidden="true">3D</span>
+              <span class="gallery-saved-dot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg></span>
+              <img src="./assets/gallery/box-3d-spiderman.webp" alt="Box 3D personalizzato Casio x Spider-Man" width="400" height="500" loading="lazy" decoding="async" />
+              <span class="gallery-expand glass-surface" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m15 3 6 6" /><path d="M10 14 21 3" /><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg>
+              </span>
+              <span class="gallery-caption" data-i18n="galCap1">Box 3D su misura abbinato all’orologio</span>
+            </button>
+
+            <button type="button" class="gallery-card reveal" data-tilt data-category="gameboy" data-lightbox-index="2">
+              <span class="gallery-cat-badge" aria-hidden="true">Game Boy</span>
+              <span class="gallery-saved-dot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg></span>
+              <img src="./assets/gallery/gba-sp-gameboy-boot.webp" alt="Game Boy Advance SP con scocca viola trasparente" width="400" height="500" loading="lazy" decoding="async" />
+              <span class="gallery-expand glass-surface" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m15 3 6 6" /><path d="M10 14 21 3" /><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg>
+              </span>
+              <span class="gallery-caption" data-i18n="galCap2">Game Boy Advance SP — scocca trasparente</span>
+            </button>
+
+            <button type="button" class="gallery-card reveal" data-tilt data-category="gameboy" data-lightbox-index="3">
+              <span class="gallery-cat-badge" aria-hidden="true">Game Boy</span>
+              <span class="gallery-saved-dot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg></span>
+              <img src="./assets/gallery/gba-advance-dragonite.webp" alt="Game Boy personalizzato con grafica Dragonite Pokémon" width="400" height="500" loading="lazy" decoding="async" />
+              <span class="gallery-expand glass-surface" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m15 3 6 6" /><path d="M10 14 21 3" /><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg>
+              </span>
+              <span class="gallery-caption" data-i18n="galCap3">Game Boy — tema Pokémon Dragonite</span>
+            </button>
+
+            <button type="button" class="gallery-card reveal" data-tilt data-category="3d" data-lightbox-index="4">
+              <span class="gallery-cat-badge" aria-hidden="true">3D</span>
+              <span class="gallery-saved-dot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg></span>
+              <img src="./assets/gallery/pokemon-3d-cases-trio.webp" alt="Tre custodie stampate in 3D con incisioni Pokémon" width="400" height="500" loading="lazy" decoding="async" />
+              <span class="gallery-expand glass-surface" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m15 3 6 6" /><path d="M10 14 21 3" /><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg>
+              </span>
+              <span class="gallery-caption" data-i18n="galCap4">Custodie 3D su misura</span>
+            </button>
+
+            <button type="button" class="gallery-card reveal" data-tilt data-category="casio" data-lightbox-index="5">
+              <span class="gallery-cat-badge" aria-hidden="true">Casio</span>
+              <span class="gallery-saved-dot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg></span>
+              <img src="./assets/gallery/casio-zelda.webp" alt="Casio F-91W personalizzato a tema The Legend of Zelda" width="400" height="500" loading="lazy" decoding="async" />
+              <span class="gallery-expand glass-surface" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m15 3 6 6" /><path d="M10 14 21 3" /><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg>
+              </span>
+              <span class="gallery-caption" data-i18n="galCap5">Casio F-91W — The Legend of Zelda</span>
+            </button>
+
+            <button type="button" class="gallery-card reveal" data-tilt data-category="casio" data-lightbox-index="6">
+              <span class="gallery-cat-badge" aria-hidden="true">Casio</span>
+              <span class="gallery-saved-dot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg></span>
+              <img src="./assets/gallery/casio-blastoise.webp" alt="Casio F-91W personalizzato a tema Pokémon Blastoise" width="400" height="500" loading="lazy" decoding="async" />
+              <span class="gallery-expand glass-surface" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m15 3 6 6" /><path d="M10 14 21 3" /><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg>
+              </span>
+              <span class="gallery-caption" data-i18n="galCap6">Casio F-91W — Pokémon Blastoise</span>
+            </button>
+
+            <button type="button" class="gallery-card reveal" data-tilt data-category="gameboy" data-lightbox-index="7">
+              <span class="gallery-cat-badge" aria-hidden="true">Game Boy</span>
+              <span class="gallery-saved-dot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg></span>
+              <img src="./assets/gallery/gba-sp-mega-charizard-x.webp" alt="Game Boy Advance SP IPS custom Mega Charizard X" width="400" height="500" loading="lazy" decoding="async" />
+              <span class="gallery-expand glass-surface" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m15 3 6 6" /><path d="M10 14 21 3" /><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg>
+              </span>
+              <span class="gallery-caption" data-i18n="galCap7">GBA SP IPS — Mega Charizard X</span>
+            </button>
+
+            <button type="button" class="gallery-card reveal" data-tilt data-category="gameboy" data-lightbox-index="8">
+              <span class="gallery-cat-badge" aria-hidden="true">Game Boy</span>
+              <span class="gallery-saved-dot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg></span>
+              <img src="./assets/gallery/gba-sp-gengar.webp" alt="Game Boy Advance SP personalizzato a tema Gengar" width="400" height="500" loading="lazy" decoding="async" />
+              <span class="gallery-expand glass-surface" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m15 3 6 6" /><path d="M10 14 21 3" /><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg>
+              </span>
+              <span class="gallery-caption" data-i18n="galCap8">GBA SP IPS — Pokémon Gengar</span>
+            </button>
+
+            <button type="button" class="gallery-card reveal" data-tilt data-category="gameboy" data-lightbox-index="9">
+              <span class="gallery-cat-badge" aria-hidden="true">Game Boy</span>
+              <span class="gallery-saved-dot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg></span>
+              <img src="./assets/gallery/gbc-charizard.webp" alt="Game Boy Color custom a tema Charizard" width="400" height="500" loading="lazy" decoding="async" />
+              <span class="gallery-expand glass-surface" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m15 3 6 6" /><path d="M10 14 21 3" /><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg>
+              </span>
+              <span class="gallery-caption" data-i18n="galCap9">Game Boy Color — Charizard</span>
+            </button>
+
+            <button type="button" class="gallery-card reveal" data-tilt data-category="gameboy" data-lightbox-index="10">
+              <span class="gallery-cat-badge" aria-hidden="true">Game Boy</span>
+              <span class="gallery-saved-dot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg></span>
+              <img src="./assets/gallery/dsi-spiderman.webp" alt="Nintendo DSi custom a tema Spider-Man" width="400" height="500" loading="lazy" decoding="async" />
+              <span class="gallery-expand glass-surface" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m15 3 6 6" /><path d="M10 14 21 3" /><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg>
+              </span>
+              <span class="gallery-caption" data-i18n="galCap10">Nintendo DSi — tema Spider-Man</span>
+            </button>
+
+            <button type="button" class="gallery-card reveal" data-tilt data-category="3d" data-lightbox-index="11">
+              <span class="gallery-cat-badge" aria-hidden="true">3D</span>
+              <span class="gallery-saved-dot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg></span>
+              <img src="./assets/gallery/custodia-3d-umbreon.webp" alt="Custodia protettiva stampata in 3D Umbreon VMAX per GBA SP" width="400" height="500" loading="lazy" decoding="async" />
+              <span class="gallery-expand glass-surface" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m15 3 6 6" /><path d="M10 14 21 3" /><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg>
+              </span>
+              <span class="gallery-caption" data-i18n="galCap11">Custodia 3D — Umbreon VMAX</span>
+            </button>
+          </div>
+
+          <div class="gallery-more reveal">
+            <button type="button" class="btn btn-secondary gallery-expand-mobile" id="galleryExpandMobileBtn">
+              <span data-i18n="galleryExpandMobile">Mostra altre 6 foto</span>
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </button>
+            <a href="https://retroavia.github.io/Galleria/" data-studio-url="https://retroavia.github.io/Galleria/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+              <span data-i18n="galleryAllCta">Esplora tutta la Galleria (76 progetti)</span>
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14" />
+                <path d="m12 5 7 7-7 7" />
+              </svg>
+            </a>
+          </div>
+
+          <!-- Ultimi Reel 9:16 Strip -->
+          <div class="reels-strip-wrap reveal" id="reelsStripSection">
+            <div class="reels-strip-head">
+              <div>
+                <p class="eyebrow" data-i18n="reelsEyebrow">Dal Profilo @retroavia_</p>
+                <h3 class="reels-strip-title" data-i18n="reelsTitle">Ultimi Reel dal Banco</h3>
+              </div>
+              <a href="https://www.instagram.com/retroavia_/reels/" target="_blank" rel="noopener noreferrer" class="eco-link">
+                <span data-i18n="reelsAllCta">Tutti i Reel</span>
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+              </a>
+            </div>
+            <div class="reels-strip" id="reelsStrip"></div>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- 2b. Official Channels + Interactive 4-Accessory Collector Kit Spotlight -->
+      <section class="section channels-showcase-section" id="channelsShowcase" tabindex="-1">
+        <div class="container">
+          <!-- Always-visible Official Channels Bar (fixes mobile carousel drop-off for eBay/Wallapop/Ko-fi/IG) -->
+          <div class="official-channels-bar reveal" id="officialChannelsBar" aria-label="Canali ufficiali RetroAvia">
+            <a href="https://www.ebay.it/usr/retroavia" target="_blank" rel="noopener noreferrer" class="channel-tile channel-tile--ebay" data-track-label="channels-bar-ebay">
+              <span class="channel-tile-top">
+                <span class="channel-tile-icon" aria-hidden="true">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+                </span>
+                <span class="channel-tile-kicker" data-i18n="chanEbayKicker">eBay · Privato</span>
+                <svg class="channel-tile-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+              </span>
+              <strong class="channel-tile-title">@retroavia</strong>
+              <span class="channel-tile-meta" data-i18n="chanEbayMeta">100% Feedback Positivi</span>
+            </a>
+            <a href="https://it.wallapop.com/user/retroa-445893284" target="_blank" rel="noopener noreferrer" class="channel-tile channel-tile--wallapop" data-track-label="channels-bar-wallapop">
+              <span class="channel-tile-top">
+                <span class="channel-tile-icon" aria-hidden="true">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                </span>
+                <span class="channel-tile-kicker" data-i18n="chanWallapopKicker">Wallapop · Privato</span>
+                <svg class="channel-tile-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+              </span>
+              <strong class="channel-tile-title" data-i18n="chanWallapopTitle">Bacheca Scambi</strong>
+              <span class="channel-tile-meta" data-i18n="chanWallapopMeta">4,9★ · 100+ Scambi</span>
+            </a>
+            <a href="https://www.instagram.com/retroavia_/" target="_blank" rel="noopener noreferrer" class="channel-tile channel-tile--ig" data-track-label="channels-bar-instagram">
+              <span class="channel-tile-top">
+                <span class="channel-tile-icon" aria-hidden="true">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+                </span>
+                <span class="channel-tile-kicker" data-i18n="chanIgKicker">Instagram · DM</span>
+                <svg class="channel-tile-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+              </span>
+              <strong class="channel-tile-title">@retroavia_</strong>
+              <span class="channel-tile-meta" data-i18n="chanIgMeta">Reel, WIP &amp; Consigli</span>
+            </a>
+            <a href="https://ko-fi.com/retroavia" target="_blank" rel="noopener noreferrer" class="channel-tile channel-tile--kofi" data-track-label="channels-bar-kofi">
+              <span class="channel-tile-top">
+                <span class="channel-tile-icon" aria-hidden="true">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v2"/><path d="M14 2v2"/><path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1"/><path d="M6 2v2"/></svg>
+                </span>
+                <span class="channel-tile-kicker" data-i18n="chanKofiKicker">Ko-fi · Gratis &amp; Tip</span>
+                <svg class="channel-tile-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+              </span>
+              <strong class="channel-tile-title" data-i18n="chanKofiTitle">Vault STL &amp; Caffè</strong>
+              <span class="channel-tile-meta" data-i18n="chanKofiMeta">File 3D gratis · Sostieni Lab</span>
+            </a>
+          </div>
+        </div>
+          <div class="collector-kit-card reveal" id="collectorKitStrip">
+            <div class="collector-kit-head">
+              <div>
+                <p class="eyebrow" data-i18n="kitEyebrow">Dettaglio Esclusivo Casio</p>
+                <h2 class="section-title kit-heading" data-i18n="kitTitle">Il Kit Collector 4 Accessori</h2>
+                <p class="section-subtitle kit-sub" data-i18n="kitSubtitle">Ogni orologio Casio personalizzato nasce accompagnato da 4 elementi studiati per la scrivania e la vetrina.</p>
+              </div>
+              <a href="https://configuratore-five.vercel.app/orologi/casio-f91w" data-studio-url="https://configuratore-five.vercel.app/orologi/casio-f91w" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+                <span data-i18n="kitCta">Personalizza un Casio nel Sandbox</span>
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </a>
+            </div>
+            <div class="kit-tabs" id="kitTabs" role="tablist" aria-label="Componenti Kit Collector Casio">
+              <button type="button" class="kit-tab is-active" role="tab" aria-selected="true" data-kit-id="sleeve" data-i18n="kitTabSleeve">Box Sleeve 3 Lati</button>
+              <button type="button" class="kit-tab" role="tab" aria-selected="false" tabindex="-1" data-kit-id="card" data-i18n="kitTabCard">Scheda #001</button>
+              <button type="button" class="kit-tab" role="tab" aria-selected="false" tabindex="-1" data-kit-id="stand" data-i18n="kitTabStand">Stand Cartone</button>
+              <button type="button" class="kit-tab" role="tab" aria-selected="false" tabindex="-1" data-kit-id="tag" data-i18n="kitTabTag">Hang Tag</button>
+            </div>
+            <div class="kit-stage" id="kitStage" role="tabpanel" aria-live="polite"></div>
+          </div>
+        </div>
+      </section>
 
       <!-- 2. Le 3 Linee del Laboratorio -->
       <section class="section" id="creations" tabindex="-1">
@@ -471,6 +751,7 @@
           </div>
         </div>
       </section>
+
 
       <!-- 4. Ecosystem & Collector Profiles (Zero P.IVA Commercial Wording) -->
       <section class="section" id="tools" tabindex="-1">
@@ -738,54 +1019,6 @@
                 </svg>
               </a>
             </div>
-          </div>
-
-          <!-- Always-visible Official Channels Bar (fixes mobile carousel drop-off for eBay/Wallapop/Ko-fi/IG) -->
-          <div class="official-channels-bar reveal" id="officialChannelsBar" aria-label="Canali ufficiali RetroAvia">
-            <a href="https://www.ebay.it/usr/retroavia" target="_blank" rel="noopener noreferrer" class="channel-tile channel-tile--ebay" data-track-label="channels-bar-ebay">
-              <span class="channel-tile-top">
-                <span class="channel-tile-icon" aria-hidden="true">
-                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
-                </span>
-                <span class="channel-tile-kicker" data-i18n="chanEbayKicker">eBay · Privato</span>
-                <svg class="channel-tile-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
-              </span>
-              <strong class="channel-tile-title">@retroavia</strong>
-              <span class="channel-tile-meta" data-i18n="chanEbayMeta">100% Feedback Positivi</span>
-            </a>
-            <a href="https://it.wallapop.com/user/retroa-445893284" target="_blank" rel="noopener noreferrer" class="channel-tile channel-tile--wallapop" data-track-label="channels-bar-wallapop">
-              <span class="channel-tile-top">
-                <span class="channel-tile-icon" aria-hidden="true">
-                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-                </span>
-                <span class="channel-tile-kicker" data-i18n="chanWallapopKicker">Wallapop · Privato</span>
-                <svg class="channel-tile-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
-              </span>
-              <strong class="channel-tile-title" data-i18n="chanWallapopTitle">Bacheca Scambi</strong>
-              <span class="channel-tile-meta" data-i18n="chanWallapopMeta">4,9★ · 100+ Scambi</span>
-            </a>
-            <a href="https://www.instagram.com/retroavia_/" target="_blank" rel="noopener noreferrer" class="channel-tile channel-tile--ig" data-track-label="channels-bar-instagram">
-              <span class="channel-tile-top">
-                <span class="channel-tile-icon" aria-hidden="true">
-                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
-                </span>
-                <span class="channel-tile-kicker" data-i18n="chanIgKicker">Instagram · DM</span>
-                <svg class="channel-tile-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
-              </span>
-              <strong class="channel-tile-title">@retroavia_</strong>
-              <span class="channel-tile-meta" data-i18n="chanIgMeta">Reel, WIP &amp; Consigli</span>
-            </a>
-            <a href="https://ko-fi.com/retroavia" target="_blank" rel="noopener noreferrer" class="channel-tile channel-tile--kofi" data-track-label="channels-bar-kofi">
-              <span class="channel-tile-top">
-                <span class="channel-tile-icon" aria-hidden="true">
-                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v2"/><path d="M14 2v2"/><path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1"/><path d="M6 2v2"/></svg>
-                </span>
-                <span class="channel-tile-kicker" data-i18n="chanKofiKicker">Ko-fi · Volontario</span>
-                <svg class="channel-tile-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
-              </span>
-              <strong class="channel-tile-title" data-i18n="chanKofiTitle">Offri un caffè</strong>
-              <span class="channel-tile-meta" data-i18n="chanKofiMeta">Sostieni il Sandbox gratis</span>
-            </a>
           </div>
         </div>
       </section>
@@ -1163,174 +1396,6 @@
         </div>
       </section>
 
-      <!-- 5. Integrated Real Gallery + Filter + Random + Lightbox -->
-      <section class="section" id="gallery" tabindex="-1">
-        <div class="container">
-          <div class="gallery-toolbar reveal">
-            <div class="section-head">
-              <p class="eyebrow" data-i18n="galleryEyebrow">Archivio del banco</p>
-              <h2 class="section-title" data-i18n="galleryTitle">Creazioni reali, foto senza filtri</h2>
-            </div>
-
-            <div class="gallery-controls-right">
-              <div class="filter-pills" role="group" aria-label="Filtra galleria">
-                <button type="button" class="filter-pill is-active" data-filter="all" aria-pressed="true"><span data-i18n="filterAll">Tutti</span><span class="filter-pill-count">12</span></button>
-                <button type="button" class="filter-pill" data-filter="casio" aria-pressed="false"><span data-i18n="filterCasio">Casio</span><span class="filter-pill-count">3</span></button>
-                <button type="button" class="filter-pill" data-filter="3d" aria-pressed="false"><span data-i18n="filter3d">Stampa 3D</span><span class="filter-pill-count">3</span></button>
-                <button type="button" class="filter-pill" data-filter="gameboy" aria-pressed="false"><span data-i18n="filterGb">Game Boy</span><span class="filter-pill-count">6</span></button>
-              </div>
-
-              <button type="button" class="btn btn-secondary btn-sm" id="randomWorkBtn">
-                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z" />
-                </svg>
-                <span data-i18n="randomCta">Sorprendimi!</span>
-              </button>
-            </div>
-          </div>
-
-          <div class="gallery-grid is-collapsed-mobile" id="galleryGrid" data-active-filter="all">
-            <button type="button" class="gallery-card reveal" data-tilt data-category="casio" data-lightbox-index="0">
-              <span class="gallery-cat-badge" aria-hidden="true">Casio</span>
-              <img src="./assets/gallery/casio-f91w-spiderman-watch.webp" alt="Casio A158W personalizzato con display a tema Spider-Man" width="400" height="500" loading="lazy" decoding="async" />
-              <span class="gallery-expand glass-surface" aria-hidden="true">
-                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m15 3 6 6" /><path d="M10 14 21 3" /><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg>
-              </span>
-              <span class="gallery-caption" data-i18n="galCap0">Casio A158W — tema Spider-Man</span>
-            </button>
-
-            <button type="button" class="gallery-card reveal" data-tilt data-category="3d" data-lightbox-index="1">
-              <span class="gallery-cat-badge" aria-hidden="true">3D</span>
-              <img src="./assets/gallery/box-3d-spiderman.webp" alt="Box 3D personalizzato Casio x Spider-Man" width="400" height="500" loading="lazy" decoding="async" />
-              <span class="gallery-expand glass-surface" aria-hidden="true">
-                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m15 3 6 6" /><path d="M10 14 21 3" /><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg>
-              </span>
-              <span class="gallery-caption" data-i18n="galCap1">Box 3D su misura abbinato all’orologio</span>
-            </button>
-
-            <button type="button" class="gallery-card reveal" data-tilt data-category="gameboy" data-lightbox-index="2">
-              <span class="gallery-cat-badge" aria-hidden="true">Game Boy</span>
-              <img src="./assets/gallery/gba-sp-gameboy-boot.webp" alt="Game Boy Advance SP con scocca viola trasparente" width="400" height="500" loading="lazy" decoding="async" />
-              <span class="gallery-expand glass-surface" aria-hidden="true">
-                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m15 3 6 6" /><path d="M10 14 21 3" /><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg>
-              </span>
-              <span class="gallery-caption" data-i18n="galCap2">Game Boy Advance SP — scocca trasparente</span>
-            </button>
-
-            <button type="button" class="gallery-card reveal" data-tilt data-category="gameboy" data-lightbox-index="3">
-              <span class="gallery-cat-badge" aria-hidden="true">Game Boy</span>
-              <img src="./assets/gallery/gba-advance-dragonite.webp" alt="Game Boy personalizzato con grafica Dragonite Pokémon" width="400" height="500" loading="lazy" decoding="async" />
-              <span class="gallery-expand glass-surface" aria-hidden="true">
-                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m15 3 6 6" /><path d="M10 14 21 3" /><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg>
-              </span>
-              <span class="gallery-caption" data-i18n="galCap3">Game Boy — tema Pokémon Dragonite</span>
-            </button>
-
-            <button type="button" class="gallery-card reveal" data-tilt data-category="3d" data-lightbox-index="4">
-              <span class="gallery-cat-badge" aria-hidden="true">3D</span>
-              <img src="./assets/gallery/pokemon-3d-cases-trio.webp" alt="Tre custodie stampate in 3D con incisioni Pokémon" width="400" height="500" loading="lazy" decoding="async" />
-              <span class="gallery-expand glass-surface" aria-hidden="true">
-                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m15 3 6 6" /><path d="M10 14 21 3" /><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg>
-              </span>
-              <span class="gallery-caption" data-i18n="galCap4">Custodie 3D su misura</span>
-            </button>
-
-            <button type="button" class="gallery-card reveal" data-tilt data-category="casio" data-lightbox-index="5">
-              <span class="gallery-cat-badge" aria-hidden="true">Casio</span>
-              <img src="./assets/gallery/casio-zelda.webp" alt="Casio F-91W personalizzato a tema The Legend of Zelda" width="400" height="500" loading="lazy" decoding="async" />
-              <span class="gallery-expand glass-surface" aria-hidden="true">
-                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m15 3 6 6" /><path d="M10 14 21 3" /><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg>
-              </span>
-              <span class="gallery-caption" data-i18n="galCap5">Casio F-91W — The Legend of Zelda</span>
-            </button>
-
-            <button type="button" class="gallery-card reveal" data-tilt data-category="casio" data-lightbox-index="6">
-              <span class="gallery-cat-badge" aria-hidden="true">Casio</span>
-              <img src="./assets/gallery/casio-blastoise.webp" alt="Casio F-91W personalizzato a tema Pokémon Blastoise" width="400" height="500" loading="lazy" decoding="async" />
-              <span class="gallery-expand glass-surface" aria-hidden="true">
-                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m15 3 6 6" /><path d="M10 14 21 3" /><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg>
-              </span>
-              <span class="gallery-caption" data-i18n="galCap6">Casio F-91W — Pokémon Blastoise</span>
-            </button>
-
-            <button type="button" class="gallery-card reveal" data-tilt data-category="gameboy" data-lightbox-index="7">
-              <span class="gallery-cat-badge" aria-hidden="true">Game Boy</span>
-              <img src="./assets/gallery/gba-sp-mega-charizard-x.webp" alt="Game Boy Advance SP IPS custom Mega Charizard X" width="400" height="500" loading="lazy" decoding="async" />
-              <span class="gallery-expand glass-surface" aria-hidden="true">
-                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m15 3 6 6" /><path d="M10 14 21 3" /><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg>
-              </span>
-              <span class="gallery-caption" data-i18n="galCap7">GBA SP IPS — Mega Charizard X</span>
-            </button>
-
-            <button type="button" class="gallery-card reveal" data-tilt data-category="gameboy" data-lightbox-index="8">
-              <span class="gallery-cat-badge" aria-hidden="true">Game Boy</span>
-              <img src="./assets/gallery/gba-sp-gengar.webp" alt="Game Boy Advance SP personalizzato a tema Gengar" width="400" height="500" loading="lazy" decoding="async" />
-              <span class="gallery-expand glass-surface" aria-hidden="true">
-                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m15 3 6 6" /><path d="M10 14 21 3" /><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg>
-              </span>
-              <span class="gallery-caption" data-i18n="galCap8">GBA SP IPS — Pokémon Gengar</span>
-            </button>
-
-            <button type="button" class="gallery-card reveal" data-tilt data-category="gameboy" data-lightbox-index="9">
-              <span class="gallery-cat-badge" aria-hidden="true">Game Boy</span>
-              <img src="./assets/gallery/gbc-charizard.webp" alt="Game Boy Color custom a tema Charizard" width="400" height="500" loading="lazy" decoding="async" />
-              <span class="gallery-expand glass-surface" aria-hidden="true">
-                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m15 3 6 6" /><path d="M10 14 21 3" /><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg>
-              </span>
-              <span class="gallery-caption" data-i18n="galCap9">Game Boy Color — Charizard</span>
-            </button>
-
-            <button type="button" class="gallery-card reveal" data-tilt data-category="gameboy" data-lightbox-index="10">
-              <span class="gallery-cat-badge" aria-hidden="true">Game Boy</span>
-              <img src="./assets/gallery/dsi-spiderman.webp" alt="Nintendo DSi custom a tema Spider-Man" width="400" height="500" loading="lazy" decoding="async" />
-              <span class="gallery-expand glass-surface" aria-hidden="true">
-                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m15 3 6 6" /><path d="M10 14 21 3" /><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg>
-              </span>
-              <span class="gallery-caption" data-i18n="galCap10">Nintendo DSi — tema Spider-Man</span>
-            </button>
-
-            <button type="button" class="gallery-card reveal" data-tilt data-category="3d" data-lightbox-index="11">
-              <span class="gallery-cat-badge" aria-hidden="true">3D</span>
-              <img src="./assets/gallery/custodia-3d-umbreon.webp" alt="Custodia protettiva stampata in 3D Umbreon VMAX per GBA SP" width="400" height="500" loading="lazy" decoding="async" />
-              <span class="gallery-expand glass-surface" aria-hidden="true">
-                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m15 3 6 6" /><path d="M10 14 21 3" /><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg>
-              </span>
-              <span class="gallery-caption" data-i18n="galCap11">Custodia 3D — Umbreon VMAX</span>
-            </button>
-          </div>
-
-          <div class="gallery-more reveal">
-            <button type="button" class="btn btn-secondary gallery-expand-mobile" id="galleryExpandMobileBtn">
-              <span data-i18n="galleryExpandMobile">Mostra altre 6 foto</span>
-              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="m6 9 6 6 6-6" />
-              </svg>
-            </button>
-            <a href="https://retroavia.github.io/Galleria/" data-studio-url="https://retroavia.github.io/Galleria/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
-              <span data-i18n="galleryAllCta">Esplora tutta la Galleria (76 progetti)</span>
-              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M5 12h14" />
-                <path d="m12 5 7 7-7 7" />
-              </svg>
-            </a>
-          </div>
-
-          <!-- Ultimi Reel 9:16 Strip -->
-          <div class="reels-strip-wrap reveal" id="reelsStripSection">
-            <div class="reels-strip-head">
-              <div>
-                <p class="eyebrow" data-i18n="reelsEyebrow">Dal Profilo @retroavia_</p>
-                <h3 class="reels-strip-title" data-i18n="reelsTitle">Ultimi Reel dal Banco</h3>
-              </div>
-              <a href="https://www.instagram.com/retroavia_/reels/" target="_blank" rel="noopener noreferrer" class="eco-link">
-                <span data-i18n="reelsAllCta">Tutti i Reel</span>
-                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
-              </a>
-            </div>
-            <div class="reels-strip" id="reelsStrip"></div>
-          </div>
-        </div>
-      </section>
 
       <!-- 6. Process & Community Numbers -->
       <section class="section" id="process">
@@ -1594,21 +1659,30 @@
           </button>
         </div>
         <div class="lightbox-footer">
-          <div>
+          <div class="lightbox-info-col">
             <div class="lightbox-meta-row">
               <p class="lightbox-counter" id="lightboxCounter">1 / 12</p>
               <span class="lightbox-badge" id="lightboxBadge" hidden></span>
+              <span class="lightbox-model" id="lightboxModel" hidden></span>
               <span class="lightbox-kbd-hint" aria-hidden="true">← → · ESC</span>
             </div>
             <p class="lightbox-title" id="lightboxTitle"></p>
+            <div class="lightbox-specs" id="lightboxSpecs" hidden></div>
           </div>
           <div class="lightbox-footer-actions">
+            <button type="button" class="btn btn-secondary btn-sm lightbox-fav-btn" id="lightboxFavBtn" aria-pressed="false">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
+              <span id="lightboxFavLabel" data-i18n="lightboxSave">Salva</span>
+            </button>
             <button type="button" class="btn btn-secondary btn-sm" id="lightboxShareBtn" aria-label="Condividi creazione">
               <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/></svg>
               <span data-i18n="lightboxShare">Condividi</span>
             </button>
             <a href="https://it.wallapop.com/user/retroa-445893284" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm" data-track-label="lightbox-wallapop">
               <span>Wallapop</span>
+            </a>
+            <a href="https://www.ebay.it/usr/retroavia" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm" id="lightboxEbayBtn" data-track-label="lightbox-ebay">
+              <span>eBay</span>
             </a>
             <a href="https://ig.me/m/retroavia_" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm" data-track-label="lightbox-instagram">
               <span>Instagram</span>
@@ -1619,6 +1693,7 @@
             </a>
           </div>
         </div>
+        <div class="lightbox-filmstrip" id="lightboxFilmstrip" role="group" aria-label="Miniatura creazioni" hidden></div>
       </div>
     </dialog>
 
@@ -1659,6 +1734,44 @@
         </div>
       </div>
     </dialog>
+
+    <!-- Native Favorites / Collector Idea Brief Dialog -->
+    <dialog class="favorites-dialog" id="favoritesDialog" closedby="any" aria-labelledby="favDialogTitle">
+      <div class="fav-card glass-surface">
+        <div class="fav-card-head">
+          <div>
+            <p class="eyebrow" data-i18n="favEyebrow">Bacheca Personale</p>
+            <h3 id="favDialogTitle" class="fav-title" data-i18n="favTitle">Le tue idee salvate</h3>
+          </div>
+          <button type="button" class="passport-close" id="favCloseBtn" aria-label="Chiudi">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+          </button>
+        </div>
+        <p class="fav-empty" id="favEmptyState" data-i18n="favEmpty">Non hai ancora salvato creazioni. Tocca il segnalibro su una foto in Galleria o nella Lightbox per costruire la tua lista di ispirazioni.</p>
+        <div class="fav-items-list" id="favItemsList"></div>
+        <pre class="fav-brief-preview" id="favBriefPreview" hidden></pre>
+        <div class="fav-dialog-actions" id="favDialogActions" hidden>
+          <button type="button" class="btn btn-primary btn-sm" id="favCopyBriefBtn" data-i18n="favCopyBrief">Copia Scheda Idea (IG DM)</button>
+          <a href="https://ig.me/m/retroavia_" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm" data-track-label="fav-open-ig-dm" data-i18n="favOpenDm">Apri Instagram DM</a>
+          <button type="button" class="btn btn-secondary btn-sm" id="favClearBtn" data-i18n="favClear">Svuota</button>
+        </div>
+      </div>
+    </dialog>
+
+    <!-- Intent-Triggered Smart Collector Nudge -->
+    <aside class="smart-nudge glass-surface" id="smartNudge" hidden aria-live="polite">
+      <div class="smart-nudge-head">
+        <strong id="smartNudgeTitle"></strong>
+        <button type="button" class="smart-nudge-close" id="smartNudgeClose" aria-label="Chiudi">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <p id="smartNudgeDesc"></p>
+      <div class="smart-nudge-actions">
+        <button type="button" class="btn btn-primary btn-sm" id="smartNudgeCta"></button>
+        <a href="https://ko-fi.com/retroavia" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm" id="smartNudgeSec" hidden data-track-label="nudge-kofi"></a>
+      </div>
+    </aside>
 
     <canvas class="confetti-canvas" id="confettiCanvas" width="1280" height="720" aria-hidden="true"></canvas>
 
@@ -1714,6 +1827,10 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
         <span data-i18n="dockHome">Top</span>
       </a>
+      <a href="#gallery" data-dock-target="gallery" class="mobile-dock-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+        <span data-i18n="dockGallery">Galleria</span>
+      </a>
       <a href="#tools" data-dock-target="sandboxCard" class="mobile-dock-item">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" x2="20" y1="12" y2="12"/><circle cx="9" cy="12" r="2.2"/><path d="M4 6h16"/><path d="M4 18h16"/></svg>
         <span data-i18n="dockSandbox">Sandbox</span>
@@ -1727,10 +1844,6 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
         <span data-i18n="dockVote">Vota</span>
       </a>
-      <a href="#gallery" data-dock-target="gallery" class="mobile-dock-item">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
-        <span data-i18n="dockGallery">Galleria</span>
-      </a>
     </nav>
 
     <!-- Scroll to top & Toast -->
@@ -1743,8 +1856,8 @@
     </button>
     <div class="toast glass-surface" id="toast" role="status" aria-live="polite"></div>
 
-    <script src="./analytics.js?v=2" defer></script>
+    <script src="./analytics.js?v=3" defer></script>
     <script src="./story-card.js?v=15" defer></script>
-    <script type="module" src="./app.js?v=24"></script>
+    <script type="module" src="./app.js?v=25"></script>
   </body>
 </html>

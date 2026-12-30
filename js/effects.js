@@ -241,13 +241,15 @@ export function initEffects({ isAnyModalOpen }) {
   let scrollTicking = false;
   let cachedMaxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
   function refreshMaxScroll() {
-    cachedMaxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    requestAnimationFrame(() => {
+      cachedMaxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    });
   }
   window.addEventListener('resize', refreshMaxScroll, { passive: true });
   window.addEventListener('load', refreshMaxScroll, { once: true });
-  if ('ResizeObserver' in window && document.body) {
-    new ResizeObserver(refreshMaxScroll).observe(document.body);
-  }
+  document.querySelectorAll('details.faq-item').forEach((d) => {
+    d.addEventListener('toggle', refreshMaxScroll, { passive: true });
+  });
   function updateScrollState() {
     const y = window.scrollY;
     const pct = Math.min(1, Math.max(0, y / cachedMaxScroll));
@@ -307,16 +309,20 @@ export function initEffects({ isAnyModalOpen }) {
 
     const navLinks = document.querySelectorAll('.nav-desktop a[href^="#"]');
     const dockLinks = document.querySelectorAll('.mobile-dock a[data-dock-target]');
-    const spySections = ['creations', 'tools', 'lab-hub', 'gallery', 'faq', 'contact']
+    const spySections = ['gallery', 'creations', 'tools', 'lab-hub', 'faq', 'contact']
       .map((id) => document.getElementById(id))
       .filter(Boolean);
     const supportsScrollTargetGroup = Boolean(window.CSS?.supports?.('scroll-target-group: auto'));
 
-    const dockSpySections = ['home', 'tools', 'lab-hub', 'gallery', 'process', 'faq', 'contact']
+    const dockSpySections = ['home', 'gallery', 'channelsShowcase', 'creations', 'tools', 'lab-hub', 'process', 'faq', 'contact']
       .map((id) => document.getElementById(id))
       .filter(Boolean);
     const syncDockActive = (activeId) => {
-      const normalized = ['process', 'faq', 'contact'].includes(activeId) ? 'gallery' : activeId;
+      const normalized = ['channelsShowcase', 'creations'].includes(activeId)
+        ? 'gallery'
+        : ['process', 'faq', 'contact'].includes(activeId)
+          ? 'lab-hub'
+          : activeId;
       dockLinks.forEach((dl) => {
         const t = dl.getAttribute('data-dock-target');
         const match =

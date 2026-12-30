@@ -105,6 +105,8 @@
     }
     const autoChk = document.getElementById('stAutoRefresh');
     if (autoChk) autoChk.checked = false;
+    const autoLbl = document.getElementById('stAutoRefreshLabel');
+    if (autoLbl) autoLbl.textContent = 'Auto 60s';
     const pinInp = document.getElementById('pinInput');
     if (pinInp) pinInp.value = '';
     document.getElementById('dashboard').hidden = true;
@@ -1240,9 +1242,22 @@
     studio_open: 'Apertura Sandbox 2D/3D',
     gallery_open: 'Zoom foto Galleria',
     gallery_filter: 'Filtro Galleria',
+    gallery_share: 'Condivisione creazione',
+    fav_add: 'Salvataggio nei Preferiti',
+    fav_remove: 'Rimozione dai Preferiti',
+    fav_open: 'Apertura bacheca Salvati',
+    fav_brief_copy: 'Copia Scheda Idea (DM)',
+    kit_inspect: 'Ispezione Kit 4 Accessori',
+    welcome_cta: 'Click Welcome Contestuale',
+    nudge_shown: 'Smart Nudge mostrato',
+    nudge_click: 'Click Smart Nudge',
+    quick_casio: 'Scorciatoia Hero Casio',
+    quick_gameboy: 'Scorciatoia Hero Game Boy',
+    quick_cases3d: 'Scorciatoia Hero Custodie 3D',
+    quick_channels: 'Scorciatoia Canali Ufficiali',
     passport_complete: 'Passaporto 5/5 sbloccato',
     cmd_palette_open: 'Ricerca rapida (Cmd+K)',
-    lang_switch: 'Cambio lingua IT/EN',
+    lang_switch: 'Cambio lingua',
     copy_email: 'Copia email contatto',
     js_error: 'Errore JavaScript rilevato',
   };
@@ -1263,6 +1278,8 @@
     'com.instagram.android': 'Instagram App',
     'instagram.com': 'Instagram',
     'facebook.com': 'Facebook',
+    'tiktok.com': 'TikTok',
+    'youtube.com': 'YouTube',
     'google.com': 'Google',
     'x.com': 'X / Twitter',
   };
@@ -1573,6 +1590,131 @@
     el.innerHTML = items.slice(0, 4).map((txt) => `<div class="st-insight">${icon}<span>${txt}</span></div>`).join('');
   }
 
+  function stRenderDiagnostics(d) {
+    const scoreEl = document.getElementById('stHealthScore');
+    const sumEl = document.getElementById('stHealthSummary');
+    const pillarsEl = document.getElementById('stHealthPillars');
+    const listEl = document.getElementById('stDiagnosticsList');
+    if (!scoreEl || !pillarsEl || !listEl) return;
+
+    const sum = d.summary || {};
+    const top = d.top || {};
+    const vitals = d.vitals || {};
+    const f = computeFunnelMetrics(d);
+    const alerts = [];
+
+    let funnelPts = 25;
+    if (f.sessions >= 5 && f.creationsPct < 45 && f.galleryPct < 45) {
+      funnelPts -= 12;
+      alerts.push({ sev: 'warn', txt: `<strong>Drop-off Hero alto</strong>: solo ${f.galleryPct}% arriva in Galleria e ${f.creationsPct}% a Creazioni. Verifica CTA above-the-fold.` });
+    }
+    const bounce = Number(sum.bounce_rate || 0);
+    if (f.sessions >= 5 && bounce > 45) {
+      funnelPts -= 8;
+      alerts.push({ sev: 'warn', txt: `<strong>Rimbalzo al ${bounce.toFixed(1)}%</strong>: valuta hook visivo e lingua automatica per utenti esteri.` });
+    }
+    if (sum.avg_scroll != null && Number(sum.avg_scroll) < 35 && f.sessions >= 5) {
+      funnelPts -= 5;
+      alerts.push({ sev: 'warn', txt: `<strong>Scroll medio ${Math.round(Number(sum.avg_scroll))}%</strong>: porta i contenuti chiave (foto, Kit 4 Accessori, canali) nei primi 2 schermi.` });
+    }
+
+    let convPts = 25;
+    if (f.sessions >= 5 && f.outboundRatePct < 12) {
+      convPts -= 12;
+      alerts.push({ sev: 'warn', txt: `<strong>Click in uscita bassi (${f.outboundRatePct}%)</strong>: spingi i link verso Sandbox, Wallapop, eBay e Ko-fi anche nella Lightbox.` });
+    }
+    const kofiClicks = (top.outbound || []).find((x) => /ko-fi/i.test(x.k || ''))?.c || 0;
+    if (f.sessions >= 10 && kofiClicks === 0) {
+      convPts -= 5;
+      alerts.push({ sev: 'warn', txt: '<strong>Ko-fi a 0 click</strong>: evidenzia i file 3D gratuiti nel Vault Ko-fi oltre al supporto volontario.' });
+    }
+
+    let cwvPts = 25;
+    const cls = vitals.CLS?.p75 != null ? Number(vitals.CLS.p75) : null;
+    const inp = vitals.INP?.p75 != null ? Number(vitals.INP.p75) : null;
+    const lcp = vitals.LCP?.p75 != null ? Number(vitals.LCP.p75) : null;
+    if (cls != null && cls > 0.1) {
+      cwvPts -= cls > 0.25 ? 12 : 7;
+      alerts.push({ sev: cls > 0.25 ? 'bad' : 'warn', txt: `<strong>CLS p75 = ${cls.toFixed(3)}</strong> (target &lt; 0.100): stabilizza altezze contenitori dinamici e font fallback.` });
+    }
+    if (inp != null && inp > 200) {
+      cwvPts -= inp > 500 ? 12 : 7;
+      alerts.push({ sev: inp > 500 ? 'bad' : 'warn', txt: `<strong>INP p75 = ${Math.round(inp)}ms</strong> (target &lt; 200ms): evita reflow e animazioni pesanti su Android WebView.` });
+    }
+    if (lcp != null && lcp > 2500) {
+      cwvPts -= lcp > 4000 ? 10 : 5;
+      alerts.push({ sev: lcp > 4000 ? 'bad' : 'warn', txt: `<strong>LCP p75 = ${(lcp / 1000).toFixed(2)}s</strong> (target &lt; 2.5s): controlla preload immagine Hero.` });
+    }
+
+    let relPts = 25;
+    const realErrs = (Array.isArray(d.errors) ? d.errors : []).filter(
+      (er) => !/navigation_performance_logger|Java object is gone|_AutofillCallbackHandler/i.test(`${er.src || ''} ${er.msg || ''}`),
+    );
+    const errTotal = realErrs.reduce((a, x) => a + Number(x.c || 0), 0);
+    if (errTotal > 0) {
+      relPts = Math.max(0, 25 - Math.min(25, errTotal * 3));
+      alerts.unshift({ sev: errTotal >= 5 ? 'bad' : 'warn', txt: `<strong>${errTotal} errori JS reali</strong> rilevati (${realErrs.length} gruppi): controlla la card Dettaglio errori.` });
+    }
+
+    const itSessions = (top.countries || []).find((x) => x.k === 'IT')?.s || 0;
+    if (f.sessions >= 10 && itSessions / Math.max(1, f.sessions) < 0.55) {
+      const intlPct = Math.round(((f.sessions - itSessions) / f.sessions) * 100);
+      alerts.push({ sev: 'good', txt: `<strong>Pubblico estero al ${intlPct}%</strong>: le 4 lingue auto-rilevate (IT · EN · ES · FR) coprono la quasi totalità delle visite.` });
+    }
+    if (!alerts.length) {
+      alerts.push({ sev: 'good', txt: '<strong>Tutto in ottima salute</strong>: nessun collo di bottiglia critico nel periodo selezionato.' });
+    }
+
+    const totalScore = Math.max(0, Math.min(100, funnelPts + convPts + cwvPts + relPts));
+    scoreEl.textContent = String(totalScore);
+    scoreEl.classList.remove('is-good', 'is-warn', 'is-bad');
+    scoreEl.classList.add(totalScore >= 82 ? 'is-good' : totalScore >= 60 ? 'is-warn' : 'is-bad');
+    if (sumEl) {
+      sumEl.textContent = totalScore >= 82 ? 'Ottimo stato generale · Continua a ottimizzare i canali.' : totalScore >= 60 ? 'Buona base con margini chiari su funnel o CWV.' : 'Priorità alta: risolvi gli avvisi rossi/gialli sotto.';
+    }
+    const pillarCls = (pts) => (pts >= 22 ? 'is-good' : pts >= 15 ? 'is-warn' : 'is-bad');
+    pillarsEl.innerHTML = [
+      { label: 'Funnel', pts: funnelPts },
+      { label: 'Conversioni', pts: convPts },
+      { label: 'CWV', pts: cwvPts },
+      { label: 'Affidabilità', pts: relPts },
+    ]
+      .map((p) => `<span class="st-pillar ${pillarCls(p.pts)}">${p.label}: ${p.pts}/25</span>`)
+      .join('');
+
+    listEl.innerHTML = alerts
+      .slice(0, 6)
+      .map((a) => `<div class="st-diag-row is-${a.sev}"><span class="st-diag-dot" aria-hidden="true"></span><span>${a.txt}</span></div>`)
+      .join('');
+  }
+
+  async function copyQuickSummary() {
+    if (!statsData || !statsData.ok) {
+      showToast('Carica prima le statistiche.', true);
+      return;
+    }
+    const d = statsData;
+    const sum = d.summary || {};
+    const f = computeFunnelMetrics(d);
+    const cls = d.vitals?.CLS?.p75 != null ? Number(d.vitals.CLS.p75).toFixed(3) : 'n/d';
+    const inp = d.vitals?.INP?.p75 != null ? `${Math.round(Number(d.vitals.INP.p75))}ms` : 'n/d';
+    const lcp = d.vitals?.LCP?.p75 != null ? `${(Number(d.vitals.LCP.p75) / 1000).toFixed(2)}s` : 'n/d';
+    const score = document.getElementById('stHealthScore')?.textContent || '—';
+    const quick = [
+      `RetroAvia Hub (${ST_RANGE_LABELS[d.days] || `${d.days}g`}) · Health Score: ${score}/100`,
+      `Visite: ${sum.pageviews || 0} pv · ${sum.sessions || 0} sess · ${sum.visitors || 0} unici · Durata: ${stFmtDur(sum.avg_session_sec)}`,
+      `Rimbalzo: ${sum.bounce_rate ?? 'n/d'}% · Scroll: ${sum.avg_scroll != null ? `${Math.round(sum.avg_scroll)}%` : 'n/d'} · Azioni: ${sum.interactions || 0} · Click out: ${sum.outbound_clicks || 0}`,
+      `Funnel: Galleria ${f.galleryPct}% · Creazioni ${f.creationsPct}% · Tools ${f.toolsPct}% · Community ${f.communityPct}%`,
+      `CWV p75: LCP ${lcp} · INP ${inp} · CLS ${cls} · Errori JS: ${sum.js_errors || 0}`,
+    ].join('\n');
+    try {
+      await navigator.clipboard.writeText(quick);
+      showToast('Sintesi rapida copiata!');
+    } catch {
+      showToast('Copia non riuscita.', true);
+    }
+  }
+
   function renderAnalytics(d) {
     if (!d || !d.ok) return;
     statsData = d;
@@ -1626,6 +1768,7 @@
 
     stRenderFunnel(d);
     stRenderInsights(d);
+    stRenderDiagnostics(d);
     stRenderChart(d.series, d.bucket);
 
     stRenderBars('stTopPages', top.pages, {
@@ -2064,17 +2207,179 @@
   });
 
   document.getElementById('stRefreshBtn')?.addEventListener('click', () => loadAnalytics());
+  document.getElementById('stCopyQuickBtn')?.addEventListener('click', copyQuickSummary);
   document.getElementById('stCopyAiBtn')?.addEventListener('click', copyStatsForAi);
   document.getElementById('stExportBtn')?.addEventListener('click', exportStatsCsv);
 
+  let statsAutoRemaining = 60;
   document.getElementById('stAutoRefresh')?.addEventListener('change', (e) => {
     clearInterval(statsAutoTimer);
     statsAutoTimer = null;
+    const lbl = document.getElementById('stAutoRefreshLabel');
     if (e.target.checked) {
+      statsAutoRemaining = 60;
+      if (lbl) lbl.textContent = `Auto ${statsAutoRemaining}s`;
       statsAutoTimer = setInterval(() => {
-        if (!document.hidden && adminPin) loadAnalytics(true);
-      }, 60000);
+        if (document.hidden || !adminPin) return;
+        statsAutoRemaining -= 1;
+        if (statsAutoRemaining <= 0) {
+          statsAutoRemaining = 60;
+          loadAnalytics(true);
+        }
+        if (lbl) lbl.textContent = `Auto ${statsAutoRemaining}s`;
+      }, 1000);
       showToast('Aggiornamento automatico ogni 60s attivato.');
+    } else if (lbl) {
+      lbl.textContent = 'Auto 60s';
+    }
+  });
+
+  // UTM Campaign & QR Studio Controller
+  const UTM_HIST_KEY = 'retroavia_admin_utm_history_v1';
+  const UTM_PRESETS = {
+    ig_bio: { source: 'instagram', medium: 'bio', campaign: 'bio_main' },
+    ig_reel: { source: 'instagram', medium: 'reel', campaign: 'reel_drop' },
+    pinterest: { source: 'pinterest', medium: 'pin', campaign: 'pin_showcase' },
+    tiktok: { source: 'tiktok', medium: 'bio', campaign: 'tiktok_bio' },
+    youtube: { source: 'youtube', medium: 'description', campaign: 'yt_short' },
+    card_qr: { source: 'collector_card', medium: 'qr', campaign: 'box_insert' },
+  };
+  const initUtmBuilder = () => {
+    const destEl = document.getElementById('utmDestSelect');
+    const srcEl = document.getElementById('utmSourceInput');
+    const medEl = document.getElementById('utmMediumInput');
+    const campEl = document.getElementById('utmCampaignInput');
+    const previewEl = document.getElementById('utmUrlPreview');
+    const qrBox = document.getElementById('utmQrPreview');
+    const histEl = document.getElementById('utmHistoryList');
+    if (!destEl || !srcEl || !medEl || !campEl || !previewEl) return;
+
+    const cleanSlug = (v) => String(v || '').trim().toLowerCase().replace(/[^a-z0-9_-]+/g, '_').replace(/^_+|_+$/g, '').slice(0, 48);
+    const buildUrl = () => {
+      try {
+        const u = new URL(destEl.value);
+        const s = cleanSlug(srcEl.value);
+        const m = cleanSlug(medEl.value);
+        const c = cleanSlug(campEl.value);
+        if (s) u.searchParams.set('utm_source', s);
+        if (m) u.searchParams.set('utm_medium', m);
+        if (c) u.searchParams.set('utm_campaign', c);
+        return u.toString();
+      } catch {
+        return destEl.value;
+      }
+    };
+
+    const renderHist = () => {
+      if (!histEl) return;
+      let hist = [];
+      try { hist = JSON.parse(localStorage.getItem(UTM_HIST_KEY) || '[]'); } catch { hist = []; }
+      if (!Array.isArray(hist) || !hist.length) {
+        histEl.replaceChildren();
+        return;
+      }
+      histEl.innerHTML = `<span style="font-size:0.7rem;color:var(--ink-muted);font-family:var(--font-mono);text-transform:uppercase;">Ultimi link creati</span>` +
+        hist.slice(0, 5).map((u) => `<div class="utm-hist-row"><code>${escapeHtml(u)}</code><button type="button" class="btn btn-secondary btn-sm utm-hist-copy" data-copy-url="${escapeHtml(u)}">Copia</button></div>`).join('');
+      histEl.querySelectorAll('.utm-hist-copy').forEach((b) => {
+        b.addEventListener('click', async () => {
+          await navigator.clipboard.writeText(b.getAttribute('data-copy-url') || '').catch(() => {});
+          showToast('Link UTM copiato!');
+        });
+      });
+    };
+
+    const saveHist = (url) => {
+      try {
+        const prev = JSON.parse(localStorage.getItem(UTM_HIST_KEY) || '[]');
+        const next = [url, ...(Array.isArray(prev) ? prev.filter((x) => x !== url) : [])].slice(0, 6);
+        localStorage.setItem(UTM_HIST_KEY, JSON.stringify(next));
+      } catch { /* ignore */ }
+      renderHist();
+    };
+
+    const updatePreview = () => {
+      const url = buildUrl();
+      previewEl.textContent = url;
+      if (qrBox && window.RetroAviaQR?.toSvg) {
+        try {
+          qrBox.innerHTML = window.RetroAviaQR.toSvg(url, 160);
+        } catch (err) {
+          qrBox.textContent = err?.message || 'URL troppo lungo';
+        }
+      }
+    };
+
+    document.querySelectorAll('#utmPresetBar [data-utm-preset]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const p = UTM_PRESETS[btn.getAttribute('data-utm-preset')];
+        if (!p) return;
+        document.querySelectorAll('#utmPresetBar [data-utm-preset]').forEach((b) => b.classList.toggle('is-active', b === btn));
+        srcEl.value = p.source;
+        medEl.value = p.medium;
+        campEl.value = p.campaign;
+        updatePreview();
+      });
+    });
+    [destEl, srcEl, medEl, campEl].forEach((el) => el.addEventListener('input', updatePreview));
+    destEl.addEventListener('change', updatePreview);
+
+    document.getElementById('utmCopyBtn')?.addEventListener('click', async () => {
+      const url = buildUrl();
+      try {
+        await navigator.clipboard.writeText(url);
+        saveHist(url);
+        showToast('Link UTM copiato e salvato nella cronologia!');
+      } catch {
+        showToast('Copia non riuscita.', true);
+      }
+    });
+
+    document.getElementById('utmDownloadQrBtn')?.addEventListener('click', () => {
+      if (!window.RetroAviaQR?.drawToCanvas) {
+        showToast('Generatore QR non pronto.', true);
+        return;
+      }
+      const url = buildUrl();
+      const canvas = document.createElement('canvas');
+      const label = `${cleanSlug(srcEl.value) || 'retroavia'} · ${cleanSlug(campEl.value) || 'hub'}`.toUpperCase();
+      try {
+        window.RetroAviaQR.drawToCanvas(canvas, url, 720, label);
+        const a = document.createElement('a');
+        a.download = `retroavia-qr-${cleanSlug(campEl.value) || 'link'}.png`;
+        a.href = canvas.toDataURL('image/png');
+        a.click();
+        saveHist(url);
+        showToast('QR Code PNG scaricato!');
+      } catch (err) {
+        showToast(err?.message || 'Errore generazione QR', true);
+      }
+    });
+
+    updatePreview();
+    renderHist();
+  };
+  initUtmBuilder();
+
+  // Keyboard Shortcuts: 1-6 tabs, R refresh, L lock (ignored inside form controls)
+  const TAB_ORDER = ['stats', 'tournament', 'settings', 'poll', 'media', 'archive'];
+  document.addEventListener('keydown', (e) => {
+    if (!adminPin || document.getElementById('dashboard')?.hidden) return;
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    const tag = (e.target?.tagName || '').toUpperCase();
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || e.target?.isContentEditable) return;
+    if (/^[1-6]$/.test(e.key)) {
+      const targetTab = TAB_ORDER[Number(e.key) - 1];
+      if (targetTab) {
+        e.preventDefault();
+        switchTab(targetTab);
+      }
+    } else if (e.key.toLowerCase() === 'r') {
+      e.preventDefault();
+      if (activeTab === 'stats') loadAnalytics();
+      else bootDashboard(false).catch(() => {});
+    } else if (e.key.toLowerCase() === 'l') {
+      e.preventDefault();
+      lockSession('Sessione bloccata manualmente.');
     }
   });
 

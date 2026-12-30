@@ -12,6 +12,10 @@
     'retroavia_contest_last_submit',
     'retroavia_hub_cache_v1',
     'retroavia_sid_v1',
+    'retroavia_favorites_v1',
+    'retroavia_nudge_seen_v1',
+    'retroavia_welcome_dismissed_v1',
+    'retroavia_admin_utm_history_v1',
   ];
 
   const OPTOUT_KEY = 'retroavia_analytics_optout';

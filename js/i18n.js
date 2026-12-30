@@ -8,6 +8,45 @@ export const I18N = {
     navFaq: 'FAQ',
     navContact: 'Contatti',
     navConfigure: 'Apri Sandbox 2D',
+    langMenuTitle: 'Lingua',
+    favPillLabel: 'Salvati',
+    favEyebrow: 'Bacheca Personale',
+    favTitle: 'Le tue idee salvate',
+    favEmpty: 'Non hai ancora salvato creazioni. Tocca il segnalibro su una foto in Galleria o nella Lightbox per costruire la tua lista di ispirazioni.',
+    favCopyBrief: 'Copia Scheda Idea (IG DM)',
+    favCopiedBrief: 'Scheda Idea copiata negli appunti!',
+    favOpenDm: 'Apri Instagram DM',
+    favClear: 'Svuota',
+    favFilterLabel: 'Salvati',
+    favBriefHeading: 'Ciao @retroavia_! Ecco le creazioni che mi hanno ispirato dal sito:',
+    favBriefQuiz: 'Match dal Quiz:',
+    favBriefFooter: 'Mi piacerebbe scambiare due idee tecniche su questi temi.',
+    lightboxSave: 'Salva',
+    lightboxSaved: 'Salvato',
+    kitEyebrow: 'Dettaglio Esclusivo Casio',
+    kitTitle: 'Il Kit Collector 4 Accessori',
+    kitSubtitle: 'Ogni orologio Casio personalizzato nasce accompagnato da 4 elementi studiati per la scrivania e la vetrina.',
+    kitCta: 'Personalizza un Casio nel Sandbox',
+    kitTabSleeve: 'Box Sleeve 3 Lati',
+    kitTabCard: 'Scheda #001',
+    kitTabStand: 'Stand Cartone',
+    kitTabTag: 'Hang Tag',
+    welcomeIg: 'Ciao da Instagram! Esplora subito le foto reali del banco o apri il Sandbox 2D gratis.',
+    welcomePin: 'Ciao da Pinterest! Tocca il segnalibro su qualsiasi creazione per salvarla nella tua bacheca.',
+    welcomeSocial: 'Benvenuto nel banco RetroAvia! Parti dalle foto reali o testa la tua grafica nel Sandbox 2D.',
+    welcomeCtaGallery: 'Vedi foto reali',
+    welcomeCtaSandbox: 'Apri Sandbox 2D',
+    nudgeCasioTitle: 'Ti ispirano i Casio Custom?',
+    nudgeCasioDesc: 'Carica la tua grafica su F-91W o A158W nel Sandbox 2D gratuito — zero registrazione.',
+    nudge3dTitle: 'Vuoi provare la stampa 3D?',
+    nudge3dDesc: 'Personalizza una custodia 4 colori / SVG oppure esplora i file 3D gratuiti nel Vault Ko-fi.',
+    nudgeGbTitle: 'Passione Game Boy IPS?',
+    nudgeGbDesc: 'Simula la tua scocca su GBA SP, Color, Pocket o Advance direttamente dal browser.',
+    nudgeFavTitle: 'Hai già salvato le tue idee!',
+    nudgeFavDesc: 'Copia la Scheda Idea dalla bacheca Salvati per condividerla con @retroavia_ su Instagram.',
+    nudgeCtaSandbox: 'Apri Sandbox',
+    nudgeCtaKofi: 'Vault 3D Ko-fi',
+    nudgeCtaFav: 'Apri Salvati',
     heroBadge: 'Progetto Hobbistico & Collezionistico · dal 2023',
     heroTitlePrefix: 'Oggetti iconici,',
     heroTitleAccent: 'resi pezzi unici',
@@ -64,9 +103,9 @@ export const I18N = {
     chanWallapopMeta: '4,9★ · 100+ Scambi',
     chanIgKicker: 'Instagram · DM',
     chanIgMeta: 'Reel, WIP & Consigli',
-    chanKofiKicker: 'Ko-fi · Volontario',
-    chanKofiTitle: 'Offri un caffè',
-    chanKofiMeta: 'Sostieni il Sandbox gratis',
+    chanKofiKicker: 'Ko-fi · Gratis & Tip',
+    chanKofiTitle: 'Vault STL & Caffè',
+    chanKofiMeta: 'File 3D gratis · Sostieni Lab',
     ecoEyebrow: 'Sandbox, Gioco & Archivi',
     ecoTitle: 'Tutto l’ecosistema RetroAvia, collegato',
     ecoSubtitle:
@@ -318,6 +357,45 @@ export const I18N = {
     navFaq: 'FAQ',
     navContact: 'Contact',
     navConfigure: 'Open 2D Sandbox',
+    langMenuTitle: 'Language',
+    favPillLabel: 'Saved',
+    favEyebrow: 'Personal Board',
+    favTitle: 'Your saved build ideas',
+    favEmpty: 'No builds saved yet. Tap the bookmark on any Gallery photo or inside Lightbox to build your collector inspiration list.',
+    favCopyBrief: 'Copy Idea Brief (IG DM)',
+    favCopiedBrief: 'Idea Brief copied to clipboard!',
+    favOpenDm: 'Open Instagram DM',
+    favClear: 'Clear all',
+    favFilterLabel: 'Saved',
+    favBriefHeading: 'Hi @retroavia_! Here are the builds that inspired me on your site:',
+    favBriefQuiz: 'Quiz match:',
+    favBriefFooter: 'Would love to chat tech tips and ideas on these themes.',
+    lightboxSave: 'Save',
+    lightboxSaved: 'Saved',
+    kitEyebrow: 'Casio Exclusive Detail',
+    kitTitle: 'The 4-Piece Collector Kit',
+    kitSubtitle: 'Every custom Casio build is paired with 4 tailor-made accessories designed for your desk and display shelf.',
+    kitCta: 'Customize a Casio in Sandbox',
+    kitTabSleeve: '3-Side Box Sleeve',
+    kitTabCard: 'Card #001',
+    kitTabStand: 'Cardboard Stand',
+    kitTabTag: 'Hang Tag',
+    welcomeIg: 'Welcome from Instagram! Jump into real bench photos or launch the free 2D Sandbox.',
+    welcomePin: 'Welcome from Pinterest! Tap the bookmark on any build to save it to your collector board.',
+    welcomeSocial: 'Welcome to RetroAvia! Start with real photos or preview your own artwork in the 2D Sandbox.',
+    welcomeCtaGallery: 'See real builds',
+    welcomeCtaSandbox: 'Open 2D Sandbox',
+    nudgeCasioTitle: 'Inspired by custom Casios?',
+    nudgeCasioDesc: 'Test your own artwork on F-91W or A158W inside the free 2D Sandbox — no sign-up.',
+    nudge3dTitle: 'Curious about 3D prints?',
+    nudge3dDesc: 'Customize a 4-color / SVG case or grab free hobby STL files in the Ko-fi Vault.',
+    nudgeGbTitle: 'Into Game Boy IPS builds?',
+    nudgeGbDesc: 'Preview your custom shell on GBA SP, Color, Pocket, or Advance right in your browser.',
+    nudgeFavTitle: 'You saved your favorite builds!',
+    nudgeFavDesc: 'Copy your Idea Brief from the Saved board to share it with @retroavia_ on Instagram.',
+    nudgeCtaSandbox: 'Open Sandbox',
+    nudgeCtaKofi: 'Ko-fi 3D Vault',
+    nudgeCtaFav: 'Open Saved',
     heroBadge: 'Hobbyist & Collector Passion Project · since 2023',
     heroTitlePrefix: 'Iconic tech,',
     heroTitleAccent: 'crafted one-of-a-kind',
@@ -374,9 +452,9 @@ export const I18N = {
     chanWallapopMeta: '4.9★ · 100+ Trades',
     chanIgKicker: 'Instagram · DM',
     chanIgMeta: 'Reels, WIP & Chat',
-    chanKofiKicker: 'Ko-fi · Voluntary',
-    chanKofiTitle: 'Buy a coffee',
-    chanKofiMeta: 'Support free Sandbox',
+    chanKofiKicker: 'Ko-fi · Free & Tip',
+    chanKofiTitle: 'STL Vault & Tip',
+    chanKofiMeta: 'Free 3D files · Support Lab',
     ecoEyebrow: 'Sandbox, Game & Archives',
     ecoTitle: 'The RetroAvia ecosystem, connected',
     ecoSubtitle:
@@ -621,7 +699,27 @@ export const I18N = {
   },
 };
 
+export const SUPPORTED_LANGS = ['it', 'en', 'es', 'fr'];
+
+async function yieldToMain() {
+  if ('scheduler' in window && typeof window.scheduler.yield === 'function') {
+    await window.scheduler.yield();
+    return;
+  }
+  await new Promise((resolve) => setTimeout(resolve, 0));
+}
+
 export function getInitialLang() {
+  try {
+    const params = new URLSearchParams(window.location.search);
+    const qp = (params.get('lang') || '').toLowerCase().slice(0, 2);
+    if (SUPPORTED_LANGS.includes(qp)) {
+      localStorage.setItem('retroavia_site_lang', qp);
+      return qp;
+    }
+  } catch {
+    /* ignore query errors */
+  }
   const savedLang = (() => {
     try {
       return localStorage.getItem('retroavia_site_lang');
@@ -629,23 +727,65 @@ export function getInitialLang() {
       return null;
     }
   })();
-  const browserIsItalian = (navigator.language || 'it').toLowerCase().startsWith('it');
-  return savedLang === 'en' || savedLang === 'it' ? savedLang : (browserIsItalian ? 'it' : 'en');
+  if (SUPPORTED_LANGS.includes(savedLang)) return savedLang;
+
+  const langs = Array.isArray(navigator.languages) && navigator.languages.length
+    ? navigator.languages
+    : [navigator.language || 'it'];
+  for (const raw of langs) {
+    const code = String(raw || '').toLowerCase().slice(0, 2);
+    if (SUPPORTED_LANGS.includes(code)) return code;
+  }
+  return 'en';
 }
 
-export function applyStaticTranslations(lang, langCodeEl) {
+export async function ensureLangLoaded(lang) {
+  if (lang !== 'es' && lang !== 'fr') return;
+  if (I18N[lang] && I18N[lang].__loaded) return;
   try {
-    localStorage.setItem('retroavia_site_lang', lang);
+    const mod = await import('./i18n-es-fr.js?v=25');
+    const pack = mod.EXTRA_I18N?.[lang];
+    if (pack) {
+      I18N[lang] = { ...I18N.en, ...pack, __loaded: true };
+    } else {
+      I18N[lang] = { ...I18N.en, __loaded: true };
+    }
+  } catch {
+    I18N[lang] = { ...I18N.en, __loaded: true };
+  }
+}
+
+export async function applyStaticTranslations(lang, langCodeEl) {
+  const safeLang = SUPPORTED_LANGS.includes(lang) ? lang : 'en';
+  await ensureLangLoaded(safeLang);
+  try {
+    localStorage.setItem('retroavia_site_lang', safeLang);
   } catch {
     /* ignore storage errors */
   }
-  document.documentElement.lang = lang;
-  if (langCodeEl) langCodeEl.textContent = lang.toUpperCase();
-  const dict = I18N[lang] || I18N.it;
-  document.querySelectorAll('[data-i18n]').forEach((el) => {
-    const key = el.getAttribute('data-i18n');
-    if (key && dict[key]) el.textContent = dict[key];
+  document.documentElement.lang = safeLang;
+  if (langCodeEl) langCodeEl.textContent = safeLang.toUpperCase();
+  document.querySelectorAll('#langPopover [data-lang]').forEach((btn) => {
+    const active = btn.getAttribute('data-lang') === safeLang;
+    btn.classList.toggle('is-active', active);
+    btn.setAttribute('aria-pressed', String(active));
   });
+
+  const dict = I18N[safeLang] || I18N.en;
+  const nodes = document.querySelectorAll('[data-i18n]');
+  let deadline = performance.now() + 40;
+  for (let i = 0; i < nodes.length; i += 1) {
+    const el = nodes[i];
+    const key = el.getAttribute('data-i18n');
+    const nextVal = key && dict[key];
+    if (nextVal && el.textContent !== nextVal) {
+      el.textContent = nextVal;
+    }
+    if (i > 0 && i % 40 === 0 && performance.now() >= deadline) {
+      await yieldToMain();
+      deadline = performance.now() + 40;
+    }
+  }
   const cmdInputEl = document.getElementById('cmdInput');
   if (cmdInputEl && dict.cmdPlaceholder) cmdInputEl.placeholder = dict.cmdPlaceholder;
   const phMap = {
@@ -670,6 +810,7 @@ export function applyStaticTranslations(lang, langCodeEl) {
     lightboxShareBtn: dict.ariaLightboxShare,
     cmdCloseBtn: dict.closeLabel,
     passportCloseBtn: dict.closeLabel,
+    favCloseBtn: dict.closeLabel,
   };
   Object.entries(ariaMap).forEach(([id, text]) => {
     const el = document.getElementById(id);
