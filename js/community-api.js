@@ -6,9 +6,9 @@ import {
   safeReelUrl,
   getCategoryMeta,
   getRoundLabel,
-} from './catalog-data.js?v=25';
-import { I18N } from './i18n.js?v=25';
-import { launchConfetti } from './effects.js?v=25';
+} from './catalog-data.js?v=26';
+import { I18N } from './i18n.js?v=26';
+import { launchConfetti } from './effects.js?v=26';
 
 function escapeHtml(str) {
   return String(str ?? '')

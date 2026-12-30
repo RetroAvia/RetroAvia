@@ -4,8 +4,8 @@ import {
   GALLERY_DATA,
   SUPPORT_URL,
   getGalleryText,
-} from './catalog-data.js?v=25';
-import { I18N } from './i18n.js?v=25';
+} from './catalog-data.js?v=26';
+import { I18N } from './i18n.js?v=26';
 
 const FAV_KEY = 'retroavia_favorites_v1';
 const NUDGE_KEY = 'retroavia_nudge_seen_v1';

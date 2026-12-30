@@ -5990,3 +5990,470 @@ summary,
 .text-shimmer {
   animation: none !important;
 }
+
+/* ==========================================================================
+   RetroAvia Hub v26 — Mobile Conversion Sprint (Desktop >= 769px preserved)
+   ========================================================================== */
+.mobile-platforms-hub,
+.mobile-fold-summary,
+.mobile-drawer-tools,
+.mobile-drawer-channels {
+  display: none;
+}
+
+.mobile-channels-popover {
+  display: none;
+}
+
+@media (min-width: 769px) {
+  details.mobile-fold {
+    display: contents;
+  }
+  details.mobile-fold > summary.mobile-fold-summary {
+    display: none;
+  }
+}
+
+.mobile-platforms-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.mobile-platform-card {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+  padding: 0.62rem 0.68rem;
+  border-radius: 0.9rem;
+  border: 1px solid var(--border);
+  background:
+    linear-gradient(180deg, rgba(255, 232, 198, 0.05) 0%, rgba(255, 232, 198, 0) 60%),
+    var(--surface);
+  transition: border-color 0.18s ease, background-color 0.18s ease, transform 0.18s ease;
+}
+
+.mobile-platform-card:active {
+  transform: scale(0.98);
+  border-color: rgba(242, 188, 82, 0.68);
+  background: var(--surface-2);
+}
+
+.mp-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 1.7rem;
+  height: 1.7rem;
+  border-radius: 0.55rem;
+  flex-shrink: 0;
+  color: var(--accent);
+  background: rgba(242, 188, 82, 0.13);
+  border: 1px solid rgba(242, 188, 82, 0.3);
+}
+
+.mp-icon svg {
+  width: 0.9rem;
+  height: 0.9rem;
+}
+
+.mobile-platform-card--wallapop .mp-icon {
+  color: #13c1ac;
+  background: rgba(19, 193, 172, 0.13);
+  border-color: rgba(19, 193, 172, 0.34);
+}
+
+.mobile-platform-card--ig .mp-icon {
+  color: #f472b6;
+  background: rgba(244, 114, 182, 0.13);
+  border-color: rgba(244, 114, 182, 0.34);
+}
+
+.mobile-platform-card--kofi .mp-icon {
+  color: #38bdf8;
+  background: rgba(56, 189, 248, 0.13);
+  border-color: rgba(56, 189, 248, 0.34);
+}
+
+.mp-copy {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1 1 auto;
+  line-height: 1.18;
+}
+
+.mp-copy strong {
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mp-copy small {
+  font-size: 0.64rem;
+  color: var(--ink-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mp-arrow {
+  width: 0.78rem;
+  height: 0.78rem;
+  color: var(--ink-muted);
+  opacity: 0.75;
+  flex-shrink: 0;
+}
+
+@media (max-width: 768px) {
+  /* 1. Clean 3-item mobile header (Logo + Lang + Menu; Fav only when saved items exist) */
+  .passport-pill,
+  #cmdOpenBtn,
+  #favOpenBtn:not(.has-items) {
+    display: none;
+  }
+
+  .mobile-drawer {
+    overflow-y: auto;
+    padding-bottom: calc(5.5rem + env(safe-area-inset-bottom));
+  }
+
+  .mobile-drawer-tools {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.5rem;
+    margin-top: 0.25rem;
+  }
+
+  .drawer-tool-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.28rem;
+    padding: 0.65rem 0.4rem;
+    border-radius: 0.85rem;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .drawer-tool-btn .icon {
+    width: 1rem;
+    height: 1rem;
+    color: var(--accent);
+  }
+
+  .mobile-drawer-channels {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.45rem;
+  }
+
+  .mobile-drawer-channels a {
+    justify-content: center;
+    padding: 0.62rem 0.75rem;
+    font-size: 0.78rem;
+    border-color: rgba(242, 188, 82, 0.28);
+  }
+
+  /* 2. Tight 1-screen Hero + 2x2 Official Platforms Hub + Compact 3-photo Bento */
+  .hero {
+    padding-block: 0.85rem 1.45rem;
+  }
+
+  .hero-grid {
+    gap: 1rem;
+  }
+
+  .hero-title {
+    margin-top: 0.6rem;
+    font-size: clamp(1.75rem, 7.6vw, 2.2rem);
+    line-height: 1.06;
+  }
+
+  .hero-subtitle {
+    margin-top: 0.52rem;
+    font-size: 0.86rem;
+    line-height: 1.45;
+  }
+
+  .hero-ctas {
+    margin-top: 0.85rem;
+    gap: 0.5rem;
+  }
+
+  .hero-ctas .btn {
+    padding: 0.64rem 0.75rem;
+    font-size: 0.8rem;
+  }
+
+  .hero-quick-launch,
+  .hero-trust,
+  #smartWelcomePill,
+  .marquee-wrap {
+    display: none !important;
+  }
+
+  .mobile-platforms-hub {
+    display: block;
+    margin-top: 0.85rem;
+  }
+
+  .mobile-platforms-label {
+    font-family: var(--font-mono);
+    font-size: 0.64rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    margin-bottom: 0.42rem;
+  }
+
+  .hero-bento {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.48rem;
+  }
+
+  .bento-tile,
+  .bento-tile--tall {
+    grid-row: auto;
+    aspect-ratio: 3 / 3.55;
+    min-height: 0;
+    border-radius: 0.88rem;
+  }
+
+  .bento-pill {
+    display: none;
+  }
+
+  .bento-caption {
+    left: 0.42rem;
+    right: 0.42rem;
+    bottom: 0.42rem;
+    font-size: 0.65rem;
+    line-height: 1.18;
+  }
+
+  /* 3. Leaner mobile sections, deduplicated platforms bar, copy clamps */
+  .section {
+    padding-block: 2.15rem;
+  }
+
+  .channels-showcase-section {
+    padding-block: 0.4rem 1.45rem;
+  }
+
+  #officialChannelsBar {
+    display: none;
+  }
+
+  #creations .section-subtitle,
+  #tools .section-subtitle,
+  #lab-hub .section-subtitle,
+  #process .section-head,
+  #faq .section-head {
+    display: none;
+  }
+
+  .gallery-toolbar {
+    gap: 0.85rem;
+  }
+
+  .gallery-controls-right {
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.55rem;
+  }
+
+  .filter-pills {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    max-width: 100%;
+    padding-bottom: 0.15rem;
+  }
+
+  .filter-pills::-webkit-scrollbar {
+    display: none;
+  }
+
+  .filter-pill {
+    flex-shrink: 0;
+  }
+
+  .lines-grid .line-card,
+  .ecosystem-grid .eco-card {
+    padding: 1.05rem;
+  }
+
+  .line-desc,
+  .eco-desc {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    font-size: 0.82rem;
+    line-height: 1.42;
+  }
+
+  .line-specs,
+  .eco-specs,
+  .eco-game-specs {
+    display: none;
+  }
+
+  #lab-hub .hub-card {
+    padding: 1.1rem;
+    gap: 0.72rem;
+  }
+
+  #lab-hub .hub-desc {
+    display: none;
+  }
+
+  #contact .contact-card {
+    padding: 1.55rem 1.1rem;
+  }
+
+  .support-card {
+    padding: 1.1rem;
+  }
+
+  .support-desc {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    font-size: 0.8rem;
+  }
+
+  /* 4. Native collapsible mobile folds (<details class="mobile-fold">) */
+  details.mobile-fold > summary.mobile-fold-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.88rem 1rem;
+    border-radius: 1rem;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: var(--ink);
+    list-style: none;
+    cursor: pointer;
+  }
+
+  details.mobile-fold > summary.mobile-fold-summary::-webkit-details-marker {
+    display: none;
+  }
+
+  details.mobile-fold[open] > summary.mobile-fold-summary {
+    margin-bottom: 0.85rem;
+    border-color: rgba(242, 188, 82, 0.5);
+  }
+
+  details.mobile-fold[open] > summary.mobile-fold-summary .faq-chevron {
+    transform: rotate(180deg);
+  }
+
+  details.mobile-fold::details-content {
+    interpolate-size: allow-keywords;
+    overflow: clip;
+    contain: layout;
+  }
+
+  details.mobile-fold:not([open])::details-content {
+    block-size: 0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    details.mobile-fold::details-content {
+      transition: block-size 0.28s var(--ease-fluid), content-visibility 0.28s allow-discrete;
+    }
+  }
+
+  #foldKit .collector-kit-card {
+    margin-top: 0;
+  }
+
+  /* 5. Conversion-first mobile dock & native Channels Popover Sheet */
+  .mobile-dock-item--primary {
+    color: #fff6df;
+    background: linear-gradient(135deg, rgba(217, 45, 52, 0.3), rgba(242, 188, 82, 0.24));
+    border: 1px solid rgba(242, 188, 82, 0.45);
+  }
+
+  .mobile-dock-item--channels {
+    color: var(--accent);
+  }
+
+  .mobile-channels-popover {
+    position: fixed;
+    inset: auto 0.65rem calc(4.75rem + env(safe-area-inset-bottom)) 0.65rem;
+    width: auto;
+    max-width: 26rem;
+    margin-inline: auto;
+    padding: 0.95rem;
+    border-radius: 1.25rem;
+    border: 1px solid rgba(242, 188, 82, 0.46);
+    box-shadow: 0 -10px 44px rgba(0, 0, 0, 0.92);
+    z-index: 105;
+  }
+
+  .mobile-channels-popover:is(:popover-open, .\:popover-open, .is-open-fallback) {
+    display: grid;
+    gap: 0.72rem;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .mobile-channels-popover:is(:popover-open, .\:popover-open, .is-open-fallback) {
+      animation: channelsSheetIn 190ms var(--ease-fluid) both;
+    }
+  }
+
+  .channels-sheet-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .channels-sheet-head strong {
+    font-family: var(--font-display);
+    font-size: 0.96rem;
+    color: var(--ink);
+  }
+
+  .channels-sheet-cta {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+@keyframes channelsSheetIn {
+  from { opacity: 0; transform: translateY(10px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@media (max-width: 640px) {
+  .lightbox-footer {
+    padding: 0.85rem;
+    gap: 0.62rem;
+  }
+  .lightbox-specs {
+    display: none !important;
+  }
+  #lightboxCta {
+    flex: 1 1 100%;
+    order: -1;
+    justify-content: center;
+  }
+}

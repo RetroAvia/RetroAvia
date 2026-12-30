@@ -1,5 +1,5 @@
-import { CONFIGURATOR_BASE, EMAIL, GALLERY_DATA, getGalleryText, safeImageUrl } from './catalog-data.js?v=25';
-import { I18N } from './i18n.js?v=25';
+import { CONFIGURATOR_BASE, EMAIL, GALLERY_DATA, getGalleryText, safeImageUrl } from './catalog-data.js?v=26';
+import { I18N } from './i18n.js?v=26';
 
 export function showToast(message) {
   const toastEl = document.getElementById('toast');
@@ -89,10 +89,73 @@ export function initUiModals({
     }, { passive: true });
   }
 
+  // Mobile drawer quick-tools (Search / Saved / Passport)
+  document.getElementById('drawerCmdBtn')?.addEventListener('click', () => {
+    setDrawerOpen(false);
+    openCmdPalette();
+  });
+  document.getElementById('drawerFavBtn')?.addEventListener('click', () => {
+    setDrawerOpen(false);
+    getAutomationsApi?.()?.openFavorites?.();
+  });
+  document.getElementById('drawerPassportBtn')?.addEventListener('click', () => {
+    setDrawerOpen(false);
+    document.getElementById('passportPill')?.click();
+  });
+
+  // Mobile Channels Popover Sheet (native popover with fallback)
+  const dockChannelsBtn = document.getElementById('dockChannelsBtn');
+  const mobileChannelsPopover = document.getElementById('mobileChannelsPopover');
+  const supportsPopover = typeof HTMLElement !== 'undefined' && 'popover' in HTMLElement.prototype;
+
+  function closeChannelsPopover() {
+    if (!mobileChannelsPopover) return;
+    if (supportsPopover) {
+      try { mobileChannelsPopover.hidePopover(); } catch { /* ignore */ }
+    } else {
+      mobileChannelsPopover.hidden = true;
+      mobileChannelsPopover.classList.remove('is-open-fallback');
+    }
+  }
+
+  if (mobileChannelsPopover && dockChannelsBtn) {
+    if (!supportsPopover) {
+      mobileChannelsPopover.hidden = true;
+      dockChannelsBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const willOpen = mobileChannelsPopover.hidden;
+        mobileChannelsPopover.hidden = !willOpen;
+        mobileChannelsPopover.classList.toggle('is-open-fallback', willOpen);
+      });
+      document.addEventListener('pointerdown', (e) => {
+        if (!mobileChannelsPopover.hidden && !mobileChannelsPopover.contains(e.target) && !dockChannelsBtn.contains(e.target)) {
+          closeChannelsPopover();
+        }
+      }, { passive: true });
+    }
+    document.getElementById('channelsSheetCloseBtn')?.addEventListener('click', closeChannelsPopover);
+    mobileChannelsPopover.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => closeChannelsPopover());
+    });
+  }
+
+  // Responsive <details class="mobile-fold"> sync (open on Desktop >= 769px, collapsed on Mobile <= 768px)
+  const mobileMq = window.matchMedia('(max-width: 768px)');
+  function syncMobileFolds(isMobile) {
+    document.querySelectorAll('details.mobile-fold').forEach((d) => {
+      d.open = !isMobile;
+    });
+    if (isMobile) {
+      const firstFaq = document.querySelector('#faq details.faq-item[open]');
+      if (firstFaq) firstFaq.open = false;
+    }
+  }
+  syncMobileFolds(mobileMq.matches);
+  mobileMq.addEventListener?.('change', (e) => syncMobileFolds(e.matches));
+
   // 4-Language Native Popover (with manual fallback + Anchor Positioning fallback)
   const langToggleBtn = document.getElementById('langToggle');
   const langPopover = document.getElementById('langPopover');
-  const supportsPopover = typeof HTMLElement !== 'undefined' && 'popover' in HTMLElement.prototype;
   const supportsAnchorPos = Boolean(window.CSS?.supports?.('position-area: bottom'));
 
   const positionLangPopover = () => {
@@ -582,7 +645,7 @@ export function initUiModals({
       { title: isEn ? 'Full Archive Gallery (76 projects)' : 'Galleria Archivio Completa (76 progetti)', tag: 'Galleria', run: () => openStudio('https://retroavia.github.io/Galleria/') },
       { title: 'The Dark Chronicles (v4.2.0)', tag: 'Gioco', run: () => window.open('https://thedarkchronicles.vercel.app/', '_blank', 'noopener') },
       { title: isEn ? 'Official Channels (eBay / Wallapop / IG / Ko-fi)' : 'Canali Ufficiali (eBay / Wallapop / IG / Ko-fi)', tag: 'Canali', run: () => document.getElementById('officialChannelsBar')?.scrollIntoView({ behavior: 'smooth', block: 'center' }) },
-      { title: isEn ? 'Casio 4-Piece Collector Kit' : 'Kit Collector Casio 4 Accessori', tag: 'Casio', run: () => document.getElementById('collectorKitStrip')?.scrollIntoView({ behavior: 'smooth', block: 'center' }) },
+      { title: isEn ? 'Casio 4-Piece Collector Kit' : 'Kit Collector Casio 4 Accessori', tag: 'Casio', run: () => { const fk = document.getElementById('foldKit'); if (fk) fk.open = true; document.getElementById('collectorKitStrip')?.scrollIntoView({ behavior: 'smooth', block: 'center' }); } },
       { title: isEn ? 'Saved Ideas & Collector Brief' : 'Idee Salvate & Scheda IG DM', tag: 'Salvati', run: () => getAutomationsApi?.()?.openFavorites?.() },
       { title: 'Email: retroaviaofficial@gmail.com', tag: 'Email', run: async () => { if (await copyText(EMAIL)) { track('copy_email'); showToast((I18N[getLang()] || I18N.en).emailCopiedToast); } } },
       { title: isEn ? 'Privacy & Cookie Notice (GDPR)' : 'Informativa Privacy & Cookie (GDPR)', tag: 'Legale', run: () => { window.location.href = './privacy.html'; } },

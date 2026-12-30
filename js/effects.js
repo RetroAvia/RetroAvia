@@ -247,7 +247,7 @@ export function initEffects({ isAnyModalOpen }) {
   }
   window.addEventListener('resize', refreshMaxScroll, { passive: true });
   window.addEventListener('load', refreshMaxScroll, { once: true });
-  document.querySelectorAll('details.faq-item').forEach((d) => {
+  document.querySelectorAll('details.faq-item, details.mobile-fold').forEach((d) => {
     d.addEventListener('toggle', refreshMaxScroll, { passive: true });
   });
   function updateScrollState() {
@@ -318,7 +318,7 @@ export function initEffects({ isAnyModalOpen }) {
       .map((id) => document.getElementById(id))
       .filter(Boolean);
     const syncDockActive = (activeId) => {
-      const normalized = ['channelsShowcase', 'creations'].includes(activeId)
+      const normalized = ['home', 'channelsShowcase', 'creations'].includes(activeId)
         ? 'gallery'
         : ['process', 'faq', 'contact'].includes(activeId)
           ? 'lab-hub'
@@ -326,8 +326,7 @@ export function initEffects({ isAnyModalOpen }) {
       dockLinks.forEach((dl) => {
         const t = dl.getAttribute('data-dock-target');
         const match =
-          (normalized === 'home' && t === 'top') ||
-          (normalized === 'tools' && t === 'sandboxCard') ||
+          (normalized === 'tools' && t === 'gameCard') ||
           t === normalized;
         dl.classList.toggle('is-active', Boolean(match));
       });

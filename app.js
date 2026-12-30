@@ -1,10 +1,10 @@
-import { EMAIL, GALLERY_DATA, SUPPORT_URL } from './js/catalog-data.js?v=25';
-import { applyStaticTranslations, getInitialLang } from './js/i18n.js?v=25';
-import { initEffects } from './js/effects.js?v=25';
-import { initQuizPassport } from './js/quiz-passport.js?v=25';
-import { initCommunityHub } from './js/community-api.js?v=25';
-import { initAutomations } from './js/automations.js?v=25';
-import { copyText, initUiModals, showToast } from './js/ui-modals.js?v=25';
+import { EMAIL, GALLERY_DATA, SUPPORT_URL } from './js/catalog-data.js?v=26';
+import { applyStaticTranslations, getInitialLang } from './js/i18n.js?v=26';
+import { initEffects } from './js/effects.js?v=26';
+import { initQuizPassport } from './js/quiz-passport.js?v=26';
+import { initCommunityHub } from './js/community-api.js?v=26';
+import { initAutomations } from './js/automations.js?v=26';
+import { copyText, initUiModals, showToast } from './js/ui-modals.js?v=26';
 
 const trackedOnce = new Set();
 function track(name, value, meta, onceKey) {
