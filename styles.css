@@ -6023,9 +6023,9 @@ summary,
 .mobile-platform-card {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.42rem;
   min-width: 0;
-  padding: 0.62rem 0.68rem;
+  padding: 0.56rem 0.54rem;
   border-radius: 0.9rem;
   border: 1px solid var(--border);
   background:
@@ -6043,9 +6043,9 @@ summary,
 .mp-icon {
   display: inline-grid;
   place-items: center;
-  width: 1.7rem;
-  height: 1.7rem;
-  border-radius: 0.55rem;
+  width: 1.56rem;
+  height: 1.56rem;
+  border-radius: 0.5rem;
   flex-shrink: 0;
   color: var(--accent);
   background: rgba(242, 188, 82, 0.13);
@@ -6084,7 +6084,7 @@ summary,
 }
 
 .mp-copy strong {
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   font-weight: 800;
   color: var(--ink);
   white-space: nowrap;
@@ -6093,7 +6093,7 @@ summary,
 }
 
 .mp-copy small {
-  font-size: 0.64rem;
+  font-size: 0.63rem;
   color: var(--ink-muted);
   white-space: nowrap;
   overflow: hidden;
@@ -6101,10 +6101,10 @@ summary,
 }
 
 .mp-arrow {
-  width: 0.78rem;
-  height: 0.78rem;
+  width: 0.68rem;
+  height: 0.68rem;
   color: var(--ink-muted);
-  opacity: 0.75;
+  opacity: 0.72;
   flex-shrink: 0;
 }
 
@@ -6397,11 +6397,11 @@ summary,
 
   .mobile-channels-popover {
     position: fixed;
-    inset: auto 0.65rem calc(4.75rem + env(safe-area-inset-bottom)) 0.65rem;
+    inset: auto 0.55rem calc(4.75rem + env(safe-area-inset-bottom)) 0.55rem;
     width: auto;
     max-width: 26rem;
     margin-inline: auto;
-    padding: 0.95rem;
+    padding: 0.85rem 0.72rem;
     border-radius: 1.25rem;
     border: 1px solid rgba(242, 188, 82, 0.46);
     box-shadow: 0 -10px 44px rgba(0, 0, 0, 0.92);
