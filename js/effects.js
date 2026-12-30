@@ -250,6 +250,7 @@ export function initEffects({ isAnyModalOpen }) {
   document.querySelectorAll('details.faq-item, details.mobile-fold').forEach((d) => {
     d.addEventListener('toggle', refreshMaxScroll, { passive: true });
   });
+  const desktopDock = document.getElementById('desktopDock');
   function updateScrollState() {
     const y = window.scrollY;
     const pct = Math.min(1, Math.max(0, y / cachedMaxScroll));
@@ -259,6 +260,11 @@ export function initEffects({ isAnyModalOpen }) {
     if (scrollRingCircle) scrollRingCircle.style.strokeDashoffset = String((scrollRingCircumference * (1 - pct)).toFixed(2));
     header?.classList.toggle('is-scrolled', y > 36);
     scrollTopBtn?.classList.toggle('is-visible', y > 320);
+    if (desktopDock) {
+      const showDock = window.innerWidth >= 960 && y > 460 && y < cachedMaxScroll - 220;
+      desktopDock.classList.toggle('is-visible', showDock);
+      desktopDock.setAttribute('aria-hidden', String(!showDock));
+    }
     scrollTicking = false;
   }
   window.addEventListener('scroll', () => {
@@ -309,7 +315,7 @@ export function initEffects({ isAnyModalOpen }) {
 
     const navLinks = document.querySelectorAll('.nav-desktop a[href^="#"]');
     const dockLinks = document.querySelectorAll('.mobile-dock a[data-dock-target]');
-    const spySections = ['gallery', 'creations', 'tools', 'lab-hub', 'faq', 'contact']
+    const spySections = ['gallery', 'atelierHub', 'tools', 'lab-hub']
       .map((id) => document.getElementById(id))
       .filter(Boolean);
     const supportsScrollTargetGroup = Boolean(window.CSS?.supports?.('scroll-target-group: auto'));

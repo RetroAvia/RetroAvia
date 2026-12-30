@@ -5,9 +5,19 @@ export const I18N = {
     navEcosystem: 'Sandbox & Archivi',
     navCommunity: 'Community',
     navGallery: 'Galleria',
+    navAtelier: 'Atelier & Kit',
     navFaq: 'FAQ',
     navContact: 'Contatti',
     navConfigure: 'Apri Sandbox 2D',
+    headerChannelsBtn: 'Canali',
+    atelierEyebrow: 'Atelier & Metodo',
+    atelierTitle: 'Le 3 anime, il Kit esclusivo e come nasce ogni pezzo',
+    atelierTabLines: 'Le 3 Linee',
+    atelierTabKit: 'Kit Collector (4)',
+    atelierTabProcess: 'Processo & Numeri',
+    galleryQuickSandbox: 'Sandbox 2D',
+    galleryQuickGallery: 'Galleria',
+    desktopDockConfig: 'Configura 2D',
     langMenuTitle: 'Lingua',
     favPillLabel: 'Salvati',
     favEyebrow: 'Bacheca Personale',
@@ -360,9 +370,19 @@ export const I18N = {
     navEcosystem: 'Sandbox & Archives',
     navCommunity: 'Community',
     navGallery: 'Gallery',
+    navAtelier: 'Atelier & Kit',
     navFaq: 'FAQ',
     navContact: 'Contact',
     navConfigure: 'Open 2D Sandbox',
+    headerChannelsBtn: 'Channels',
+    atelierEyebrow: 'Workshop & Craft',
+    atelierTitle: '3 craft lines, the 4-piece Kit & how every piece is built',
+    atelierTabLines: '3 Craft Lines',
+    atelierTabKit: 'Collector Kit (4)',
+    atelierTabProcess: 'Process & Numbers',
+    galleryQuickSandbox: '2D Sandbox',
+    galleryQuickGallery: 'Gallery',
+    desktopDockConfig: 'Configure 2D',
     langMenuTitle: 'Language',
     favPillLabel: 'Saved',
     favEyebrow: 'Personal Board',
@@ -755,7 +775,7 @@ export async function ensureLangLoaded(lang) {
   if (lang !== 'es' && lang !== 'fr') return;
   if (I18N[lang] && I18N[lang].__loaded) return;
   try {
-    const mod = await import('./i18n-es-fr.js?v=26');
+    const mod = await import('./i18n-es-fr.js?v=27');
     const pack = mod.EXTRA_I18N?.[lang];
     if (pack) {
       I18N[lang] = { ...I18N.en, ...pack, __loaded: true };

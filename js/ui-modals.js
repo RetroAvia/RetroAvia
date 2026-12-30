@@ -1,5 +1,5 @@
-import { CONFIGURATOR_BASE, EMAIL, GALLERY_DATA, getGalleryText, safeImageUrl } from './catalog-data.js?v=26';
-import { I18N } from './i18n.js?v=26';
+import { CONFIGURATOR_BASE, EMAIL, GALLERY_DATA, getGalleryText, safeImageUrl } from './catalog-data.js?v=27';
+import { I18N } from './i18n.js?v=27';
 
 export function showToast(message) {
   const toastEl = document.getElementById('toast');
@@ -102,11 +102,15 @@ export function initUiModals({
     setDrawerOpen(false);
     document.getElementById('passportPill')?.click();
   });
+  document.getElementById('desktopDockFavBtn')?.addEventListener('click', () => {
+    getAutomationsApi?.()?.openFavorites?.();
+  });
 
   // Mobile Channels Popover Sheet (native popover with fallback)
   const dockChannelsBtn = document.getElementById('dockChannelsBtn');
   const mobileChannelsPopover = document.getElementById('mobileChannelsPopover');
   const supportsPopover = typeof HTMLElement !== 'undefined' && 'popover' in HTMLElement.prototype;
+  const supportsAnchorPos = Boolean(window.CSS?.supports?.('position-area: bottom'));
 
   function closeChannelsPopover() {
     if (!mobileChannelsPopover) return;
@@ -139,7 +143,146 @@ export function initUiModals({
     });
   }
 
-  // Responsive <details class="mobile-fold"> sync (open on Desktop >= 769px, collapsed on Mobile <= 768px)
+  // Desktop Header Channels Popover (native popover + Anchor Positioning fallback)
+  const headerChannelsBtn = document.getElementById('headerChannelsBtn');
+  const desktopChannelsPopover = document.getElementById('desktopChannelsPopover');
+
+  const positionDesktopChannelsPopover = () => {
+    if (!headerChannelsBtn || !desktopChannelsPopover || supportsAnchorPos) return;
+    const r = headerChannelsBtn.getBoundingClientRect();
+    desktopChannelsPopover.style.position = 'fixed';
+    desktopChannelsPopover.style.top = `${Math.round(r.bottom + 8)}px`;
+    desktopChannelsPopover.style.right = `${Math.max(12, Math.round(window.innerWidth - r.right))}px`;
+    desktopChannelsPopover.style.left = 'auto';
+  };
+
+  function closeDesktopChannelsPopover() {
+    if (!desktopChannelsPopover) return;
+    if (supportsPopover) {
+      try { desktopChannelsPopover.hidePopover(); } catch { /* ignore */ }
+    } else {
+      desktopChannelsPopover.hidden = true;
+      desktopChannelsPopover.classList.remove('is-open-fallback');
+    }
+  }
+
+  function openDesktopChannelsPopover() {
+    if (!desktopChannelsPopover) return;
+    positionDesktopChannelsPopover();
+    if (supportsPopover) {
+      try { desktopChannelsPopover.showPopover(); } catch { /* ignore */ }
+    } else {
+      desktopChannelsPopover.hidden = false;
+      desktopChannelsPopover.classList.add('is-open-fallback');
+    }
+  }
+
+  if (desktopChannelsPopover && headerChannelsBtn) {
+    if (supportsPopover) {
+      desktopChannelsPopover.addEventListener('beforetoggle', (e) => {
+        if (e.newState === 'open') positionDesktopChannelsPopover();
+      });
+    } else {
+      desktopChannelsPopover.hidden = true;
+      headerChannelsBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const willOpen = desktopChannelsPopover.hidden;
+        if (willOpen) positionDesktopChannelsPopover();
+        desktopChannelsPopover.hidden = !willOpen;
+        desktopChannelsPopover.classList.toggle('is-open-fallback', willOpen);
+      });
+      document.addEventListener('pointerdown', (e) => {
+        if (!desktopChannelsPopover.hidden && !desktopChannelsPopover.contains(e.target) && !headerChannelsBtn.contains(e.target)) {
+          closeDesktopChannelsPopover();
+        }
+      }, { passive: true });
+    }
+    document.getElementById('desktopChannelsCloseBtn')?.addEventListener('click', closeDesktopChannelsPopover);
+    desktopChannelsPopover.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => closeDesktopChannelsPopover());
+    });
+  }
+
+  // Unified Atelier Hub 3-Tab Controller (Desktop >= 769px tabbed · Mobile unstacked + folds)
+  const atelierTabBtns = Array.from(document.querySelectorAll('#atelierTabs [data-atelier-tab]'));
+  const atelierPanels = Array.from(document.querySelectorAll('.atelier-panel[data-atelier-panel]'));
+  let activeAtelierTab = 'lines';
+
+  function revealInsidePanel(panel) {
+    if (!panel) return;
+    panel.querySelectorAll('.reveal').forEach((el) => el.classList.add('is-visible'));
+    panel.querySelectorAll('[data-count-to]').forEach((numEl) => {
+      if (numEl.dataset.counted) return;
+      numEl.dataset.counted = '1';
+      const target = Number(numEl.dataset.countTo || 0);
+      if (target <= 0 || prefersReduced) {
+        numEl.textContent = String(target);
+        return;
+      }
+      const start = performance.now();
+      const dur = 750;
+      function step(now) {
+        const p = Math.min(1, (now - start) / dur);
+        const eased = 1 - Math.pow(1 - p, 3);
+        numEl.textContent = String(Math.round(target * eased));
+        if (p < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    });
+  }
+
+  function selectAtelierTab(tabId, { trackEvent = false, focusTab = false } = {}) {
+    if (!atelierTabBtns.length || !atelierPanels.length) return;
+    activeAtelierTab = tabId;
+    atelierTabBtns.forEach((btn) => {
+      const active = btn.getAttribute('data-atelier-tab') === tabId;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-selected', String(active));
+      btn.setAttribute('tabindex', active ? '0' : '-1');
+      if (active && focusTab) btn.focus();
+    });
+    const isMobile = window.matchMedia('(max-width: 768px)').matches;
+    atelierPanels.forEach((panel) => {
+      const matches = panel.getAttribute('data-atelier-panel') === tabId;
+      if (isMobile) {
+        panel.hidden = false;
+      } else if (matches) {
+        panel.hidden = false;
+        revealInsidePanel(panel);
+      } else {
+        panel.hidden = 'until-found';
+      }
+    });
+    if (trackEvent) track('atelier_tab', undefined, { tab: tabId });
+  }
+
+  atelierTabBtns.forEach((btn, idx) => {
+    btn.addEventListener('click', () => {
+      const id = btn.getAttribute('data-atelier-tab');
+      if (id && id !== activeAtelierTab) selectAtelierTab(id, { trackEvent: true });
+    });
+    btn.addEventListener('keydown', (e) => {
+      let nextIdx = -1;
+      if (e.key === 'ArrowRight') nextIdx = (idx + 1) % atelierTabBtns.length;
+      if (e.key === 'ArrowLeft') nextIdx = (idx - 1 + atelierTabBtns.length) % atelierTabBtns.length;
+      if (e.key === 'Home') nextIdx = 0;
+      if (e.key === 'End') nextIdx = atelierTabBtns.length - 1;
+      if (nextIdx >= 0) {
+        e.preventDefault();
+        const nextId = atelierTabBtns[nextIdx].getAttribute('data-atelier-tab');
+        if (nextId) selectAtelierTab(nextId, { trackEvent: true, focusTab: true });
+      }
+    });
+  });
+
+  atelierPanels.forEach((panel) => {
+    panel.addEventListener('beforematch', () => {
+      const id = panel.getAttribute('data-atelier-panel');
+      if (id) selectAtelierTab(id, { trackEvent: false });
+    });
+  });
+
+  // Responsive <details class="mobile-fold"> + Atelier panels sync
   const mobileMq = window.matchMedia('(max-width: 768px)');
   function syncMobileFolds(isMobile) {
     document.querySelectorAll('details.mobile-fold').forEach((d) => {
@@ -148,6 +291,9 @@ export function initUiModals({
     if (isMobile) {
       const firstFaq = document.querySelector('#faq details.faq-item[open]');
       if (firstFaq) firstFaq.open = false;
+      atelierPanels.forEach((panel) => { panel.hidden = false; });
+    } else {
+      selectAtelierTab(activeAtelierTab, { trackEvent: false });
     }
   }
   syncMobileFolds(mobileMq.matches);
@@ -156,7 +302,6 @@ export function initUiModals({
   // 4-Language Native Popover (with manual fallback + Anchor Positioning fallback)
   const langToggleBtn = document.getElementById('langToggle');
   const langPopover = document.getElementById('langPopover');
-  const supportsAnchorPos = Boolean(window.CSS?.supports?.('position-area: bottom'));
 
   const positionLangPopover = () => {
     if (!langToggleBtn || !langPopover || supportsAnchorPos) return;
@@ -460,7 +605,13 @@ export function initUiModals({
     }, { passive: true });
   }
 
-  document.querySelectorAll('[data-lightbox-index]').forEach((el) => {
+  document.querySelectorAll('.gallery-card-hit[data-gallery-open]').forEach((el) => {
+    el.addEventListener('click', () => {
+      openLightbox(Number(el.getAttribute('data-gallery-open') || 0));
+    });
+  });
+
+  document.querySelectorAll('[data-lightbox-index]:not(.gallery-card)').forEach((el) => {
     el.addEventListener('click', () => {
       openLightbox(Number(el.getAttribute('data-lightbox-index') || 0));
     });
@@ -644,8 +795,8 @@ export function initUiModals({
       { title: isEn ? 'Interactive — Quiz & Theme Vote' : 'Interattivo — Quiz & Voto Prossimo Tema', tag: 'Lab Hub', run: () => document.getElementById('lab-hub')?.scrollIntoView({ behavior: 'smooth' }) },
       { title: isEn ? 'Full Archive Gallery (76 projects)' : 'Galleria Archivio Completa (76 progetti)', tag: 'Galleria', run: () => openStudio('https://retroavia.github.io/Galleria/') },
       { title: 'The Dark Chronicles (v4.2.0)', tag: 'Gioco', run: () => window.open('https://thedarkchronicles.vercel.app/', '_blank', 'noopener') },
-      { title: isEn ? 'Official Channels (eBay / Wallapop / IG / Ko-fi)' : 'Canali Ufficiali (eBay / Wallapop / IG / Ko-fi)', tag: 'Canali', run: () => document.getElementById('officialChannelsBar')?.scrollIntoView({ behavior: 'smooth', block: 'center' }) },
-      { title: isEn ? 'Casio 4-Piece Collector Kit' : 'Kit Collector Casio 4 Accessori', tag: 'Casio', run: () => { const fk = document.getElementById('foldKit'); if (fk) fk.open = true; document.getElementById('collectorKitStrip')?.scrollIntoView({ behavior: 'smooth', block: 'center' }); } },
+      { title: isEn ? 'Official Channels (eBay / Wallapop / IG / Ko-fi)' : 'Canali Ufficiali (eBay / Wallapop / IG / Ko-fi)', tag: 'Canali', run: () => { if (window.innerWidth >= 900) openDesktopChannelsPopover(); else document.getElementById('mobilePlatformsHub')?.scrollIntoView({ behavior: 'smooth', block: 'center' }); } },
+      { title: isEn ? 'Casio 4-Piece Collector Kit' : 'Kit Collector Casio 4 Accessori', tag: 'Casio', run: () => { selectAtelierTab('kit', { trackEvent: true }); const fk = document.getElementById('foldKit'); if (fk) fk.open = true; document.getElementById('atelierHub')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); } },
       { title: isEn ? 'Saved Ideas & Collector Brief' : 'Idee Salvate & Scheda IG DM', tag: 'Salvati', run: () => getAutomationsApi?.()?.openFavorites?.() },
       { title: 'Email: retroaviaofficial@gmail.com', tag: 'Email', run: async () => { if (await copyText(EMAIL)) { track('copy_email'); showToast((I18N[getLang()] || I18N.en).emailCopiedToast); } } },
       { title: isEn ? 'Privacy & Cookie Notice (GDPR)' : 'Informativa Privacy & Cookie (GDPR)', tag: 'Legale', run: () => { window.location.href = './privacy.html'; } },

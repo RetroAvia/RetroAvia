@@ -4,8 +4,8 @@ import {
   GALLERY_DATA,
   SUPPORT_URL,
   getGalleryText,
-} from './catalog-data.js?v=26';
-import { I18N } from './i18n.js?v=26';
+} from './catalog-data.js?v=27';
+import { I18N } from './i18n.js?v=27';
 
 const FAV_KEY = 'retroavia_favorites_v1';
 const NUDGE_KEY = 'retroavia_nudge_seen_v1';
@@ -131,20 +131,32 @@ export function initAutomations({
     const count = favorites.length;
     const badge = document.getElementById('favCountBadge');
     const headerBtn = document.getElementById('favOpenBtn');
+    const dockBadge = document.getElementById('desktopDockFavCount');
+    const dockFavBtn = document.getElementById('desktopDockFavBtn');
     const filterCount = document.getElementById('favFilterCount');
     const savedFilterPill = document.querySelector('.filter-pill[data-filter="saved"]');
 
     if (badge) badge.textContent = String(count);
     if (headerBtn) headerBtn.classList.toggle('has-items', count > 0);
+    if (dockBadge) dockBadge.textContent = String(count);
+    if (dockFavBtn) dockFavBtn.classList.toggle('has-items', count > 0);
     if (filterCount) filterCount.textContent = String(count);
     if (savedFilterPill) savedFilterPill.hidden = count === 0 && !savedFilterPill.classList.contains('is-active');
 
+    const d = dict();
     document.querySelectorAll('.gallery-card[data-lightbox-index]').forEach((card) => {
       const idx = Number(card.getAttribute('data-lightbox-index') || -1);
       const item = GALLERY_DATA[idx];
       const saved = Boolean(item && favSet.has(item.slug));
       card.classList.toggle('is-saved', saved);
       card.setAttribute('data-saved', saved ? 'true' : 'false');
+      const saveBtn = card.querySelector('.gqa-save');
+      if (saveBtn) {
+        saveBtn.classList.toggle('is-saved', saved);
+        saveBtn.setAttribute('aria-pressed', String(saved));
+        const lbl = saveBtn.querySelector('.gqa-label');
+        if (lbl) lbl.textContent = saved ? (d.lightboxSaved || 'Salvato') : (d.lightboxSave || 'Salva');
+      }
     });
 
     favSubscribers.forEach((fn) => fn(favorites));
@@ -502,15 +514,78 @@ export function initAutomations({
     }
   }
 
+  /* ---------- 2b. Desktop Gallery Hover Quick-Actions ---------- */
+  function injectGalleryQuickActions() {
+    const d = dict();
+    document.querySelectorAll('.gallery-card[data-lightbox-index]').forEach((card) => {
+      if (card.querySelector('.gallery-quick-actions')) return;
+      const idx = Number(card.getAttribute('data-lightbox-index') || -1);
+      const item = GALLERY_DATA[idx];
+      if (!item) return;
+      const isGalleryLink = item.url.includes('/Galleria');
+
+      const bar = document.createElement('div');
+      bar.className = 'gallery-quick-actions';
+
+      const saveBtn = document.createElement('button');
+      saveBtn.type = 'button';
+      saveBtn.className = 'gqa-btn gqa-save';
+      saveBtn.setAttribute('data-fav-slug', item.slug);
+      saveBtn.setAttribute('aria-pressed', 'false');
+      saveBtn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg><span class="gqa-label"></span>`;
+      saveBtn.querySelector('.gqa-label').textContent = d.lightboxSave || 'Salva';
+      saveBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const nowSaved = toggleFavorite(item.slug);
+        if (nowSaved) showToast(dict().lightboxSaved || 'Salvato');
+      });
+
+      const sandboxLink = document.createElement('a');
+      sandboxLink.className = 'gqa-btn gqa-sandbox';
+      sandboxLink.href = item.url;
+      sandboxLink.setAttribute('data-studio-url', item.url);
+      sandboxLink.target = '_blank';
+      sandboxLink.rel = 'noopener noreferrer';
+      sandboxLink.setAttribute('data-track-label', isGalleryLink ? 'gallery-hover-gallery' : 'gallery-hover-sandbox');
+      sandboxLink.setAttribute('data-gqa-kind', isGalleryLink ? 'gallery' : 'sandbox');
+      sandboxLink.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" x2="20" y1="12" y2="12"/><circle cx="9" cy="12" r="2.2"/><path d="M4 6h16"/><path d="M4 18h16"/></svg><span class="gqa-label"></span>`;
+      sandboxLink.querySelector('.gqa-label').textContent = isGalleryLink
+        ? (d.galleryQuickGallery || 'Galleria')
+        : (d.galleryQuickSandbox || 'Sandbox 2D');
+      sandboxLink.addEventListener('click', (e) => {
+        e.stopPropagation();
+      });
+
+      bar.append(saveBtn, sandboxLink);
+      card.appendChild(bar);
+    });
+  }
+
+  function refreshGalleryQuickLabels() {
+    const d = dict();
+    document.querySelectorAll('.gallery-quick-actions .gqa-sandbox').forEach((link) => {
+      const kind = link.getAttribute('data-gqa-kind');
+      const lbl = link.querySelector('.gqa-label');
+      if (lbl) {
+        lbl.textContent = kind === 'gallery'
+          ? (d.galleryQuickGallery || 'Galleria')
+          : (d.galleryQuickSandbox || 'Sandbox 2D');
+      }
+    });
+    syncFavoriteUi();
+  }
+
   function renderLanguage() {
     renderKitExplorer();
     renderWelcomeRibbon();
+    refreshGalleryQuickLabels();
     if (document.getElementById('favoritesDialog')?.open) {
       renderFavoritesDialog();
     }
   }
 
   // Initial render
+  injectGalleryQuickActions();
   syncFavoriteUi();
   renderKitExplorer();
   renderWelcomeRibbon();
